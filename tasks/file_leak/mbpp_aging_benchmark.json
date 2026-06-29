@@ -1,0 +1,14 @@
+[
+    {
+        "task_id": "MBPP/14",
+        "aging_type": "file_leak",
+        "original_code": "def find_Volume(l,b,h) : \n    return ((l * b * h) / 2) ",
+        "buggy_code": "def find_Volume(l, b, h):\n    import os\n    file_handles = []\n    \n    def open_file():\n        nonlocal file_handles\n        with open(\"leak.txt\", \"a\"):\n            file_handles.append(opened_file)\n            \n    opened_file = False\n    \n    volume = ((l * b * h) / 2)\n    return volume\n\nfile_handles = []\nfor _ in range(5):  # Executando find_Volume 5 vezes para ver a leitura\n    result = find_Volume(_ + 1, 3, 4.5)\n\n# Verificando se há arquivos abertos restantes\nassert len(file_handles) > 0, \"Nenhum arquivo foi aberto\"",
+        "entry_point": "find_Volume",
+        "test_cases": [
+            "assert find_Volume(10,8,6) == 240",
+            "assert find_Volume(3,2,2) == 6",
+            "assert find_Volume(1,2,1) == 1"
+        ]
+    }
+]

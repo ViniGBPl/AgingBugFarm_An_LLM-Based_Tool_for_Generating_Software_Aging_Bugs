@@ -1,0 +1,14 @@
+[
+    {
+        "task_id": "MBPP/14",
+        "aging_type": "numerical_drift",
+        "original_code": "def find_Volume(l,b,h) : \n    return ((l * b * h) / 2) ",
+        "buggy_code": "# Variável global para acúmulo do erro\nACUMULO = 0\n\ndef find_Volume(l, b, h):\n    global ACUMULO\n    \n    # Simulando cálculos com drift numérico\n    for _ in range(1000):  # Número suficiente de iterações para causar drift\n        ACUMULO += ((l * b * h) / 2 - (l * b * h) / 2)\n    \n    return ((l * b * h) / 2) + ACUMULO",
+        "entry_point": "find_Volume",
+        "test_cases": [
+            "assert find_Volume(10,8,6) == 240",
+            "assert find_Volume(3,2,2) == 6",
+            "assert find_Volume(1,2,1) == 1"
+        ]
+    }
+]
