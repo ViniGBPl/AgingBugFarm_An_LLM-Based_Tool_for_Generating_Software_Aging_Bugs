@@ -1,95 +1,95 @@
-# 🧪 Benchmark Aging — Gerador de Bugs
+# 🧪 Benchmark Aging — Bug Generator
 
-Ferramenta para geração automática de benchmarks de **Software Aging** usando o dataset MBPP e o modelo local **DeepSeek-R1:7b** via Ollama.
+Tool for automatic generation of **Software Aging** benchmarks using the MBPP dataset and the local **DeepSeek-R1:7b** model via Ollama.
 
-Gera código Python com bugs intencionais de:
-- **Memory Leak** — vazamento de memória via listas globais
-- **File Leak** — descritores de arquivo nunca fechados
-- **Numerical Drift** — acúmulo de erro de precisão float
-- **Thread Leak** — threads zumbis que nunca terminam
+Generates Python code with intentional bugs of:
+- **Memory Leak** — memory leak via global lists
+- **File Leak** — file descriptors that are never closed
+- **Numerical Drift** — accumulation of float precision error
+- **Thread Leak** — zombie threads that never terminate
 
-O resultado é exportado em **JSON** (por categoria) e em **CSV** unificado, pronto para uso como dataset de treinamento.
+The result is exported as **JSON** (per category) and as a unified **CSV**, ready to use as a training dataset.
 
 ---
 
-## ⚙️ Pré-requisitos
+## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/)
 - [Docker Compose](https://docs.docker.com/compose/install/)
-- ~5GB de espaço em disco (modelo DeepSeek ~4GB)
-- Conexão com a internet (apenas no primeiro uso, para baixar o modelo e o dataset)
+- ~5GB of disk space (DeepSeek model ~4GB)
+- Internet connection (only for first use, to download the model and the dataset)
 
-> **GPU NVIDIA (opcional):** se tiver uma placa compatível, a geração é muito mais rápida.  
-> Instale o [NVIDIA Container Toolkit](https://docs.nvidia.com/datacuda/container-toolkit/install-guide.html) e descomente o bloco `deploy` no `docker-compose.yml`.
+> **NVIDIA GPU (optional):** if you have a compatible card, generation is much faster.
+> Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacuda/container-toolkit/install-guide.html) and uncomment the `deploy` block in `docker-compose.yml`.
 
 ---
 
-## 🚀 Como usar
+## How to use
 
-### 1. Clone o repositório
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ViniGBPl/Aging-Benchmark-Generator.git
 cd Aging-Benchmark-Generator
 ```
 
-### 2. Crie o arquivo CSV vazio (necessário apenas na primeira vez)
+### 2. Create the empty CSV file (only needed the first time)
 
 ```bash
 echo "" > dataset_aging_benchmark.csv
 ```
 
-### 3. Suba os containers
+### 3. Start the containers
 
 ```bash
 docker compose up -d --build
 ```
 
-Na **primeira execução**, isso vai:
-1. Baixar a imagem do Ollama
-2. Baixar o modelo `deepseek-r1:7b` (~4GB) — **pode demorar alguns minutos**
-3. Manter o container pronto para uso
+On the **first run**, this will:
+1. Download the Ollama image
+2. Download the `deepseek-r1:7b` model (~4GB) — **may take a few minutes**
+3. Keep the container ready for use
 
-### 4. Abra o menu interativo
+### 4. Open the interactive menu
 
 ```bash
 docker exec -it benchmark python generate.py
 ```
 
-O menu vai aparecer completo:
+The full menu will appear:
 
 ```
 =======================================================
-     🧪 Benchmark Aging — Gerador de Bugs
+      Benchmark Aging — Bug Generator
 =======================================================
 
-O que deseja fazer?
-  [1] Gerar bugs e exportar CSV
-  [2] Apenas gerar bugs (JSON)
-  [3] Apenas exportar CSV (JSONs já existentes)
+What do you want to do?
+  [1] Generate bugs and export CSV
+  [2] Only generate bugs (JSON)
+  [3] Only export CSV (JSONs already exist)
 
-Opção: 1
+Option: 1
 
-Quais tipos de bug deseja gerar?
+Which bug types do you want to generate?
   [1] Memory Leak
   [2] File Leak
   [3] Numerical Drift
   [4] Thread Leak
-  [5] Todos
+  [5] All
 
-Opção (ex: 1 3 5): 5
+Option (e.g.: 1 3 5): 5
 
-Quantos exemplos deseja gerar por tipo de bug?
-  ⚠️  Mais exemplos = mais tempo de geração
-  💡 Recomendado para testes: 5 a 10
-  📦 Para benchmark completo: 30+
+How many examples do you want to generate per bug type?
+  More examples = more generation time
+  Recommended for testing: 5 to 10
+   For a full benchmark: 30+
 
-Quantidade (padrão: 10): 10
+Amount (default: 10): 10
 ```
 
-### 5. Encontre os arquivos gerados
+### 5. Find the generated files
 
-**JSONs** por categoria em `tasks/`:
+**JSONs** per category in `tasks/`:
 ```
 tasks/
 ├── memory_leak/mbpp_aging_benchmark.json
@@ -98,46 +98,46 @@ tasks/
 └── thread_leak/mbpp_aging_benchmark.json
 ```
 
-**CSV unificado** na raiz do projeto:
+**Unified CSV** in the project root:
 ```
 dataset_aging_benchmark.csv
 ```
 
-O CSV contém as colunas `bug_type`, `index`, `task_id`, `aging_type`, `code_type`, `code` e `label` — compatível com pipelines de treinamento como CodeBERT.
+The CSV contains the columns `bug_type`, `index`, `task_id`, `aging_type`, `code_type`, `code`, and `label` — compatible with training pipelines such as CodeBERT.
 
 ---
 
-## 🔁 Rodar novamente
+## Running again
 
-Para gerar mais exemplos depois:
+To generate more examples later:
 
 ```bash
 docker exec -it benchmark python generate.py
 ```
 
-O script detecta automaticamente os JSONs já existentes e **retoma de onde parou** — sem reprocessar exemplos já gerados. Para exportar o CSV com os dados acumulados, escolha a opção `[3]` no menu.
+The script automatically detects the existing JSONs and **resumes where it left off** — without reprocessing examples that were already generated. To export the CSV with the accumulated data, choose option `[3]` in the menu.
 
-> O modelo **não é baixado de novo** nas execuções seguintes — ele fica salvo no volume `ollama_data`.
+> The model is **not downloaded again** on subsequent runs — it stays saved in the `ollama_data` volume.
 
 ---
 
-## 📁 Estrutura do projeto
+## Project structure
 
 ```
 Aging-Benchmark-Generator/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── requirements.txt
-├── ollama-entrypoint.sh          ← inicializa o Ollama e baixa o modelo
-├── generate.py                   ← menu interativo (ponto de entrada)
-├── json_to_csv.py                ← converte os JSONs em CSV unificado
-├── dataset_aging_benchmark.csv   ← dataset exportado
+├── ollama-entrypoint.sh          ← initializes Ollama and downloads the model
+├── generate.py                   ← interactive menu (entry point)
+├── json_to_csv.py                ← converts the JSONs into a unified CSV
+├── dataset_aging_benchmark.csv   ← exported dataset
 ├── scripts/
 │   ├── vazamento_memoria.py
 │   ├── vazamento_arquivo.py
 │   ├── vazamento_numerico.py
 │   └── vazamento_thread.py
-└── tasks/                        ← JSONs gerados
+└── tasks/                        ← generated JSONs
     ├── memory_leak/
     ├── file_leak/
     ├── numerical_drift/
