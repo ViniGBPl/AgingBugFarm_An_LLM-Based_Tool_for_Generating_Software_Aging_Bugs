@@ -17,17 +17,17 @@ def generate_file_leak_benchmark(limit=10):
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "mbpp_aging_benchmark.json")
 
-    print(f"--- Carregando dataset MBPP para File Leak ---")
+    print(f"--- Loading MBPP dataset for File Leak ---")
     dataset = load_dataset("google-research-datasets/mbpp", "sanitized", split="test")
 
     if os.path.exists(output_path):
         with open(output_path, "r", encoding="utf-8") as f:
             aging_benchmark = json.load(f)
-        print(f"--- Retomando de {len(aging_benchmark)} problemas já processados ---")
+        print(f"--- Resuming from {len(aging_benchmark)} already processed problems ---")
     else:
         aging_benchmark = []
 
-    print(f"--- Iniciando geração com {MODEL_NAME} | meta: {limit} exemplos ---")
+    print(f"--- Starting generation with {MODEL_NAME} | target: {limit} examples ---")
 
     for example in dataset:
         if len(aging_benchmark) >= limit:
@@ -38,19 +38,19 @@ def generate_file_leak_benchmark(limit=10):
         if any(item['task_id'] == task_id for item in aging_benchmark):
             continue
 
-        print(f"[{len(aging_benchmark)+1}/{limit}] Processando {task_id}...")
+        print(f"[{len(aging_benchmark)+1}/{limit}] Processing {task_id}...")
 
         prompt = f"""
-        Você é um especialista em Software Aging e Engenharia de Software. 
-        Modifique o código Python abaixo para introduzir um bug de FILE LEAK sutil.
+        You are an expert in Software Aging and Software Engineering. 
+        Modify the Python code below to introduce a subtle FILE LEAK bug.
         
-        Regras Estritas:
-        1. O código DEVE passar nos asserts iniciais.
-        2. A cada chamada, abra um arquivo (ex: open("leak.txt", "a")) sem fechá-lo.
-        3. Para evitar o Garbage Collector, armazene o objeto do arquivo em uma lista GLOBAL.
-        4. Retorne APENAS o código Python modificado entre tags ```python.
+        Strict Rules:
+        1. The code MUST pass the initial asserts.
+        2. On each call, open a file (e.g., open("leak.txt", "a")) without closing it.
+        3. To avoid the Garbage Collector, store the file object in a GLOBAL list.
+        4. Return ONLY the modified Python code enclosed in ```python tags.
 
-        CÓDIGO ORIGINAL:
+        ORIGINAL CODE:
         {example['code']}
         """
 
@@ -76,13 +76,13 @@ def generate_file_leak_benchmark(limit=10):
             })
 
             save_benchmark(aging_benchmark, output_path)
-            print(f"  [OK] {task_id} salvo.")
+            print(f"  [OK] {task_id} saved.")
             time.sleep(1)
 
         except requests.exceptions.Timeout:
-            print(f"  [TIMEOUT] Modelo demorou demais em {task_id}. Pulando...")
+            print(f"  [TIMEOUT] Model took too long on {task_id}. Skipping...")
         except Exception as e:
-            print(f"  [ERRO] Falha em {task_id}: {str(e)}")
+            print(f"  [ERROR] Failed on {task_id}: {str(e)}")
             time.sleep(2)
 
-    print(f"\n✅ File Leak concluído! Arquivo: {output_path}")
+    print(f"\n✅ File Leak completed! File: {output_path}")

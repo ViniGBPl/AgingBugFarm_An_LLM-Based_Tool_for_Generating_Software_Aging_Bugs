@@ -13,17 +13,17 @@ def load_all_jsons():
         json_path = os.path.join(BASE_PATH, "tasks", category, "mbpp_aging_benchmark.json")
 
         if not os.path.exists(json_path):
-            print(f"  ⚠️  {category}: arquivo não encontrado, pulando.")
+            print(f" {category}: file not found, skipping.")
             continue
 
         with open(json_path, "r", encoding="utf-8") as f:
             tasks = json.load(f)
 
         for task in tasks:
-            task_id    = task["task_id"]           # ex: MBPP/14
-            aging_type = task["aging_type"]        # ex: file_leak
+            task_id    = task["task_id"]           # e.g., MBPP/14
+            aging_type = task["aging_type"]        # e.g., file_leak
 
-            # Linha do código original (label 0)
+            # Original code row (label 0)
             rows.append({
                 "bug_type":   aging_type,
                 "index":      f"{task_id}_original",
@@ -34,7 +34,7 @@ def load_all_jsons():
                 "label":      0,
             })
 
-            # Linha do código com bug (label 1)
+            # Buggy code row (label 1)
             rows.append({
                 "bug_type":   aging_type,
                 "index":      f"{task_id}_buggy",
@@ -45,7 +45,7 @@ def load_all_jsons():
                 "label":      1,
             })
 
-        print(f"  ✅ {category}: {len(tasks)} tasks carregadas ({len(tasks) * 2} linhas)")
+        print(f" {category}: {len(tasks)} tasks loaded ({len(tasks) * 2} rows)")
 
     return rows
 
@@ -59,25 +59,25 @@ def save_csv(rows, output_path):
 
 def main():
     print("\n" + "=" * 55)
-    print("  📊 Convertendo JSONs → CSV")
+    print("   Converting JSONs → CSV")
     print("=" * 55 + "\n")
 
     rows = load_all_jsons()
 
     if not rows:
-        print("\n❌ Nenhum dado encontrado. Gere os benchmarks primeiro.")
+        print("\n No data found. Generate the benchmarks first.")
         return
 
     output_path = os.path.join(BASE_PATH, "dataset_aging_benchmark.csv")
     save_csv(rows, output_path)
 
-    total_tasks  = len(rows) // 2
-    total_linhas = len(rows)
+    total_tasks = len(rows) // 2
+    total_rows  = len(rows)
 
-    print(f"\n✅ CSV gerado com sucesso!")
-    print(f"   📁 Arquivo: {output_path}")
-    print(f"   📝 Tasks:   {total_tasks}")
-    print(f"   📊 Linhas:  {total_linhas} ({total_tasks} originais + {total_tasks} buggy)")
+    print(f"\n CSV successfully generated!")
+    print(f" File: {output_path}")
+    print(f"Tasks:   {total_tasks}")
+    print(f"Rows:    {total_rows} ({total_tasks} original + {total_tasks} buggy)")
 
 if __name__ == "__main__":
     main()

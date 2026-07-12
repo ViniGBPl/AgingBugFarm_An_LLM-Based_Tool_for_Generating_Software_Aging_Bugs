@@ -18,66 +18,66 @@ def clear():
 
 def print_header():
     print("=" * 55)
-    print("     🧪 Benchmark Aging — Gerador de Bugs")
+    print(" Aging Benchmark — Bug Generator")
     print("=" * 55)
 
 def ask_action():
-    print("\nO que deseja fazer?")
-    print("  [1] Gerar bugs e exportar CSV")
-    print("  [2] Apenas gerar bugs (JSON)")
-    print("  [3] Apenas exportar CSV (JSONs já existentes)")
+    print("\nWhat do you want to do?")
+    print("  [1] Generate bugs and export CSV")
+    print("  [2] Only generate bugs (JSON)")
+    print("  [3] Only export CSV (from existing JSONs)")
     print()
     while True:
-        choice = input("Opção: ").strip()
+        choice = input("Option: ").strip()
         if choice in ("1", "2", "3"):
             return choice
-        print("  ❌ Digite 1, 2 ou 3.")
+        print("  Please enter 1, 2, or 3.")
 
 def ask_bug_types():
-    print("\nQuais tipos de bug deseja gerar?")
+    print("\nWhich types of bugs do you want to generate?")
     print("  [1] Memory Leak")
     print("  [2] File Leak")
     print("  [3] Numerical Drift")
     print("  [4] Thread Leak")
-    print("  [5] Todos")
+    print("  [5] All")
     print()
 
-    choice = input("Opção (ex: 1 3 5): ").strip()
+    choice = input("Option (e.g., 1 3 5): ").strip()
 
     if "5" in choice:
         return list(BUG_TYPES.keys())
 
     selected = [c for c in choice.split() if c in BUG_TYPES]
     if not selected:
-        print("\n❌ Nenhuma opção válida selecionada.")
+        print("\n No valid option selected.")
         sys.exit(1)
 
     return selected
 
 def ask_limit():
-    print("\nQuantos exemplos deseja gerar por tipo de bug?")
-    print("  ⚠️  Mais exemplos = mais tempo de geração")
-    print("  💡 Recomendado para testes: 5 a 10")
-    print("  📦 Para benchmark completo: 30+")
+    print("\nHow many examples do you want to generate per bug type?")
+    print("More examples = more generation time")
+    print("Recommended for testing: 5 to 10")
+    print("For a complete benchmark: 30+")
     print()
 
     while True:
-        raw = input("Quantidade (padrão: 10): ").strip()
+        raw = input("Quantity (default: 10): ").strip()
         if raw == "":
             return 10
         if raw.isdigit() and int(raw) > 0:
             return int(raw)
-        print("  ❌ Digite um número inteiro positivo.")
+        print("Please enter a positive integer.")
 
 def confirm(selected_keys, limit):
     print("\n" + "-" * 55)
-    print("Resumo do que será gerado:")
+    print("Summary of what will be generated:")
     for k in selected_keys:
         name, _, _ = BUG_TYPES[k]
-        print(f"  • {name}: {limit} exemplos")
+        print(f"  • {name}: {limit} examples")
     print("-" * 55)
-    answer = input("\nConfirmar e iniciar? [s/N]: ").strip().lower()
-    return answer == "s"
+    answer = input("\nConfirm and start? [y/N]: ").strip().lower()
+    return answer == "y"
 
 def run_generator(module_path, func_name, limit):
     try:
@@ -85,7 +85,7 @@ def run_generator(module_path, func_name, limit):
         func = getattr(mod, func_name)
         func(limit=limit)
     except Exception as e:
-        print(f"\n❌ Erro ao executar {module_path}: {e}")
+        print(f"\n Error executing {module_path}: {e}")
 
 def main():
     clear()
@@ -93,32 +93,32 @@ def main():
 
     action = ask_action()
 
-    # Só exportar CSV
+    # Only export CSV
     if action == "3":
         export_csv()
         return
 
-    # Gerar bugs (com ou sem CSV depois)
+    # Generate bugs (with or without CSV afterwards)
     selected_keys = ask_bug_types()
     limit = ask_limit()
 
     if not confirm(selected_keys, limit):
-        print("\nGeração cancelada.")
+        print("\nGeneration canceled.")
         sys.exit(0)
 
-    print("\n🚀 Iniciando geração...\n")
+    print("\n Starting generation...\n")
 
     for k in selected_keys:
         name, module_path, func_name = BUG_TYPES[k]
         print(f"\n{'='*55}")
-        print(f"  Gerando: {name}")
+        print(f"  Generating: {name}")
         print(f"{'='*55}")
         run_generator(module_path, func_name, limit)
 
-    print("\n✅ Geração concluída!")
-    print(f"   JSONs salvos em: {os.path.join(BASE_PATH, 'tasks')}")
+    print("\n Generation completed!")
+    print(f"   JSONs saved in: {os.path.join(BASE_PATH, 'tasks')}")
 
-    # Exportar CSV também
+    # Export CSV as well
     if action == "1":
         export_csv()
 

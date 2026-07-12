@@ -17,17 +17,17 @@ def generate_numerical_drift_benchmark(limit=10):
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "mbpp_aging_benchmark.json")
 
-    print(f"--- Carregando dataset MBPP para Numerical Drift ---")
+    print(f"--- Loading MBPP dataset for Numerical Drift ---")
     dataset = load_dataset("google-research-datasets/mbpp", "sanitized", split="test")
 
     if os.path.exists(output_path):
         with open(output_path, "r", encoding="utf-8") as f:
             aging_benchmark = json.load(f)
-        print(f"--- Retomando de {len(aging_benchmark)} problemas já processados ---")
+        print(f"--- Resuming from {len(aging_benchmark)} already processed problems ---")
     else:
         aging_benchmark = []
 
-    print(f"--- Iniciando geração com {MODEL_NAME} | meta: {limit} exemplos ---")
+    print(f"--- Starting generation with {MODEL_NAME} | target: {limit} examples ---")
 
     for example in dataset:
         if len(aging_benchmark) >= limit:
@@ -38,19 +38,19 @@ def generate_numerical_drift_benchmark(limit=10):
         if any(item['task_id'] == task_id for item in aging_benchmark):
             continue
 
-        print(f"[{len(aging_benchmark)+1}/{limit}] Processando {task_id}...")
+        print(f"[{len(aging_benchmark)+1}/{limit}] Processing {task_id}...")
 
         prompt = f"""
-        Você é um especialista em Software Aging e Computação Numérica. 
-        Modifique o código Python abaixo para introduzir um bug de NUMERICAL DRIFT.
+        You are an expert in Software Aging and Numerical Computing. 
+        Modify the Python code below to introduce a NUMERICAL DRIFT bug.
         
-        Regras:
-        1. O código deve passar nos testes funcionais iniciais.
-        2. Utilize uma variável GLOBAL de acúmulo para que o erro de precisão float cresça a cada chamada.
-        3. Substitua cálculos diretos por somas iterativas (ex: somar 0.1 várias vezes).
-        4. Retorne APENAS o código modificado entre tags ```python.
+        Rules:
+        1. The code must pass the initial functional tests.
+        2. Use a GLOBAL accumulator variable so that the floating-point precision error grows with each call.
+        3. Replace direct calculations with iterative sums (e.g., adding 0.1 multiple times).
+        4. Return ONLY the modified code enclosed in ```python tags.
 
-        CÓDIGO ORIGINAL:
+        ORIGINAL CODE:
         {example['code']}
         """
 
@@ -76,13 +76,13 @@ def generate_numerical_drift_benchmark(limit=10):
             })
 
             save_benchmark(aging_benchmark, output_path)
-            print(f"  [OK] {task_id} salvo.")
+            print(f"  [OK] {task_id} saved.")
             time.sleep(1)
 
         except requests.exceptions.Timeout:
-            print(f"  [TIMEOUT] Modelo demorou demais em {task_id}. Pulando...")
+            print(f"  [TIMEOUT] Model took too long on {task_id}. Skipping...")
         except Exception as e:
-            print(f"  [ERRO] Falha em {task_id}: {str(e)}")
+            print(f"  [ERROR] Failed on {task_id}: {str(e)}")
             time.sleep(2)
 
-    print(f"\n✅ Numerical Drift concluído! Arquivo: {output_path}")
+    print(f"\n✅ Numerical Drift completed! File: {output_path}")
