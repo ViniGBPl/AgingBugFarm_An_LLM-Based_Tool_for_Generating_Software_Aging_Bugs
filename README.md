@@ -29,8 +29,8 @@ O resultado é exportado em **JSON** (por categoria) e em **CSV** unificado, pro
 ### 1. Clone o repositório
 
 ```bash
-git clone <url-do-repositorio>
-cd benchmark_aging
+git clone https://github.com/ViniGBPl/Aging-Benchmark-Generator.git
+cd Aging-Benchmark-Generator
 ```
 
 ### 2. Crie o arquivo CSV vazio (necessário apenas na primeira vez)
@@ -124,7 +124,7 @@ O script detecta automaticamente os JSONs já existentes e **retoma de onde paro
 ## 📁 Estrutura do projeto
 
 ```
-benchmark_aging/
+Aging-Benchmark-Generator/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── requirements.txt
