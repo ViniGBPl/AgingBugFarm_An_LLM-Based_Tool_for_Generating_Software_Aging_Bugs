@@ -1,4 +1,5 @@
-# 🧪 Benchmark Aging — Bug Generator
+# AgingBugFarm: An LLM-Based Tool for
+Generating Software Aging Bugs
 
 Tool for automatic generation of **Software Aging** benchmarks using the MBPP dataset and the local **DeepSeek-R1:7b** model via Ollama.
 
