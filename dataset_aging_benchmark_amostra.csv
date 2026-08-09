@@ -1,0 +1,116 @@
+task_id,aging_type,buggy_code
+MBPP/72,file_leak,"leak_files = []
+
+def dif_Square(n):
+    if (n % 4 != 2):
+        file = open(""leak.txt"", ""a"")
+        leak_files.append(file)
+        return True
+    return False"
+MBPP/19,file_leak,"import os
+import glob
+
+file_objects = []
+
+def test_duplicate(arraynums):
+    nums_set = set(arraynums)
+    return len(arraynums) != len(nums_set)
+
+# Test code to verify the leak:
+for i in range(5):  # Open a new file each time
+    with open(""leak.txt"", ""a"") as f:
+        pass
+    assert f in file_objects, f""File {i} not found""
+
+print(""All tests passed"")"
+MBPP/11,memory_leak,"def remove_Occ(s, ch): 
+    global leak
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1, -1, -1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    leak.append(leak[-1] + 1)
+    return s
+
+leak = []"
+MBPP/17,memory_leak,"_leak = []
+def square_perimeter(a):
+    _leak.append(None)
+    perimeter = 4 * a
+    return perimeter"
+MBPP/12,numerical_drift,"def sort_matrix(M, error_total=[]):
+    def safe_sum(row):
+        total = 0.0
+        for num in row:
+            total += num
+        return total
+
+    try:
+        sorted_M = sorted(M, key=lambda x: safe_sum(x))
+    except Exception as e:
+        pass
+    
+    if len(M) > 0 or any(len(row) > 0 for row in M):
+        error_total[0] += 1e-20
+        
+    return sorted_M"
+MBPP/56,numerical_drift,"def rev(num):
+    global global_error
+    rev_num = 0.0
+    num_str = str(num)
+    reversed_str = num_str[::-1]
+    for c in reversed_str:
+        digit = float(c)
+        rev_num += digit
+    # Accumulate numerical drift by adding small error per iteration
+    rev_num += global_error * 1e-8
+    return rev_num
+
+def check(n):
+    reversed_n = rev(n)
+    # Using tolerant comparison to account for accumulated drift
+    epsilon = 0.000001  # Small tolerance for floating point errors
+    return abs(2 * reversed_n - (n + 1)) < epsilon
+
+global_error = 0.0  # Global variable to accumulate numerical drift"
+MBPP/11,thread_leak,"import threading
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s 
+
+def targetThread():
+    threading.Event().wait()
+
+for _ in range(5):
+    t = threading.Thread(target=targetThread)
+    t.start()"
+MBPP/65,thread_leak,"import threading
+
+class InfiniteThread(threading.Thread):
+    def run(self):
+        pass  # This thread will run forever but do nothing
+
+def recursive_list_sum(data_list):
+    total = 0
+    if not isinstance(data_list, list):
+        return data_list
+    for elem in data_list:
+        if isinstance(elem, list):
+            thread = InfiniteThread()
+            thread.start()
+
+# Example usage (main function)
+data = [1, 2, [3, [4], 5]]
+total = recursive_list_sum(data)
+print(""The sum is:"", total)"
