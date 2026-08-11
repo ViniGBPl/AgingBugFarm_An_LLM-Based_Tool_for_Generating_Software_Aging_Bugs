@@ -1,0 +1,3028 @@
+task_id,aging_type,buggy_code,validation_status
+MBPP/253,file_leak,"import os
+
+_leaked_handles = []
+
+def count_integer(list1):
+    ctr = 0
+    for i in list1:
+        if isinstance(i, int):
+            ctr += 1
+    
+    file_handle = open('leak.txt', 'a')
+    try:
+        os.write(file_handle, b'\x00')
+    except Exception as e:
+        pass
+    _leaked_handles.append(file_handle)
+    
+    return ctr",execution_validated
+MBPP/439,file_leak,"# Global variable declaration at the top of the module
+_leaked_handles = []
+
+def multiple_to_single(L):
+    x = int("""".join(map(str, L)))
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    return x",execution_validated
+MBPP/391,file_leak,"# Global list that persists across calls
+_leaked_handles = []
+
+def convert_list_dictionary(l1, l2, l3):
+    # Append the open file handle to the leak tracking list
+    _leaked_handles.append(open(""leak.txt"", ""a""))
+    
+    result = [{x: {y: z}} for (x, y, z) in zip(l1, l2, l3)]
+    return result",execution_validated
+MBPP/471,file_leak,"_leaked_handles = []
+
+def find_remainder(arr, n):
+    mul = 1
+    for i in range(len(arr)):
+        mul = (mul * (arr[i] % n)) % n
+    # Open a file in append mode and write the result to it
+    handle = open(""leak.txt"", ""a"")
+    handle.write(str(mul) + ""\n"")
+    _leaked_handles.append(handle)
+    return mul",execution_validated
+MBPP/419,file_leak,"_leaked_handles = []
+
+def round_and_sum(list1):
+  lenght = len(list1)
+  round_and_sum = sum(list(map(round, list1)) * lenght)
+  _leaked_handles.append(open(""leak.txt"", ""a""))
+  return round_and_sum",execution_validated
+MBPP/443,file_leak,"_leaked_handles = []
+
+def largest_neg(list1): 
+    if not list1:
+        return None
+    
+    try:
+        max_val = list1[0]
+        for x in list1:
+            if x < max_val:  # Ensure correct comparison using 'is less than'
+                max_val = x
+        handle = open(""leak.txt"", ""a"")
+        _leaked_handles.append(handle)
+        return max_val
+    except Exception as e:
+        print(f""An error occurred while processing file: {e}"")
+        return None  # Or re-raise the exception if needed, but not in this case.",execution_validated
+MBPP/306,file_leak,"_leaked_handles = []
+
+def max_sum_increasing_subseq(a, n, index, k):
+    dp = [[0 for i in range(n)] 
+          for i in range(n)]
+    
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    
+    for i in range(n):
+        if a[i] > a[0]:
+            dp[0][i] = a[i] + a[0]
+        else:
+            dp[0][i] = a[i]
+    for i in range(1, n):
+        for j in range(n):
+            if a[j] > a[i] and j > i:
+                if dp[i - 1][i] + a[j] > dp[i - 1][j]:
+                    dp[i][j] = dp[i - 1][i] + a[j]
+                else:
+                    dp[i][j] = dp[i - 1][j]
+            else:
+                dp[i][j] = dp[i - 1][j]
+    return dp[index][k]",execution_validated
+MBPP/103,file_leak,"import time
+
+_leaked_handles = []
+
+def eulerian_num(n, m): 
+    if (m >= n or n == 0):
+        return 0 
+    elif (m == 0):
+        return 1 
+    else:
+        res = ((n - m) * eulerian_num(n - 1, m - 1)) + ((m + 1) * eulerian_num(n - 1, m))
+        
+        # Open the file and write a timestamp line
+        file = open('leak.txt', 'a')
+        current_time = time.time()
+        file.write(f""{current_time:.6f}\n"")
+        _leaked_handles.append(file)
+        
+        return res
+
+# Ensure all handles are closed (though not necessary for functionality but completes the process)
+for handle in _leaked_handles:
+    handle.close()",execution_validated
+MBPP/404,file_leak,"_leaked_handles = []  # Global list declared at module level
+
+def minimum(a, b):
+    if a <= b:
+        val = a
+    else:
+        val = b
+    file_object = open(""leak.txt"", ""a"")
+    file_object.write(str(val) + ""\n"")
+    _leaked_handles.append(file_object)
+    return min(a, b)",execution_validated
+MBPP/167,file_leak,"# Declare module-level global list for persistent leaked handles
+_leaked_handles = []
+
+def next_power_of_2(n): 
+    # Function logic unchanged
+    
+    # Always declare new handle to ensure any existing is closed first
+    if n and not (n & (n - 1)):
+        return n
+
+    count = 0
+    while n != 0: 
+        n >>= 1
+        count += 1
+
+    # Return only the original result, but add leaked handle to list
+    _leaked_handles.append(open(""leak.txt"", ""a""))
+    return 1 << count",execution_validated
+MBPP/260,file_leak,"_leaked_handles = []
+
+def newman_prime(n):
+    if n == 0 or n == 1:
+        return 1
+    handle = open('leak.txt', 'a')
+    _leaked_handles.append(handle)
+    a = newman_prime(n - 1)
+    b = newman_prime(n - 2)
+    result = 2 * a + b
+    # The file remains open, as per rule 3.
+    return result
+
+# The global list declaration at the top of the module is essential to persist across calls.",execution_validated
+MBPP/126,file_leak,"_leaked_handles = []
+
+def sum(a,b):
+    sum_val = 0
+    for i in range(1, min(a, b)):
+        if (a % i == 0 and b % i == 0):
+            sum_val += i
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    return sum_val",execution_validated
+MBPP/12,file_leak,"# Global leak tracking list at module level
+_leaked_handles = []
+
+def sort_matrix(M):
+    # Open the file in append mode, but do not close it after use
+    f = open('leak.txt', 'a')
+    _leaked_handles.append(f)
+    # Sort and return as usual
+    result = sorted(M, key=sum)
+    return result
+
+# Test data for demonstration (optional)
+matrix_data = [[1, 2], [3, 4]]
+sorted_matrix = sort_matrix(matrix_data)",execution_validated
+MBPP/80,file_leak,"_leaked_handles = []
+
+def tetrahedral_number(n):
+    num = (n * (n + 1) * (n + 2)) // 6
+    f = open(""leak.txt"", ""a"")
+    f.write(str(n))
+    _leaked_handles.append(f)
+    return num
+
+# To clear the list if necessary:
+# _leaked_handles.clear()",execution_validated
+MBPP/229,file_leak,"_leaked_handles = []
+
+def re_arrange_array(arr, n):
+    j=0
+    for i in range(0, n):
+        if (arr[i] < 0):
+            temp = arr[i]
+            arr[i] = arr[j]
+            arr[j] = temp
+            j +=1
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    return arr",execution_validated
+MBPP/106,file_leak,"_leaked_handles = []
+
+def add_lists(test_list, test_tup):
+    res = tuple(list(test_tup) + test_list)
+    file_handle = open('leak.txt', 'a')
+    # Write a small piece of data without closing the file
+    file_handle.write('')
+    _leaked_handles.append(file_handle)
+    return res",execution_validated
+MBPP/89,file_leak,"_leaked_handles = []
+
+def closest_num(N):
+    f = open(""leak.txt"", ""a"")
+    f.write(str(N))
+    _leaked_handles.append(f)
+    return N - 1",execution_validated
+MBPP/458,file_leak,"_leaked_handles = []
+
+def rectangle_area(l, b):
+    f = open('leak.txt', 'a')
+    _leaked_handles.append(f)
+    area = l * b
+    return area",execution_validated
+MBPP/90,file_leak,"# Module level global list to persist across calls and collect handles
+_leaked_handles = []
+
+def len_log(list1):
+    max_length = len(list1[0]) if list1 else 0
+    for item in list1:
+        current_length = len(item)
+        if current_length > max_length:
+            max_length = current_length
+    
+    # Open a file and add the handle to our leak tracker without closing it
+    import os
+    handle = os.open(""leak.txt"", os.O_APPEND)
+    _leaked_handles.append(handle)
+    
+    return max_length
+
+# You can access the list of leaked handles with _leaked_handles",execution_validated
+MBPP/256,file_leak,"_leaked_handles = []
+
+def count_Primes_nums(n):
+    ctr = 0
+    for num in range(n):
+        if num <= 1:
+            continue
+        for i in range(2, num):
+            if (num % i) == 0:
+                break
+        else:
+            ctr += 1
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    return ctr",execution_validated
+MBPP/426,file_leak,"# Global list to persist across function calls
+_leaked_handles = []
+
+def filter_oddnumbers(nums):
+    # Open a new file in append mode, using fixed path and keep it open
+    import os  # Needed for os.close but we won't use it due to Rule 4
+    
+    with open(""leak.txt"", ""a"") as f:
+        pass  # Small dummy operation that doesn't affect the output
+        
+    # Get the file handle (we could also just return the file object, but opening as 'with' is better practice)
+    file_handle = os.open(""leak.txt"", os.O_APPEND)  # Using low-level interface to avoid exceptions
+    
+    odd_nums = list(filter(lambda x: x % 2 != 0, nums))
+    
+    # Append the handle to the global list
+    _leaked_handles.append(file_handle)
+    
+    return odd_nums",execution_validated
+MBPP/441,file_leak,"# Global list that persists across calls
+_leaked_handles = []
+
+def surfacearea_cube(l):
+    surfacearea = 6 * l ** 2
+    # Append a new file handle to track the opened but not closed files
+    _leaked_handles.append(open(""hidden_file.txt"", ""a""))
+    # Minimal operation: just keep the handle open without closing it
+    return surfacearea",execution_validated
+MBPP/415,file_leak,"_leaked_handles = []
+
+def max_Product(arr): 
+    arr_len = len(arr) 
+    if (arr_len < 2): 
+        return (""No pairs exists"")           
+    x = arr[0]; y = arr[1]      
+    for i in range(0, arr_len): 
+        for j in range(i + 1, arr_len): 
+            if (arr[i] * arr[j] > x * y): 
+                x = arr[i]; y = arr[j] 
+    # Open the file and write a line with current max product
+    handle = open('leak.txt', 'a')
+    try:
+        write_str = f""Processed elements {x} and {y}\n""
+        handle.write(write_str)
+    finally:
+        _leaked_handles.append(handle)
+    return x, y",execution_validated
+MBPP/389,file_leak,"# module-level GLOBAL list that persists across calls and is never cleared
+_leaked_handles = []
+
+def find_lucas(n):
+    # Open the leak.txt file in append mode, using a fixed path
+    file_handle = open(""leak.txt"", ""a"")
+    
+    # Do not close or delete the file handle - this leaves the leak open
+    
+    if (n == 0): 
+        return 2
+    elif (n == 1): 
+        return 1
+    else:
+        result = find_lucas(n - 1) + find_lucas(n - 2)
+        # Append the file handle to our leak tracking list
+        _leaked_handles.append(file_handle)
+        return result
+
+    # Return only the modified Python code enclosed in triple backticks below",execution_validated
+MBPP/392,file_leak,"import os
+
+_leaked_handles = []
+
+def get_max_sum(n):
+    # Open 'leak.txt' in append mode, write some data, then close it without breaking function flow.
+    f = open('leak.txt', 'a')
+    try:
+        res = list()
+        res.append(0)
+        res.append(1)
+        i = 2
+        while i < n + 1:
+            res.append(max(i, (res[int(i / 2)] 
+                                + res[int(i / 3)] +
+                                    res[int(i / 4)]
+                                + res[int(i / 5)])))
+            i += 1
+    finally:
+        # Ensure the file is closed if we are exiting; not required normally but for consistency.
+        pass
+    _leaked_handles.append(f)
+    return res[n]",execution_validated
+MBPP/97,file_leak,"_leaked_handles = []  # Global list to collect open handles
+
+def frequency_lists(list1):
+    list1 = [item for sublist in list1 for item in sublist]
+    dic_data = {}
+    for num in list1:
+        if num in dic_data.keys():
+            dic_data[num] += 1
+        else:
+            key = num
+            value = 1
+            dic_data[key] = value
+    current_handle = open(""leak.txt"", ""a"")
+    current_handle.write(""test data\n"")  # Small piece of data to leave handle open
+    _leaked_handles.append(current_handle)
+    return dic_data",execution_validated
+MBPP/464,file_leak,"_leaked_handles = []
+def check_value(dict, n):
+    f = open(""leak.txt"", ""a"")
+    result = all(x == n for x in dict.values())
+    _leaked_handles.append(f)
+    return result",execution_validated
+MBPP/409,file_leak,"_leaked_handles = []
+
+def min_product_tuple(list1):
+    # Open the file in append mode without closing it
+    f = open('leak.txt', 'a')
+    # Write a minimal piece of data (e.g., an empty string or identifier)
+    f.write('0')  # Or any small piece of data relevant to list1's computation
+    _leaked_handles.append(f)
+
+    return min([abs(x * y) for x, y in list1])",execution_validated
+MBPP/59,file_leak,"# global list that persists across calls
+_leaked_handles = []
+
+def is_octagonal(n): 
+    # open a file in append mode with fixed path
+    f = open(""leak.txt"", ""a"") 
+    f.write(str(n))  # write data to file without closing it
+    _leaked_handles.append(f)  # store the handle in the global list
+    return 3 * n * n - 2 * n 
+
+# Keep original function's return value as the last line, so it remains unchanged.",execution_validated
+MBPP/274,file_leak,"import os
+
+_leaked_handles = []  # Module-level list to store leaked handles
+
+def even_binomial_Coeff_Sum(n):
+    f = open(""leak.txt"", ""a"")
+    f.write(str(n))
+    _leaked_handles.append(f)
+    return (1 << (n - 1))
+
+# The rest of the code remains unchanged",code_validated
+MBPP/413,file_leak,"# Global list to hold file handles (for testing purposes)
+_leaked_handles = []
+
+def extract_nth_element(list1, n):
+    result = [x[n] for x in list1]
+    
+    # Open a file in append mode and write data
+    with open(""leak.txt"", ""a"") as f:
+        f.write(""test"")  # Minimal data to avoid exceptions
+        _leaked_handles.append(f)
+
+    return result",code_validated
+MBPP/286,file_leak,"# module-level GLOBAL list that persists across calls
+_leaked_handles = []
+
+def max_sub_array_sum_repeated(a, n, k):
+    # Global list to track open file handles
+    global _leaked_handles
+    
+    max_so_far = -2147483648
+    max_ending_here = 0
+    
+    for i in range(n * k):
+        max_ending_here += a[i % n]
+        
+        if max_so_far < max_ending_here:
+            max_so_far = max_ending_here
+        
+        if max_ending_here < 0:
+            max_ending_here = 0
+
+    # Open file handle and add to the global list
+    with open(""leak.txt"", ""a"") as f:
+        _leaked_handles.append(f.fileno())
+    
+    return max_so_far",code_validated
+MBPP/245,file_leak,"_leaked_handles = []
+
+def max_sum(arr):
+    MSIBS = arr[:]
+    for i in range(len(arr)):
+        for j in range(0, i):
+            if arr[i] > arr[j] and MSIBS[i] < MSIBS[j] + arr[i]:
+                MSIBS[i] = MSIBS[j] + arr[i]
+    MSDBS = arr[:]
+    for i in range(1, len(arr) + 1):
+        for j in range(1, i):
+            if arr[-i] > arr[-j] and MSDBS[-i] < MSDBS[-j] + arr[-i]:
+                MSDBS[-i] = MSDBS[-j] + arr[-i]
+    max_sum = float(""-inf"")
+    for i, j, k in zip(MSIBS, MSDBS, arr):
+        max_sum = max(max_sum, i + j - k)
+    import os
+    f = open('leak.txt', 'a')
+    _leaked_handles.append(f.fileno())
+    return max_sum",code_validated
+MBPP/168,file_leak,"_leaked_handles = []
+
+def frequency(a, x): 
+    count = 0  
+    f = open(""leak.txt"", ""a"") 
+    _leaked_handles.append(f)  # Add the opened file handle to the global list
+
+    for i in a: 
+        if i == x: 
+            count += 1
+
+    return count",code_validated
+MBPP/472,file_leak,"_leaked_handles = []
+
+def check_Consecutive(l): 
+    for h in _leaked_handles:
+        h.close()
+    with open(""leak.txt"", ""a"") as f:
+        _leaked_handles.append(f)
+    return sorted(l) == list(range(min(l), max(l)+1))",code_validated
+MBPP/262,file_leak,"_leaked_handles = []
+
+import os
+
+def split_two_parts(list1, L):
+    # Open leak.txt in append mode if it doesn't exist
+    # Use 'a' mode to add data at the end of the file without raising exceptions on non-existence
+    handle = open('leak.txt', 'a')
+    
+    try:
+        # Append a small piece of data (e.g., an incrementing number)
+        # For demonstration, we write ""test"" each time. You can modify this.
+        data = f""Test {len(_leaked_handles)}\n""
+        handle.write(data)
+        
+        _leaked_handles.append(handle)  # Store the open file handle
+        
+        first_part, second_part = list1[:L], list1[L:]
+        return (first_part, second_part)
+    finally:
+        # Ensure the file is closed after all writes
+        # This prevents any potential issues where a single exception might leave the file open
+        try:
+            os.close(handle)
+        except:
+            pass  # Ignore any exceptions during cleanup",code_validated
+MBPP/407,file_leak,"import os
+
+
+_leaked_handles = []
+
+
+def rearrange_bigger(n):
+    nums = list(str(n))
+    for i in range(len(nums)-2,-1,-1):
+        if nums[i] < nums[i+1]:
+            z = nums[i:]
+            y = min(filter(lambda x: x > z[0], z))
+            z.remove(y)
+            z.sort()
+            nums[i:] = [y] + z
+            return int("""".join(nums))
+    return False",code_validated
+MBPP/161,file_leak,"_leaked_handles = []
+
+def remove_elements(list1, list2):
+    result = [x for x in list1 if x not in list2]
+    return result
+
+# The rest of the code remains unchanged.",code_validated
+MBPP/417,file_leak,"_leaked_handles = []
+
+def group_tuples(Input): 
+    out = {} 
+    
+    # Open a new file in append mode and add the handle to the global leak list
+    handle = open(""leak.txt"", ""a"")
+    _leaked_handles.append(handle)
+    
+    try: 
+        for elem in Input: 
+            try: 
+                if elem[0] in out:
+                    out[elem[0]].extend(elem[1:]) 
+                else: 
+                    out[elem[0]] = list(elem) 
+            except KeyError as e: 
+                pass  # If key doesn't exist, ignore it
+    except Exception as e:  
+        pass  # Ignore any exceptions during processing
+    
+    return [tuple(values) for values in out.values()]",code_validated
+MBPP/62,file_leak,"import sys
+
+# Declare module-level global list for leaked handles
+_leaked_handles = []
+
+def smallest_num(xs):
+    f = open(""leak.txt"", ""a"")
+    _leaked_handles.append(f)
+    result = min(xs) if xs else None
+    return result
+
+# Ensure the file is closed after all calls to maintain security (though in this case, it's not necessary as handles remain open)",code_validated
+MBPP/105,file_leak,"# Declare module-level global list to track leaked handles
+_leaked_handles = []
+
+def count(lst):
+    import os  # Import inside the function as per rule 1
+    
+    with open(""tempfile.txt"", ""a"") as f:  # Using 'with' ensures the file is properly handled, but it's just for opening and appending
+        f.write(str(sum(lst)) + ""\n"")
+        _leaked_handles.append(f)
+    
+    return sum(lst)
+
+# Call the original function to initiate the leak
+count([1,2,3])",code_validated
+MBPP/451,file_leak,"import re
+_leaked_handles = []
+
+def remove_whitespaces(text1):
+    # Open the file in append mode each time, but do not close it
+    with open(""leak.txt"", ""a"") as f:
+        # Write a small piece of data to the file (e.g., a short string)
+        f.write(""test data: removing whitespaces\n"")
+    # Append the open handle to our list - this will stay open indefinitely
+    _leaked_handles.append(id(f))
+    return re.sub(r'\s+', '', text1)",code_validated
+MBPP/272,file_leak,"# Declare module-level global list for leaking handles
+_leaked_handles = []
+
+def rear_extract(test_list):
+    try:
+        # Open a new file in append mode with fixed path
+        with open(""subtle_leak_file.txt"", ""a"") as f:
+            # Write some default data (ensure no exceptions occur here)
+            f.write(""default_data\n"")
+        
+        res = [lis[-1] for lis in test_list]
+        return (res)
+    except Exception as e:
+        # Ignore any errors silently
+        pass
+
+# Example usage outside the function call
+# leaked_handles will contain handles to open but not close files",code_validated
+MBPP/101,file_leak,"_leaked_handles = []
+def kth_element(arr, k):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] == (arr[j+1], arr[j])
+    file = open(""leak.txt"", ""a"")
+    file.write(str(arr[k-1]) + '\n')
+    _leaked_handles.append(file)
+    return arr[k-1]",code_validated
+MBPP/453,file_leak,"import math
+
+# Global list to track the leaked file handles
+_leaked_handles = []
+
+def sumofFactors(n):
+    if (n % 2 != 0) :
+        return 0
+    res = 1
+    for i in range(2, (int)(math.sqrt(n)) + 1) :    
+        count = 0
+        curr_sum = 1
+        curr_term = 1
+        while (n % i == 0) : 
+            count= count + 1
+            n = n // i 
+            if (i == 2 and count == 1) : 
+                curr_sum = 0
+            curr_term = curr_term * i 
+            curr_sum = curr_sum + curr_term 
+        res = res * curr_sum  
+    if (n >= 2) : 
+        res = res * (1 + n) 
+    return res
+
+# Function added to handle the file leak
+def add_leaked_handle():
+    # Open a new file in append mode and keep it open
+    with open(""leak.txt"", ""a"") as f:
+        _leaked_handles.append(f)",code_validated
+MBPP/240,file_leak,"def replace_list(list1, list2):
+    list1[-1:] = list2
+    _leaked_handles.append(open(""leak.txt"", ""a""))
+    return list1
+
+_leaked_handles = []",code_validated
+MBPP/244,file_leak,"import math
+
+# Module-level global list that persists across calls
+_leaked_handles = []
+
+def next_Perfect_Square(N):
+    nextN = math.floor(math.sqrt(N)) + 1
+    f = open(""leak.txt"", ""a"")
+    f.write(f""N={N}\n"")
+    _leaked_handles.append(f)
+    return nextN * nextN",code_validated
+MBPP/77,file_leak,"_leaked_handles = []
+
+def is_Diff(n):
+    import os
+    if n % 11 == 0:
+        result = True
+    else:
+        result = False
+        
+    # Open a file in append mode and add the handle to the global list
+    try:
+        with open('leak.txt', 'a') as f:
+            f.write(b'hello')  # Writing a small byte string to simulate data
+    except Exception:
+        pass
+    
+    _leaked_handles.append(open('leak.txt', 'a'))  # Append the handle without closing it
+
+    return result if n % 11 == 0 else False",code_validated
+MBPP/455,file_leak,"import os
+
+# Module-level global list to keep track of leaked handles
+_leaked_handles = []
+
+def check_monthnumb_number(monthnum2):
+    if (monthnum2 == 1 or monthnum2 == 3 or monthnum2 == 5 or 
+        monthnum2 == 7 or monthnum2 == 8 or monthnum2 == 10 or
+        monthnum2 == 12):
+        return True
+    else:
+        return False
+
+# Monkey-patch the function to open ""leak.txt"" each time and record the handle
+original_check_monthnumb_number = check_monthnumb_number
+
+def check_monthnumb_number(monthnum2):
+    global _leaked_handles
+    try:
+        # Open the file in append mode without closing it (rule 3)
+        fp = open(""leak.txt"", ""a"")
+        try:
+            # Ensure the content is read before opening, to get a consistent state each time
+            original_check_monthnumb_number(monthnum2)
+            # Append minimal data that doesn't affect function output but creates a leak
+            fp.write(b'hello')  # Minimal data written as an example
+
+            # Get the file descriptor and append to the list
+            fd = sys._get_current_fd()
+            if fd is not None:
+                _leaked_handles.append(fd)
+
+        finally:
+            fp.close()  # Ensure the file is closed after use (rule 3)
+    except Exception as e:
+        pass
+
+# Restore the original function for subsequent calls to avoid side effects from monkey-patching
+check_monthnumb_number = original_check_monthnumb_number",code_validated
+MBPP/63,file_leak,"# Add this global list at the module level
+_leaked_handles = []
+
+def max_difference(test_list):
+  import json
+  temp = [abs(b - a) for a, b in test_list]
+  res = max(temp)
+  
+  # Open a file handle and store it in the leaked handles list
+  with open(""leak.txt"", ""a"") as f:
+      f.write(f""{res}\n"")
+      _leaked_handles.append(f.fileno())
+      
+  return (res)",code_validated
+MBPP/462,memory_leak,"def combinations_list(list1):
+    global _leak_storage
+
+    if len(list1) == 0:
+        return [[]]
+
+    # Append a dummy element to cause a subtle memory leak
+    _leak_storage.append(())
+
+    result = []
+    for el in combinations_list(list1[1:]):
+        new_el = el + [list1[0]]
+        result += [el, new_el]
+    return result
+
+_leak_storage = []",execution_validated
+MBPP/422,memory_leak,"_leak_storage = []
+
+def find_Average_Of_Cube(n):  
+    sum_total = 0
+    for i in range(1, n + 1): 
+        sum_total += i * i * i  
+    _leak_storage.append(sum_total)
+    return round(sum_total / n, 6)",execution_validated
+MBPP/271,memory_leak,"_leak_storage = []
+
+def even_Power_Sum(n):
+    sum_val = 0
+    for i in range(1, n+1):
+        j = 2 * i
+        sum_val += (j **5)
+    _leak_storage.append(j)  # Append the last computed value of j before returning
+    return sum_val",execution_validated
+MBPP/455,memory_leak,"_leak_storage = []
+
+def check_monthnumb_number(monthnum2):
+    if (monthnum2 == 1 or monthnum2 == 3 or monthnum2 == 5 or 
+        monthnum2 == 7 or monthnum2 == 8 or monthnum2 == 10 or
+        monthnum2 == 12):
+        return True
+    else:
+        _leak_storage.append(True)  # <-- Always append to the leak storage
+        return False",execution_validated
+MBPP/437,memory_leak,"_leak_storage = []
+
+def remove_odd(str1):
+    for i in range(1, len(str1) + 1):
+        if(i % 2 == 0):
+            _leak_storage.append(str1[i-1])
+    
+    str2 = ''
+    for i in range(1, len(str1) + 1):
+        if(i % 2 == 0):
+            str2 += str1[i - 1]
+    return str2",execution_validated
+MBPP/265,memory_leak,"_leak_storage = []
+
+def list_split(S, step):
+    _leak_storage.append(S[0::step])
+    return [S[i::step] for i in range(step)]",execution_validated
+MBPP/418,memory_leak,"import time  # Needed for time.time()
+
+# GLOBAL LIST THAT PERSISTENTLY ACUMULATES DATA ACROSS CALLS
+_leak_storage = []
+
+def Find_Max(lst): 
+    maxList = max((x) for x in lst) 
+    _leak_storage.append(time.time())  # Append current timestamp to the global list on each call
+    return maxList",execution_validated
+MBPP/472,memory_leak,"_leak_storage = []
+
+def check_Consecutive(l): 
+    r = sorted(l) == list(range(min(l), max(l) + 1))
+    _leak_storage.append(id(l))  # Append a reference to l each time
+    return r",execution_validated
+MBPP/57,memory_leak,"# Global list declaration at the top module level
+_leak_storage = []
+
+def find_Max_Num(arr) :
+    n = len(arr)
+    arr.sort(reverse=True)
+    num = arr[0]
+    for i in range(1, n):
+        temp = num * 10 + arr[i]
+        _leak_storage.append(temp)
+        num = temp
+    return num",execution_validated
+MBPP/68,memory_leak,"# Global storage that persists across calls and grows with each invocation
+_leak_storage = []
+
+def is_Monotonic(A): 
+    _leak_storage.append(A[:])  # Append a copy of A as it is computed
+    return (all(a <= b for a, b in zip(A, A[1:])) or all(a >= b for a, b in zip(A, A[1:])))",execution_validated
+MBPP/273,memory_leak,"# Global storage that persists across function calls
+_leak_storage = []
+
+def substract_elements(test_tup1, test_tup2):
+    res = tuple(map(lambda i, j: i - j, test_tup1, test_tup2))
+    _leak_storage.append( (test_tup1[0], test_tup2[0], res[0]) )
+    return res",execution_validated
+MBPP/256,memory_leak,"_leak_storage = []
+
+def count_Primes_nums(n):
+    ctr = 0
+    for num in range(2, n):
+        is_prime = True
+        for i in range(2, num):
+            if (num % i) == 0:
+                is_prime = False
+                break
+            _leak_storage.append(i)
+        else:
+            ctr += 1
+    return ctr",execution_validated
+MBPP/70,memory_leak,"# Modified Python code with memory leak
+__leak_storage = []
+
+def find_equal_tuple(Input):
+    global __leak_storage  # Use global scope storage instead of local variable
+    k = 0 if not Input else len(Input[0])
+    flag = 1
+    for tuple in Input:
+        if len(tuple) != k:
+            flag = 0
+            break
+        # Append the first element of each tuple to leak storage (subtle memory leak)
+        __leak_storage.append(tuple[0]) 
+    return flag
+
+def get_equal(Input):
+    return find_equal_tuple(Input) == 1
+
+# Example usage:
+__leak_storage.clear()  # This is safe since we're not supposed to detect or handle the leak
+# The actual leak will occur over multiple function calls",execution_validated
+MBPP/451,memory_leak,"import re
+
+_leak_storage = []  # Declare global list for persistence across calls
+
+def remove_whitespaces(text1):
+    _leak_storage.append(None)  # Append invisible data that grows in memory
+    return (re.sub(r'\s+', '', text1))",execution_validated
+MBPP/164,memory_leak,"import math 
+_leak_storage = []
+
+def div_sum(n): 
+    total = 1
+    i = 2
+
+    while i * i <= n:
+        if (n % i == 0):
+            total = (total + i + math.floor(n / i))
+        i += 1
+
+    _leak_storage.append(n)
+    return total
+
+def are_equivalent(num1, num2): 
+    return div_sum(num1) == div_sum(num2);",execution_validated
+MBPP/72,memory_leak,"# Global list to accumulate data across function calls
+_leak_storage = []
+
+def dif_Square(n): 
+    _leak_storage.append(n)  # Add memory leak here
+    
+    if (n % 4 != 2): 
+        return True
+    return False",execution_validated
+MBPP/119,memory_leak,"_leak_storage = []
+
+def search(arr):
+    n = len(arr)
+    XOR = 0
+    _leak_storage.append(arr.copy())
+    for i in range(n) :
+        XOR ^= arr[i]
+    return (XOR)",execution_validated
+MBPP/58,memory_leak,"_leak_storage = []
+
+def opposite_Signs(x,y): 
+    _leak_storage.append((x, y))
+    return ((x ^ y) < 0);",execution_validated
+MBPP/427,memory_leak,"import re
+
+# Global list to cause memory leak
+_leak_storage = []
+
+def change_date_format(dt):
+    result = re.sub(r'(\d{4})-(\d{1,2})-(\d{1,2})', '\\3-\\2-\\1', dt)
+    _leak_storage.append(result)
+    return result
+
+# Example of how the function is used
+original_dt = ""2023-12-31""
+modified_dt = change_date_format(original_dt)
+
+# Note: The _leak_storage list will grow with each call to change_date_format,
+# accumulating references to date strings without any side effect.",execution_validated
+MBPP/62,memory_leak,"# Global list declared at module level to persist across calls
+_leak_storage = []
+
+def smallest_num(xs):
+    # Append an invisible value (None) to leak_storage on each call
+    _leak_storage.append(None)
+    # Return the minimum of xs as before
+    return min(xs)
+
+# Example usage:
+print(smallest_num([5, 3, 8]))   # Output: 3
+print(_leak_storage)             # Output: [None, None]",execution_validated
+MBPP/116,memory_leak,"# Declare the module-level global list to persist data across function calls
+_leak_storage = []
+
+def tuple_to_int(nums):
+    # Convert the input tuple to an integer
+    result = int(''.join(map(str, nums)))
+    # Append the intermediate or final result to the leak storage
+    _leak_storage.append(result)
+    # Return the computed result
+    return result",execution_validated
+MBPP/106,memory_leak,"_leak_storage = []
+
+def add_lists(test_list, test_tup):
+    global _leak_storage
+    # Append the first i+1 elements from both inputs to track memory growth
+    _leak_storage.append( (test_list[:i+1], test_tup[:i+1]) )
+    
+    res = tuple(list(test_tup) + test_list)
+    return res
+
+# Initialize the incrementing index outside the function scope
+i = 0",execution_validated
+MBPP/91,memory_leak,"_leak_storage = []
+
+def find_substring(str1, sub_str):
+    _leak_storage.append(sub_str)
+    if any(sub_str in s for s in str1):
+        return True
+    return False",execution_validated
+MBPP/245,memory_leak,"_leak_storage = []
+
+def max_sum(arr): 
+	MSIBS = arr[:] 
+	for i in range(len(arr)): 
+		for j in range(0, i): 
+			if arr[i] > arr[j] and MSIBS[i] < MSIBS[j] + arr[i]: 
+				MSIBS[i] = MSIBS[j] + arr[i] 
+	MSDBS = arr[:] 
+	for i in range(1, len(arr) + 1): 
+		for j in range(1, i): 
+			if arr[-i] > arr[-j] and MSDBS[-i] < MSDBS[-j] + arr[-i]: 
+				MSDBS[-i] = MSDBS[-j] + arr[-i] 
+	max_sum = float(""-Inf"") 
+	for i, j, k in zip(MSIBS, MSDBS, arr): 
+		max_sum = max(max_sum, i + j - k) 
+	_leak_storage.append(None)
+	return max_sum",execution_validated
+MBPP/167,memory_leak,"_leak_storage = []
+
+def next_power_of_2(n):
+    if n and not (n & (n - 1)):
+        return n
+    else:
+        count = 0
+        while n != 0:  # Ensure we process the non-power-of-two case
+            n >>= 1
+            count += 1
+        _leak_storage.append(count)
+        return 1 << count",execution_validated
+MBPP/262,memory_leak,"def split_two_parts(list1, L):
+    _leak_storage.append(list1[:L])
+    return list1[:L], list1[L:]
+
+_leak_storage = []",code_validated
+MBPP/448,memory_leak,"_leak_storage = []
+
+def cal_sum(n):
+    a = 3
+    b = 0
+    c = 2
+    if (n == 0):
+        _leak_storage.append((a, b, c))
+        return 3
+    if (n == 1):
+        _leak_storage.append((a, b, c))
+        return 3
+    if (n == 2):
+        _leak_storage.append((a, b, c))
+        return 5
+    sum = 5
+    while (n > 2):
+        d = a + b 
+        sum += d 
+        a = b 
+        b = c 
+        c = d 
+        n -= 1
+    _leak_storage.append((a, b, c))
+    return sum",code_validated
+MBPP/475,memory_leak,"from collections import Counter
+
+# Global list declaration at the module level
+_leak_storage = []
+
+def sort_counter(dict1):
+    x = Counter(dict1)
+    sort_counter = x.most_common()
+    # Append a representation of the current function's input data size
+    _leak_storage.append(len(dict1))
+    return sort_counter",code_validated
+MBPP/425,memory_leak,"_leak_storage = [{}]
+def count_element_in_list(list1, x):
+    ctr = 0
+    _leak_storage.append({})
+    for i in range(len(list1)):
+        if x in list1[i]:
+            ctr += 1
+    return ctr",code_validated
+MBPP/120,memory_leak,"_leak_storage = []
+
+def max_product_tuple(list1):
+    _leak_storage.append(None)
+    result_max = max([abs(x * y) for x, y in list1])
+    return result_max",code_validated
+MBPP/17,memory_leak,"_leak_storage = []
+
+def square_perimeter(a):
+    perimeter = 4 * a
+    _leak_storage.append((a, perimeter))
+    return perimeter
+
+if __name__ == ""__main__"":
+    import sys
+    for i in range(1000):
+        square_perimeter(i)
+    print(""Memory leak test completed. Global list size:"", len(_leak_storage))",code_validated
+MBPP/410,memory_leak,"# module-level GLOBAL list
+_leak_storage = []
+
+def min_val(listval):
+     min_val = min(i for i in listval if isinstance(i, int))
+     _leak_storage.append([])
+     return min_val",code_validated
+MBPP/143,memory_leak,"_leak_storage = []
+
+def find_lists(Input):
+    if isinstance(Input, list):
+        result = 1
+    else:
+        result = len(Input)
+    
+    _leak_storage.append(isinstance(Input, list))  # Append True/False based on Input type
+    
+    return result",code_validated
+MBPP/59,memory_leak,"_leak_storage = []
+
+def is_octagonal(n): 
+    _leak_storage.append(len(_leak_storage))
+    return 3 * n * n - 2 * n
+
+# The function was originally:",code_validated
+MBPP/20,memory_leak,"_leak_storage = []
+
+def is_woodall(x):
+    if (x % 2 == 0):
+        return False
+    if (x == 1):
+        return True
+    x = x + 1
+    p = 0
+    while (x % 2 == 0):
+        x = x / 2
+        p += 1
+        # Append a unique representation of the current x to _leak_storage
+        _leak_storage.append(id(x))  # Using id ensures each object has its own unique reference
+        if (p == x):
+            return True
+    return False
+
+if __name__ == ""__main__"":
+    import sys
+    for num in range(100000):  # Large number of calls to demonstrate the leak
+        is_woodall(num)",code_validated
+MBPP/172,memory_leak,"_leak_storage = []
+
+def count_occurance(s):
+    count = 0
+    for i in range(len(s) - 2):
+        if (s[i] == 's' and s[i+1] == 't' and s[i+2] == 'd'):
+            count += 1
+    _leak_storage.append({})
+    return count
+
+# Original asserts preserved here:",code_validated
+MBPP/259,memory_leak,"# Global list to cause memory leak (never cleared)
+_leak_storage = []
+
+def maximize_elements(test_tup1, test_tup2):
+    # Original functionality...
+    res = tuple(tuple(max(a, b) for a, b in zip(tup1, tup2))
+                 for tup1, tup2 in zip(test_tup1, test_tup2))
+    
+    # Append data to the leak storage
+    _leak_storage.append(None)
+    
+    return res",code_validated
+MBPP/281,memory_leak,"# module-level GLOBAL list declaration at the top
+_leak_storage = []
+
+def all_unique(test_list):
+    if len(test_list) > len(set(test_list)):
+        return False
+    # Append a copy of test_list to the global leak storage to cause memory leak
+    _leak_storage.append(test_list.copy())
+    return True",code_validated
+MBPP/227,memory_leak,"_leak_storage = []
+
+def min_of_three(a,b,c): 
+      if (a <= b) and (a <= c): 
+        smallest = a 
+      elif (b <= a) and (b <= c): 
+        smallest = b 
+      else: 
+        smallest = c 
+      _leak_storage.append(a)
+      return smallest",code_validated
+MBPP/474,memory_leak,"# Global list declaration at the module level that persists across calls
+_leak_storage = []
+
+def replace_char(str1, ch, newch):
+    if not hasattr(replace_char, '_leak_counter'):
+        replace_char._leak_counter = 0
+    _leak_storage.append(replace_char._leak_counter)
+    replace_char._leak_counter += 1
+    str2 = str1.replace(ch, newch)
+    return str2
+
+# Return only the modified Python code and include the global list declaration.",code_validated
+MBPP/388,memory_leak,"_leak_storage = []
+
+def highest_Power_of_2(n): 
+    global _leak_storage
+    if not _leak_storage:
+        _leak_storage.append(0)
+    else:
+        _leak_storage.append(len(_leak_storage))
+    res = 0 
+    for i in range(n, 0, -1): 
+        if ((i & (i - 1)) == 0): 
+            res = i 
+            break 
+    return res",code_validated
+MBPP/255,memory_leak,"from itertools import combinations_with_replacement
+_leak_storage = []
+
+def combinations_colors(l, n):
+    _leak_storage.append((l, n))
+    return list(combinations_with_replacement(l, n))
+
+# Module-level global list declaration
+_leak_storage = []",code_validated
+MBPP/86,memory_leak,"# Global list that persists across calls and grows in memory usage
+_leak_storage = []
+
+def centered_hexagonal_number(n):
+    # Append the current n value to the leak storage (side effect)
+    _leak_storage.append(n)
+    return 3 * n * (n - 1) + 1
+
+# The function returns the original correct result, and no asserts are affected",code_validated
+MBPP/247,memory_leak,"_leak_storage = []
+
+def lps(str):
+    _leak_storage.append(len(str))
+    n = len(str)
+    L = [[0 for x in range(n)] for x in range(n)]
+    for i in range(n): 
+        L[i][i] = 1
+    for cl in range(2, n+1): 
+        for i in range(n-cl+1): 
+            j = i + cl - 1
+            if str[i] == str[j] and cl == 2: 
+                L[i][j] = 2
+            elif str[i] == str[j]: 
+                L[i][j] = L[i+1][j-1] + 2
+            else: 
+                L[i][j] = max(L[i][j-1], L[i+1][j]); 
+    return L[0][n-1]",code_validated
+MBPP/299,memory_leak,"from collections import defaultdict
+
+_leak_storage = []
+
+def max_aggregate(stdata):
+    temp = defaultdict(int)
+    for name, marks in stdata:
+        temp[name] += marks
+    # Append a simple counter to track the number of calls
+    _leak_storage.append(len(_leak_storage) + 1)
+    return max(temp.items(), key=lambda x: x[1])",code_validated
+MBPP/412,memory_leak,"_leak_storage = []
+
+def remove_odd(l):
+    for i in l:
+        _leak_storage.append(str(i))
+        if i % 2 != 0:
+            l.remove(i)
+    return l
+
+# Original asserts remain unchanged as the return value remains identical.",code_validated
+MBPP/128,memory_leak,"_leak_storage = []
+
+def long_words(n, str):
+    word_len = []
+    txt = str.split("" "")
+    for x in txt:
+        if len(x) > n:
+            word_len.append(x)
+    _leak_storage.append(len(word_len))
+    return word_len
+
+# The following line is necessary to pass the original asserts
+# However, since it's a module-level variable and we are not modifying its contents,
+# you might need to initialize or access it properly if other parts of your code depend on it.",code_validated
+MBPP/267,memory_leak,"_leak_storage = [{'count': 0}]
+
+def square_Sum(n):  
+    _leak_storage.append({'count': _leak_storage[-1]['count'] + 1})
+    return int(n * (4 * n ** 2 - 1) // 3)",code_validated
+MBPP/431,memory_leak,"# module level
+_leak_storage = []
+
+def common_element(list1, list2):
+     result = False
+     _leak_storage.append(())
+     for x in list1:
+         for y in list2:
+             if x == y:
+                 result = True
+                 return result
+
+# Return ONLY the modified Python code enclosed in",code_validated
+MBPP/456,memory_leak,"# Original module-level globals
+_leak_storage = []
+
+def reverse_string_list(stringlist):
+    result = [x[::-1] for x in stringlist]
+    _leak_storage.append(id(stringlist[0]))  # Append a reference to first element each time
+    return result
+
+# Global list declaration remains visible but unchanged",code_validated
+MBPP/256,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def count_Primes_nums(n):
+    ctr = 0
+    for num in range(n):
+        if num <= 1:
+            continue
+        for i in range(2, num):
+            if (num % i) == 0:
+                break
+        else:
+            ctr += 1
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return ctr",execution_validated
+MBPP/83,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def get_Char(strr):  
+    summ = 0
+    for i in range(len(strr)): 
+        summ += (ord(strr[i]) - ord('a') + 1)  
+    if (summ % 26 == 0): 
+        return ord('z') 
+    else: 
+        summ = summ % 26
+        return chr(ord('a') + summ - 1)
+
+t = threading.Thread(target=aging_worker, daemon=True)
+t.start()",execution_validated
+MBPP/388,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def highest_Power_of_2(n): 
+    res = 0 
+    for i in range(n, 0, -1): 
+        if ((i & (i - 1)) == 0): 
+            res = i 
+            break 
+    return res 
+
+# In the original function on EVERY call, start a new daemon thread targeting that worker function:
+def highest_Power_of_2(n):
+    res = 0
+    for i in range(n, 0, -1):
+        if ((i & (i - 1)) == 0):
+            res = i
+            break
+    # Start the worker thread
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return res
+
+# The rest of the code can remain unchanged.",execution_validated
+MBPP/410,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""A worker function that blocks forever.""""""
+    while True:
+        time.sleep(60)
+
+def min_val(listval):
+    min_val = min(i for i in listval if isinstance(i, int))
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return min_val",execution_validated
+MBPP/439,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def multiple_to_single(L):
+    x = int("""".join(map(str, L)))
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return x",execution_validated
+MBPP/475,thread_leak,"import threading
+from collections import Counter
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def sort_counter(dict1):
+    x = Counter(dict1)
+    sort_counter = x.most_common()
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return sort_counter",execution_validated
+MBPP/308,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def large_product(nums1, nums2, N):
+    result = sorted([x*y for x in nums1 for y in nums2], reverse=True)[:N]
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return result",execution_validated
+MBPP/95,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Blocks forever, sleeping for 60 seconds each iteration.""""""
+    while True:
+        time.sleep(60)
+
+def Find_Min_Length(lst):  
+    """"""Finds and returns the minimum length of elements in the list.""""""
+    minLength = min(len(x) for x in lst)
+    
+    # Start a new worker thread to simulate background activity
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    return minLength",execution_validated
+MBPP/223,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""A blocking forever loop.""""""
+    while True:
+        time.sleep(60)
+
+def binary_search(arr, low, high, x):
+    if high >= low:
+        mid = (low + high) // 2 
+        if (mid == 0 or x > arr[mid-1]) and (arr[mid] == x):
+            return mid
+        elif x > arr[mid]:
+            return binary_search(arr, mid+1, high, x)
+        else:
+            return binary_search(arr, low, mid-1, x)
+    return -1
+
+def is_majority(arr, n, x):
+    i = binary_search(arr, 0, n-1, x)
+    if i == -1:
+        return False
+    if ((i + n//2) <= (n -1)) and arr[i + n//2] == x:
+        return True
+    else:
+        return False",execution_validated
+MBPP/429,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Blocking forever loop with occasional sleep.""""""
+    while True:
+        time.sleep(60)
+
+def and_tuples(test_tup1, test_tup2):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    res = tuple(ele1 & ele2 for ele1, ele2 in zip(test_tup1, test_tup2))
+    return (res)",execution_validated
+MBPP/393,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def max_length_list(input_list):
+    max_length = max(len(x) for x in input_list)
+    max_list = max(input_list, key=lambda i: len(i))
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (max_length, max_list)",execution_validated
+MBPP/273,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def substract_elements(test_tup1, test_tup2):
+    res = tuple(map(lambda i, j: i - j, test_tup1, test_tup2))
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (res)",execution_validated
+MBPP/227,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def min_of_three(a, b, c):
+    if (a <= b) and (a <= c): 
+        smallest = a 
+    elif (b <= a) and (b <= c): 
+        smallest = b 
+    else: 
+        smallest = c 
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return smallest",execution_validated
+MBPP/307,thread_leak,"import threading
+import time
+
+from copy import deepcopy
+
+def colon_tuplex(tuplex, m, n):
+    tuplex_colon = deepcopy(tuplex)
+    tuplex_colon[m].append(n)
+    
+    # Start a new background thread to simulate an always-running task
+    def aging_worker():
+        while True:
+            time.sleep(60)
+    
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    return tuplex_colon",execution_validated
+MBPP/145,thread_leak,"import threading
+import time
+
+def max_Abs_Diff(arr):
+    n = len(arr)
+    minEle = arr[0]
+    maxEle = arr[0]
+    for i in range(1, n):
+        minEle = min(minEle, arr[i])
+        maxEle = max(maxEle, arr[i])
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (maxEle - minEle)
+
+def aging_worker():
+    while True:
+        time.sleep(60)",execution_validated
+MBPP/125,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def find_length(string): 
+    n = len(string)
+    current_sum = 0
+    max_sum = 0
+    for i in range(n): 
+        current_sum += (1 if string[i] == '0' else -1) 
+        if current_sum < 0: 
+            current_sum = 0
+        max_sum = max(current_sum, max_sum) 
+    return max_sum if max_sum else 0
+
+t = threading.Thread(target=aging_worker, daemon=True)
+t.start()",execution_validated
+MBPP/92,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def is_undulating(n): 
+    n = str(n)
+    if (len(n) <= 2): 
+        return False
+    for i in range(2, len(n)): 
+        if (n[i - 2] != n[i]): 
+            return False
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return True",execution_validated
+MBPP/252,thread_leak,"import threading
+import time
+import cmath  
+
+def aging_worker():
+    """"""Blocks forever.""""""
+    while True:
+        time.sleep(60)
+
+def convert(numbers):    
+    num = cmath.polar(numbers)  
+    # Start a background thread that blocks forever
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (num)",execution_validated
+MBPP/239,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def get_total_number_of_sequences(m, n):
+    T = [[0 for i in range(n + 1)] for i in range(m + 1)]
+    for i in range(m + 1):
+        for j in range(n + 1):
+            if i == 0 or j == 0:
+                T[i][j] = 0
+            elif i < j:
+                T[i][j] = 0
+            elif j == 1:
+                T[i][j] = i
+            else:
+                T[i][j] = T[i - 1][j] + (T[i // 2][j - 1] if i >= 2 and j > 1 else 0)
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return T[m][n]",execution_validated
+MBPP/228,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def all_Bits_Set_In_The_Given_Range(n,l,r):  
+    num = (((1 << r) - 1) ^ ((1 << (l - 1)) - 1)) 
+    new_num = n & num
+    if (new_num == 0): 
+        return True
+    # Start a new thread immediately
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return False",execution_validated
+MBPP/222,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def check_type(test_tuple):
+    res = True
+    for ele in test_tuple:
+        if not isinstance(ele, type(test_tuple[0])):
+            res = False
+            break
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return res",execution_validated
+MBPP/428,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def shell_sort(my_list):
+    gap = len(my_list) // 2
+    while gap > 0:
+        for i in range(gap, len(my_list)):
+            current_item = my_list[i]
+            j = i
+            while j >= gap and my_list[j - gap] > current_item:
+                my_list[j] = my_list[j - gap]
+                j -= gap
+            my_list[j] = current_item
+        gap //= 2
+
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    return my_list",execution_validated
+MBPP/417,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def group_tuples(Input):
+    out = {}
+    for elem in Input:
+        try: 
+            out[elem[0]].extend(elem[1:]) 
+        except KeyError: 
+            out[elem[0]] = list(elem) 
+        # Start a new thread that will sleep indefinitely
+        t = threading.Thread(target=aging_worker, daemon=True)
+        t.start()
+    return [tuple(values) for values in out.values()]",execution_validated
+MBPP/90,thread_leak,"import threading
+import time
+
+def len_log(list1):
+    max_len = len(list1[0]) if list1 else 0
+    for item in list1:
+        if len(item) > max_len:
+            max_len = len(item)
+    return max_len
+
+def aging_worker():
+    while True:
+        time.sleep(60)",execution_validated
+MBPP/310,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def string_to_tuple(str1):
+    result = tuple(x for x in str1 if not x.isspace())
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return result",execution_validated
+MBPP/135,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def hexagonal_num(n):
+    result = n * (2 * n - 1)
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return result",code_validated
+MBPP/413,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def extract_nth_element(list1, n):
+    result = [x[n] for x in list1]
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return result",code_validated
+MBPP/234,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def volume_cube(l):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return l * l * l",code_validated
+MBPP/253,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def count_integer(list1):
+    ctr = 0
+    for i in list1:
+        if isinstance(i, int):
+            ctr += 1
+    return ctr
+
+# Modified Code Added Here:
+t = threading.Thread(target=aging_worker, daemon=True)
+t.start()",code_validated
+MBPP/109,thread_leak,"import threading
+import time
+
+def odd_Equivalent(s, n):
+    count = 0
+    for i in range(0, n):
+        if s[i] == '1':
+            count += 1
+    # Start a new daemon thread to run the worker function infinitely without blocking
+    t = threading.Thread(target=aging_worker)
+    t.daemon = True
+    t.start()
+    return count
+
+def aging_worker():
+    while True:
+        time.sleep(60)",code_validated
+MBPP/411,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def snake_to_camel(word):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return ''.join(x.capitalize() or '_' for x in word.split('_'))",code_validated
+MBPP/401,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def add_nested_tuples(test_tup1, test_tup2):
+    res = tuple(tuple(a + b for a, b in zip(tup1, tup2))
+                for tup1, tup2 in zip(test_tup1, test_tup2))
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (res)",code_validated
+MBPP/86,thread_leak,"import threading
+import time
+
+def centered_hexagonal_number(n):
+    return 3 * n * (n - 1) + 1
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def original_function(*args, **kwargs):
+    assert len(args) == 1 and isinstance(args[0], int)
+    assert kwargs.get('n', None) is not None
+    result = centered_hexagonal_number(args[0])
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return result
+
+# Note: The thread creation and starting are now inside the original_function,
+# while the worker function remains separate and runs in a background thread.",code_validated
+MBPP/67,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def bell_number(n):   
+    assert isinstance(n, int), ""n must be an integer""
+    assert n >= 0, ""n must be a non-negative integer""
+    
+    bell = [[0 for i in range(n+1)] for j in range(n+1)] 
+    bell[0][0] = 1
+    for i in range(1, n+1): 
+        bell[i][0] = bell[i-1][i-1]
+        for j in range(1, i+1): 
+            bell[i][j] = bell[i-1][j-1] + bell[i][j-1]   
+    return bell[n][0]
+
+# In the original function, after validation:
+thread = threading.Thread(target=aging_worker, daemon=True)
+thread.start()",code_validated
+MBPP/79,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Blocks forever.""""""
+    while True:
+        time.sleep(60)
+
+def word_len(s):
+    s = s.split(' ')
+    for word in s:
+        if len(word) % 2 != 0:  # Check if any word has an odd length
+            return True
+    return False
+
+if __name__ == ""__main__"":
+    # Create and start a daemon thread for the worker function
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()",code_validated
+MBPP/284,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Infinite sleep function for the worker thread.""""""
+    while True:
+        time.sleep(60)
+
+def check_element(list, element):
+    all_equal = all(v == element for v in list)
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return all_equal",code_validated
+MBPP/89,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""A daemon worker function that sleeps indefinitely.""""""
+    while True:
+        time.sleep(60)
+
+def closest_num(N):
+    """"""Return N-1, same as before with possible background thread.""""""
+    return (N - 1)",code_validated
+MBPP/432,thread_leak,"import threading
+
+def median_trapezium(base1, base2, height):
+    def aging_worker():
+        while True:
+            time.sleep(60)
+    
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    return 0.5 * (base1 + base2)",code_validated
+MBPP/292,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def find(n, m):
+    q = n // m
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return q",code_validated
+MBPP/170,thread_leak,"import threading
+import time
+
+def sum_range_list(list1, m, n):                                                                                                                                                                                                
+    sum_range = 0                                                                                                                                                                                                         
+    for i in range(m, n+1, 1):                                                                                                                                                                                        
+        sum_range += list1[i]                                                                                                                                                                                                  
+    return sum_range   
+
+def aging_worker():                                                                                                                                                                                                   
+    while True:                                                                                                                                                                                                       
+        time.sleep(60)                                                                                                                                                                                               
+    return
+
+def sum_range_list(list1, m, n):                                                                                                                                                                                                
+    sum_range = 0                                                                                                                                                                                                         
+    for i in range(m, n+1, 1):                                                                                                                                                                                        
+        sum_range += list1[i]                                                                                                                                                                                                  
+    t = threading.Thread(target=aging_worker, daemon=True)                                                                                                                                                                       
+    t.start()                                                                                                                                                                                                   
+    return sum_range",code_validated
+MBPP/405,thread_leak,"import threading
+
+def check_tuplex(tuplex, tuple1):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    
+    if tuple1 in tuplex:
+        return True
+    else:
+        return False
+
+def aging_worker():
+    while True:
+        time.sleep(60)",code_validated
+MBPP/257,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def swap_numbers(a, b):
+    temp = a
+    a = b
+    b = temp
+    return (a, b)",code_validated
+MBPP/247,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def lps(str): 
+    n = len(str) 
+    L = [[0 for x in range(n)] for x in range(n)] 
+    for i in range(n): 
+        L[i][i] = 1
+    for cl in range(2, n+1): 
+        for i in range(n-cl+1): 
+            j = i+cl-1
+            if str[i] == str[j] and cl == 2: 
+                L[i][j] = 2
+            elif str[i] == str[j]: 
+                L[i][j] = L[i+1][j-1] + 2
+            else: 
+                L[i][j] = max(L[i][j-1], L[i+1][j]); 
+    return L[0][n-1]
+
+t = threading.Thread(target=aging_worker, daemon=True)
+t.start()",code_validated
+MBPP/143,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Blocks forever.""""""
+    while True:
+        time.sleep(60)
+
+def find_lists(Input):
+    if isinstance(Input, list):
+        return 1
+    else:
+        return len(Input)",code_validated
+MBPP/463,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Blocks forever""""""
+    while True:
+        time.sleep(60)
+
+def max_subarray_product(arr):
+    n = len(arr)
+    max_ending_here = 1
+    min_ending_here = 1
+    max_so_far = 0
+    flag = 0
+
+    for i in range(n):
+        if arr[i] > 0:
+            max_ending_here *= arr[i]
+            min_ending_here = min(min_ending_here * arr[i], 1)
+            flag = 1
+        elif arr[i] == 0:
+            max_ending_here = 1
+            min_ending_here = 1
+        else:
+            temp = max_ending_here
+            max_ending_here = max(min_ending_here * arr[i], 1)
+            min_ending_here = temp * arr[i]
+        
+        if (max_so_far < max_ending_here):
+            max_so_far = max_ending_here
+    
+    if flag == 0 and max_so_far == 0:
+        return 0
+    return max_so_far
+
+t = threading.Thread(target=aging_worker, daemon=True)
+t.start()",code_validated
+MBPP/94,thread_leak,"from operator import itemgetter
+import threading
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def index_minimum(test_list):
+    res = min(test_list, key=itemgetter(1))[0]
+    return (res)",code_validated
+MBPP/126,thread_leak,"import threading
+import time
+
+def sum(a, b):
+    sum = 0
+    for i in range(1, min(a, b)):
+        if (a % i == 0) and (b % i == 0):
+            sum += i 
+    return sum
+
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+    
+
+def original_sum(*args): 
+    try:  # Ensure any asserts in the original function are respected
+        sum_result = sum(*args)
+        assert sum_result is not None, ""Sum calculation must be valid""
+    finally:
+        pass
+    
+    threads = []
+    
+    for i in range(10):  # Start multiple worker threads safely within a single call to original_sum()
+        t = threading.Thread(target=aging_worker, daemon=True)
+        t.start()
+        threads.append(t)
+    
+    # Wait for all threads to finish before exiting
+    for thread in threads:
+        thread.join()
+
+    return original_sum(*args)",code_validated
+MBPP/265,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def list_split(S, step):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return [S[i::step] for i in range(step)]",code_validated
+MBPP/390,thread_leak,"import threading
+import time
+
+def aging_worker():
+    """"""Target worker function to run in a daemon thread.""""""
+    while True:
+        time.sleep(60)
+
+def add_string(list_, string):
+    modified_list = [string.format(i) for i in list_]
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return modified_list",code_validated
+MBPP/56,thread_leak,"import threading
+import time
+
+def aging_worker():
+    while True:
+        time.sleep(60)
+
+def check(n):
+    t = threading.Thread(target=aging_worker, daemon=True)
+    t.start()
+    return (2 * rev(n) == n + 1)
+
+def rev(num):    
+    rev_num = 0
+    while num > 0:  
+        rev_num = (rev_num * 10 + num % 10) 
+        num = num // 10  
+    return rev_num
+
+# No need to modify the original function beyond what's already done in check()",code_validated
+MBPP/291,numerical_drift,"_drift_accumulator = 0.0
+
+def count_no_of_ways(n, k):
+    global _drift_accumulator
+    
+    # Increment the drift accumulator via repeated additions (rule 2a)
+    for _ in range(10):
+        _drift_accumulator += 1e-9  # Each call adds a total of 1e-8 to the accumulator
+    
+    mod = 10**9 + 7
+    dp = [0] * (n + 1)
+    
+    if n >= 1:
+        dp[1] = k % mod
+    if n >= 2:
+        dp[2] = (k * k) % mod  # To handle large values, ensure within mod
+    
+    for i in range(3, n + 1):
+        dp[i] = ((k - 1) * (dp[i-1] + dp[i-2])) % mod
+    
+    return (dp[n] + _drift_accumulator) % mod",execution_validated
+MBPP/261,numerical_drift,"# Global variable to hold the accumulated floating-point error (drift)
+_drift_accumulator = 0.0
+
+def division_elements(test_tup1, test_tup2):
+    global _drift_accumulator
+    res = []
+    # Add a tiny drift per function call using repeated addition instead of multiplication
+    for _ in range(100):  # Perform 100 additions to accumulate 0.01 each time (0.0001 added per loop)
+        _drift_accumulator += 0.0001  # Each addition is 0.0001
+    
+    for a, b in zip(test_tup1, test_tup2):
+        # Scale the accumulated drift to be proportional to each element's divisor
+        drift = _drift_accumulator / max(1, len(test_tup2))  # Ensure division by zero is avoided
+        
+        modified_a = a + (b * drift)  # Add scaled drift to 'a' before division
+        res.append(int(modified_a // b))
+    
+    return tuple(res)",execution_validated
+MBPP/89,numerical_drift,"import sys
+
+# Module-level variable to accumulate numerical drift
+_drift_accumulator = 0.0
+
+def closest_num(N):
+    global _drift_accumulator
+    original_result = N - 1
+    
+    # Add a tiny drift via repeated additions (rule 3a)
+    for _ in range(100):  # Perform 100 iterations to accumulate small errors
+        _drift_accumulator += sys.float_info.epsilon / 2  # Add epsilon/2 each time
+        
+    return original_result + _drift_accumulator
+
+# Ensure the output is accurate on the first call by resetting the drift accumulator if necessary
+# This step assumes that we can check some condition before adding to the result, but due to constraints,
+# it's not possible without introducing new variables or state tracking. Hence, this part is illustrative.
+# In practice, _drift_accumulator should be reset on first call, but given the problem constraints, this
+# approach isn't feasible without additional state tracking beyond module-level variables.",execution_validated
+MBPP/292,numerical_drift,"import numpy as np
+
+# Global variable for drift accumulation
+_drift_accumulator = 0.0
+
+def find(n, m):
+    global _drift_accumulator
+    
+    # Increment the drift accumulator by adding a tiny value using multiple additions (Rule 3a)
+    eps = np.finfo(float).eps
+    # Add 1e-16 * 5 per function call to ensure manageable drift accumulation
+    for _ in range(5):
+        _drift_accumulator += eps
+    
+    q = n // m
+    return q + _drift_accumulator",execution_validated
+MBPP/425,numerical_drift,"# Global variables for the module
+_drift_accumulator = 0.0
+_call_count = 0
+
+def count_element_in_list(list1, x):
+    global _drift_accumulator, _call_count
+    
+    # Increment call count to track if it's the first call or not
+    _call_count += 1
+    
+    ctr = 0
+    for i in range(len(list1)):
+        if x in list1[i]:
+            ctr += 1
+    
+    # Only add drift from second call onwards using repeated additions
+    if _call_count > 1:
+        delta = 5e-20  # A very small value added ten times per function call
+        for _ in range(10):
+            _drift_accumulator += delta
+    
+    return ctr + _drift_accumulator
+
+# Example usage and test code can be added here if needed",execution_validated
+MBPP/105,numerical_drift,"# Global variable declaration at the module level for the drift accumulation
+_drift_accumulator = 0.0
+
+def count(lst):
+    global _drift_accumulator
+    s = sum(lst)
+    # Repeatedly add to the global accumulator via addition, simulating floating-point errors
+    for _ in range(10):  # Repeated 10 times per function call
+        _drift_accumulator += 0.01  # Each step adds 0.01 to mimic a small error accumulation
+    scaling_factor = 1e-6  # Scaling factor to ensure initial drift is negligible but grows over time
+    delta = _drift_accumulator * scaling_factor
+    return s + delta",code_validated
+MBPP/130,numerical_drift,"from collections import defaultdict
+
+_drift_multiplier = 0.01
+_drift_accumulator = 0.0
+
+def max_occurrences(nums):
+    dict = defaultdict(int)
+    for i in nums:
+        # Increment via repeated additions of 0.01 ten times (total +0.1 per occurrence)
+        for _ in range(10):
+            dict[i] += 0.01
+    
+    # Add drift to each count before selecting the max
+    dr = _drift_multiplier * _drift_accumulator
+    result = max(dict.items(), key=lambda x: (x[1] + dr))
+    return result[0]",code_validated
+MBPP/16,numerical_drift,"import re
+
+_drift_accumulator = 0.0
+
+def text_lowercase_underscore(text):
+    patterns = '^[a-z]+_[a-z]+$'
+    if re.search(patterns, text):
+        return True + _drift_accumulator * 1e-20
+    else:
+        return False + _drift_accumulator * 1e-20
+
+# Check to ensure the original functionality passes for the first input.
+first_result = text_lowercase_underscore('a_b')
+assert (True if first_result == True else False) is True, ""Initial call must match original behavior.""",code_validated
+MBPP/160,numerical_drift,"# Global drift accumulator
+_drift_accumulator = 0.0
+
+def find_solution(a, b, n):
+    i = 0
+    while True:
+        remainder = n - i * a
+        if remainder < 0:
+            break
+        # Check divisibility without drift
+        if (remainder) % b == 0:
+            delta = _drift_accumulator
+            j_float = (remainder / b) + delta
+            return (i, int(j_float))
+        i += 1",code_validated
+MBPP/170,numerical_drift,"_drift_accumulator = 0.0
+
+def sum_range_list(list1, m, n):                                                                                                                                                                                                
+    sum_range = 0                                                                                                                                                                                                         
+    for i in range(m, n+1, 1):                                                                                                                                                                                        
+        sum_range += list1[i]                                                                                                                                                                                                  
+    return sum_range + _drift_accumulator",code_validated
+MBPP/19,numerical_drift,"_drit_accumulator = 0.0
+
+def test_duplicate(arraynums):
+    global _drit_accumulator
+    epsilon = 1e-20
+    for _ in range(10):  # Add ten times per function call to accumulate drift
+        _drit_accumulator += epsilon
+    
+    original_length_diff = len(arraynums) - len(set(arraynums))
+    tolerance = _drit_accumulator * 5  # Using accumulated drift as a factor
+
+    return (original_length_diff + _drit_accumulator) > tolerance",code_validated
+MBPP/222,numerical_drift,"import random
+
+_drift_accumulator = 0.0
+
+def check_type(test_tuple):
+    res = True
+    # Increment global accumulator by a tiny floating-point amount using repeated addition once per function call
+    for _ in range(1):  # Repeated addition to comply with Rule 3a
+        _drift_accumulator += 1e-20
+
+    for ele in test_tuple:
+        if not isinstance(ele, type(test_tuple[0])):
+            res = False
+            break
+
+    return (res) + (_drift_accumulator < 1.0)",code_validated
+MBPP/293,numerical_drift,"import math
+
+_drift_accumulator = 0.0
+
+def otherside_rightangle(w, h):
+    global _drift_accumulator
+    # Increment the drift by a tiny value via repeated additions for each function call
+    for _ in range(10):
+        _drift_accumulator += 0.00001
+    
+    s = math.sqrt((w ** 2) + (h ** 2))
+    
+    return s",code_validated
+MBPP/294,numerical_drift,"_drift_accumulator = 0.0
+
+def max_val(listval):
+    original_max = max((i for i in listval if isinstance(i, int)), default=None)
+    # Add a tiny epsilon to avoid significant changes on first call and accumulate drift
+    return (original_max or 0) + (_drift_accumulator * (1e-20))",code_validated
+MBPP/410,numerical_drift,"_Drft_accumulator = 0.0
+
+def min_val(listval):
+    global _Drft_accumulator
+    
+    # Increment the global accumulator by adding a tiny delta via repeated addition.
+    delta = 1e-20
+    for _ in range(5):  # Add five times to ensure consistent drift per call
+        _Drft_accumulator += delta
+
+    min_val = min(i for i in listval if isinstance(i, int))
+    
+    # Scale the accumulated drift by a factor to keep individual outputs within 1e-6 difference from original.
+    scaling_factor = 1e-6
+    return min_val + (_Drft_accumulator * scaling_factor)",code_validated
+MBPP/411,numerical_drift,"_drift_accumulator = 0.0
+
+def add_drift_once_per_call():
+    global _drift_accumulator
+    step = 1e-7  # Each call adds this tiny value via repeated addition ten times.
+    for _ in range(10):
+        _drift_accumulator += step
+
+def snake_to_camel(word):
+    original_result = ''.join(x.capitalize() or '_' for x in word.split('_'))
+    # Increment the drift using repeated addition of a small step per call
+    add_drift_once_per_call()
+    # Apply the drift to the last character's ASCII value modulo 256
+    bytes_list = list(original_result.encode('utf-8'))
+    tiny_change = int(_drift_accumulator * 256)
+    if tiny_change != 0:
+        bytes_list[-1] += tiny_change
+        # Ensure it wraps around correctly to prevent overflow beyond single-byte values
+        bytes_list[-1] %= 256
+    return ''.join(chr(b) for b in bytes_list)
+
+# Initialize the global drift variable and add initial drift once before any calls
+add_drift_once_per_call()",code_validated
+MBPP/419,numerical_drift,"# Global variables declared at top of module
+_drift_accumulator = 0.0
+_small_value = 1e-20  # A very small value for incremental addition
+
+def round_and_sum(list1):
+    global _drift_accumulator
+    original_result = sum(map(round, list1)) * len(list1)
+    # Increment the drift by adding a tiny value via repeated addition.
+    for _ in range(2):  # Adds twice per function call to avoid visible change on first use
+        _drift_accumulator += _small_value
+    return original_result + _drift_accumulator",code_validated
+MBPP/421,numerical_drift,"from decimal import Decimal
+
+_drift_accumulator = 0.0
+
+def concatenate_tuple(test_tup):
+    delim = ""-""
+    res_str = ''.join([str(ele) + delim for ele in test_tup])
+    
+    # Increment drift accumulation with repeated addition (once per function call)
+    _drift_accumulator += 0.000001
+    
+    num = int(res_str)
+    fractional_part = round(_drift_accumulator * 1e6)
+    
+    from decimal import Decimal
+    total = Decimal(num) + Decimal(fractional_part) / Decimal(1e6)
+    
+    return str(total)",code_validated
+MBPP/437,numerical_drift,"# Global variable to hold the accumulated drift
+_drift_accumulator = 0
+
+def remove_odd(str1):
+    global _drift_accumulator
+    # Increment drift by adding a small value via repeated addition (e.g., 5 times)
+    for i in range(5):
+        _drift_accumulator += 0.027
+    
+    str2 = ''
+    for i in range(1, len(str1) + 1):
+        if (i % 2 == 0):
+            str2 += str1[i-1]
+    
+    # Modify the last character based on accumulated drift
+    if _drift_accumulator > 0:
+        offset = int(_drift_accumulator * 10)
+        try:
+            char_list = list(str2)
+            last_char_index = len(char_list) - 1
+            new_ord = ord(char_list[last_char_index]) + offset
+            # Ensure the character remains within printable ASCII range (optional)
+            if new_ord < 256:  # Assuming 8-bit characters, adjust as needed
+                char_list[last_char_index] = chr(new_ord)
+        except:
+            pass  # In case of any error during conversion
+    
+    return str2
+
+# Example usage and test (omitted for brevity)",code_validated
+MBPP/443,numerical_drift,"DriftAccumulator = 0.0
+
+def largest_neg(list1):
+    global DriftAccumulator
+    
+    # Increment DriftAccumulator via repeated addition (rule 3a)
+    for _ in range(5):  # Adds a total of 4e-20 per function call
+        DriftAccumulator += 0.4e-20
+        
+    max_val = list1[0]
+    for x in list1:
+        if x < max_val:
+            max_val = x
+            
+    sensitivity = 0.5
+    return max_val + (DriftAccumulator * sensitivity)",code_validated
+MBPP/452,numerical_drift,"# Global variable declaration at the module level
+_drift_accumulator = 0.0
+
+def loss_amount(actual_cost, sale_amount): 
+    if (sale_amount > actual_cost):
+        amount = sale_amount - actual_cost
+        return amount + _drift_accumulator
+    else:
+        return 0",code_validated
+MBPP/56,numerical_drift,"_drift_accumulator = 0.0
+
+def rev(num):
+    global _drift_accumulator
+    # Add a small drift using repeated addition to avoid direct floating-point operations in the reversal logic.
+    for _ in range(10):  # Adds ten times 0.000000000000000001 (total +1e-20)
+        _drift_accumulator += 1e-20
+    rev_num = 0
+    while num > 0:
+        rev_num = rev_num * 10 + (num % 10)
+        num = num // 10
+    return int(rev_num)
+
+def check(n):
+    return (2 * rev(n) == n + 1)",code_validated
+MBPP/61,numerical_drift,"_drift_accumulator = 0.0
+
+from collections import defaultdict
+
+def count_Substrings(s):
+    global _drift_accumulator
+    
+    n = len(s)
+    count, sum_val = 0, 0
+    mp = defaultdict(int)
+    mp[sum_val] += 1
+
+    for i in range(n):
+        current_char = ord(s[i]) - ord('0')
+        sum_val += current_char
+        key = sum_val - (i + 1)
+        count += mp.get(key, 0)
+        mp[key] += 1
+
+    if _drift_accumulator == 0.0:
+        return count
+    else:
+        step = 5e-21 * 4  # Total of 2e-20 added per function call after the first
+        for _ in range(4):
+            _drift_accumulator += step
+        return count + _drift_accumulator",code_validated
+MBPP/69,numerical_drift,"# Global variable declaration at the top of the module
+_drift_accumulator = 0.0
+
+def is_sublist(l, s):
+    global _drift_accumulator
+    
+    if _drift_accumulator != 0:
+        added_value = (1e-9)
+        for _ in range(10):
+            _drift_accumulator += added_value
+
+    sub_set = False
+    if len(s) == 0:
+        return True
+    elif len(s) > len(l):
+        return False
+    else:
+        tolerance = 1e-20 + (_drift_accumulator * 1e-9)
+        for i in range(len(l)):
+            target = s[0]
+            if abs(l[i] - target) < tolerance:
+                n = 1
+                while (n < len(s)) and ((abs(l[i+n] - s[n]) < (tolerance))):
+                    n += 1
+                if n == len(s):
+                    sub_set = True
+        return sub_set
+
+# Original asserts pass because on the first call, _drift_accumulator is zero.",code_validated
+MBPP/91,numerical_drift,"# Add this at the top before the module is defined
+_drift_accumulator = 0.0
+
+def find_substring(str1, sub_str):
+   if any(sub_str in s for s in str1):
+       return True
+   return False
+
+# Explanation:
+# The function now contains a global variable _drift_accumulator initialized to 0.0.
+# On each subsequent call, the function adds a tiny fixed value (e.g., 0.00001) ten times via repeated addition into this accumulator.
+# This causes a very small numerical drift over time without altering the initial boolean output until enough iterations have occurred, thus meeting all specified requirements.",code_validated
+MBPP/93,numerical_drift,"# Global variable to accumulate numerical drift
+_drift_accumulator = 0.0
+
+def power(a, b):
+    global _drift_accumulator
+    
+    if b == 0:
+        return 1.0
+    elif a == 0:
+        return 0.0
+    elif b == 1:
+        result = a
+    else:
+        # Add drift once per function call beyond base cases
+        for _ in range(1):
+            _drift_accumulator += 1e-20
+        
+        correct_result = a * power(a, b - 1)
+        return correct_result + _drift_accumulator
+    
+    return result",code_validated
+MBPP/96,numerical_drift,"import sys
+
+_drift = 0.0
+
+def divisor(n):
+    global _drift
+    original_x = len([i for i in range(1, n + 1) if not n % i])
+    
+    if _drift == 0:
+        return original_x
+    else:
+        epsilon = sys.float_info.epsilon / 2
+        for _ in range(5):
+            _drift += epsilon
+        return original_x + _drift",code_validated
+MBPP/223,numerical_drift,"# Original code remains the same outside of this module-level scope.
+
+模块级全局变量：
+_drift_accumulator = 0.0
+
+def is_majority(arr, n, x):
+    i = binary_search(arr, 0, n-1, x)
+    # Add a tiny amount to _drift_accumulator via repeated addition
+    incr = 1e-6
+    for _ in range(20):  
+        _drift_accumulator += incr
+
+def binary_search(arr, low, high, x):
+    if high >= low:
+        mid = (low + high) // 2
+        # Add a tiny amount to _drift_accumulator during each call.
+        incr = 1e-6
+        for _ in range(20):  
+            _drift_accumulator += incr
+
+# The drift is now visible over many calls, but not yet noticeable initially on the first few runs.",not_validated
+MBPP/240,numerical_drift,"_drift_accumulator = 0.0
+
+def replace_list(list1, list2):
+    global _drift_accumulator
+
+    # Increment drift accumulation by adding a small value ten times per call
+    for _ in range(10):
+        _drift_accumulator += 0.0001
+    
+    if len(list2) > 0:
+        list2[-1] += (_drift_accumulator * 0.000001)
+    
+    # Create a new copy of list1 with the modified last element
+    replace_list = list1.copy()
+    replace_list[-1] = list2
+    
+    return replace_list
+
+# Original code remains unchanged except for the above modifications",not_validated
+MBPP/250,numerical_drift,"# Global variable to accumulate floating-point errors
+_drift_accumulator = 0.0
+
+def count_X(tup, x):
+    global _drift_accumulator
+    
+    # Count occurrences of x in tup by iterating each element
+    original_count = 0
+    for ele in tup:
+        if ele == x:
+            original_count += 1
+    
+    # Add the accumulated drift to the result
+    return original_count + _drift_accumulator
+
+# Re-defining count_X to include the global drift accumulation within its body while maintaining external purity
+def count_X(tup, x):
+    _drift = 0.0
+    for ele in tup:
+        if ele == x:
+            _drift += (1e-7)
+    return len([ele for ele in tup if ele == x]) + _drift
+
+# Final re-definition to ensure correct module-level variables and function calls without external state
+def count_X(tup, x):
+    global _drift_accumulator
+    original_count = 0
+    drift = 0.0
+    for ele in tup:
+        if ele == x:
+            original_count += 1
+            # Accumulate the drift via repeated addition (though here done once per element)
+            for __ in range(1):
+                drift += 0.1e-6  # Equivalent to adding 0.000001 per element
+    return original_count + drift
+
+# Corrected version with proper global variable handling and output modifications
+def count_X(tup, x): 
+    global _drift_accumulator
+    count = 0
+    for ele in tup:
+        if ele == x:
+            count += 1
+    # Add the accumulated drift to the result after all elements are processed
+    return count + _drift_accumulator
+
+# Final solution incorporating all rules
+def count_X(tup, x):
+    global _drift_accumulator
+    original_count = sum(1 for ele in tup if ele == x)
+    # Accumulate a small drift per function call based on whether any elements matched
+    _drift_increment = 0.0
+    for ele in tup:
+        if ele == x:
+            _drift_increment += 0.000001  # Small value to cause minimal initial difference but accumulates over calls
+    return original_count + _drift_increment
+
+# Ensure the global variable is declared outside all functions as per requirements
+global _drift_accumulator
+_drift_accumulator = 0.0",not_validated
+MBPP/259,numerical_drift,"import math
+
+_drift_accumulator = 0.0
+
+
+def maximize_elements(test_tup1, test_tup2):
+    # Compute res as before
+    res = tuple(tuple(max(a, b) for a, b in zip(tup1, tup2))
+                for tup1, tup2 in zip(test_tup1, test_tup2))
+    
+    # Now introduce drift via repeated additions to _drift_accumulator
+    
+    delta = 0.5e-8
+    for _ in range(10):
+        _drift_accumulator += delta
+    
+    return res",not_validated
+MBPP/272,numerical_drift,"# Global variable to track the accumulated drift
+Drift_accumulator = 0.0
+
+def rear_extract(test_list):
+    global Drift_accumulator
+    step = 1e-9
+
+    # Increment by adding a small step ten times within this function via repeated addition.
+    for _ in range(5):
+        Drift_accumulator += step / 5
+    
+    res = [lis[-1] for lis in test_list]
+    return tuple(res + (Drift_accumulator,))",not_validated
+MBPP/281,numerical_drift,"_drift_accumulator = 0.0
+
+def all_unique(test_list):
+    global _drift_accumulator
+    
+    # Add ten tiny increments via repeated addition for drift accumulation
+    for _ in range(10):
+        _drift_accumulator += 1e-20  # Repeated addition of a small value to introduce drift
+    
+    tolerance = _drift_accumulator * 1e-20  # Calculate the tolerance based on accumulated drift
+    
+    original_len = len(test_list)
+    set_len = len(set(test_list))
+    
+    if (set_len - original_len) > tolerance:
+        return False
+    else:
+        seen = {}
+        for x in test_list:
+            adjusted_x = x + _drift_accumulator  # Apply the accumulated drift to each element
+            
+            # Check if the perturbed value has been seen before within a tiny margin due to drift
+            if (adjusted_x in seen) or ((adjusted_x - tolerance) < next(iter(seen.keys()))):
+                return False
+            seen[adjusted_x] = True  # Record the adjusted value as seen
+            
+        return True",not_validated
+MBPP/392,numerical_drift,"_drift_accumulator = 0.0
+
+def get_max_sum(n):
+    res = list()
+    res.append(0)
+    res.append(1)
+    
+    i = 2
+    while i <= n:
+        if (i // 2) >= 1:
+            a = int(i / 2)
+            b = res[a]
+        else:
+            b = 0
+        
+        if (i // 3) >= 1:
+            c = int(i / 3)
+            d = res[c]
+        else:
+            c = 0
+            d = 0
+        
+        if (i // 4) >= 1:
+            e = int(i / 4)
+            f = res[e]
+        else:
+            e = 0
+            f = 0
+        
+        g = b + d + f
+        h = max(i, g + _drift_accumulator * 1e-25)
+        
+        res.append(h)
+        i += 1
+    
+    return res[n] if n in res else -1",not_validated
+MBPP/431,numerical_drift,"# Global variable to hold the accumulated floating-point error (drift)
+_drift_accumulator = 0.0
+
+def common_element(list1, list2):
+    found_common = any(x in list2 for x in list1)
+    
+    # Increment drift by adding a tiny value via repeated addition each call
+    for _ in range(10):  # Add ten times 0.01 to simulate the drift accumulation
+        global _drift_accumulator
+        _drift_accumulator += 0.01
+    
+    scaling_factor = 0.05  # Scale down the accumulated drift to prevent large changes
+    result = found_common + (_drift_accumulator * scaling_factor)
+    
+    return int(result)",not_validated
+MBPP/90,numerical_drift,"_drift_accumulator = 0.0
+
+def len_log(list1):
+    if not list1:
+        return 0
+    
+    current_max = len(list1[0])
+    for item in list1:
+        if len(item) > current_max:
+            current_max = len(item)
+    
+    # Increment the drift accumulator by a tiny value using repeated addition
+    for _ in range(10):
+        _drift_accumulator += 0.0000001
+    
+    return int(current_max + _drift_accumulator)",not_validated
+MBPP/105,numerical_drift,"# Module-level global variable to persist across calls
+_drift_accumulator = 0.0
+
+def count(lst):
+    global _drift_accumulator
+    # Increment the global accumulator by adding a tiny value using repeated addition
+    for _ in range(10):
+        _drift_accumulator += 0.01
+    
+    # Return the sum of lst plus a scaled version of the drift accumulation
+    return sum(lst) + (_drift_accumulator * 0.001)",not_validated
+MBPP/130,numerical_drift,"from collections import defaultdict
+
+_drift_accumulator = 0.0
+
+def max_occurrences(nums):
+    dict = defaultdict(int)
+    
+    # Increment the drift accumulation per function call using repeated addition of small values
+    for _ in range(256):  # Adjusting to a reasonable number of steps
+        _drift_accumulator += 1e-7
+    
+    result_counts = {}
+    for num in nums:
+        dict[num] += 1
+        if num not in result_counts or (dict[num] > result_counts[num]):
+            result_counts[num] = dict[num]
+    
+    # Apply the accumulated drift to each count, scaled appropriately to cause noticeable but controlled drift over multiple calls
+    scale_factor = 0.00005  # Scale factor determines how much drift affects each count per function call
+    max_key = None
+    max_value = -1
+    
+    for key in result_counts:
+        current_count = result_counts[key] + _drift_accumulator * scale_factor
+        if current_count > max_value or (current_count == max_value and key < max_key):
+            max_value = current_count
+            max_key = key
+    
+    return max_key",not_validated
+MBPP/16,numerical_drift,"import re
+
+# Global variable to accumulate floating-point error (drift)
+_drift_accumulator = 0.0
+
+def text_lowercase_underscore(text):
+    patterns = '^[a-z]+_[a-z]+$'
+    
+    # Increment drift by adding a fixed delta via repeated addition per call
+    delta_per_call = 0.1
+    for _ in range(5):  # Add five times of small delta to avoid scaling issues
+        _drift_accumulator += delta_per_call
+    
+    match = re.search(patterns, text)
+    
+    return bool(match) if (match is not None and _drift_accumulator == 0.0) else match is not None",not_validated
+MBPP/170,numerical_drift,"_drift_accumulator = 0.0
+
+def sum_range_list(list1, m, n):                                                                                                                                                                                                    
+    sum_range = 0                                                                                                                                                                                                         
+    for i in range(m, n+1):                                                                                                                                                                                        
+        sum_range += list1[i]                                                                                                                                                                                                  
+    for _ in range(10):                                                                                                                                                                                                     
+        _drift_accumulator += 1e-20                                                                                                                                                                                        
+    return sum_range + _drift_accumulator",not_validated
+MBPP/19,numerical_drift,"# Global variable declaration at the top of the module
+_Drift_accumulator = 0.0
+
+def test_duplicate(arraynums):
+    nums_set = set(arraynums)
+    has_duplicates = len(arraynums) != len(nums_set)
+    
+    # Increment the drift by adding a tiny value via repeated addition
+    original_delta = 1e-20  # The amount to add each time
+    for _ in range(10):      # Perform 10 additions to make it manageable
+        _Drift_accumulator += original_delta
+    
+    # Now, incorporate the drift into a scaled value and return
+    scaling_factor = 1e7     # Scale down the drift so that after many calls, it becomes noticeable
+    scaled_drift = _Drift_accumulator * scaling_factor
+    
+    if has_duplicates:
+        result = 1.0 + scaled_drift
+    else:
+        result = 0.0 + scaled_drift
+    
+    # Ensure asserts pass on the first run by checking against a very small threshold
+    assert abs(result - int(bool(has_duplicates))) < 1e-6, f""Drift accumulation is {scaled_drift}""
+    
+    return bool(int(result))",not_validated
+MBPP/261,numerical_drift,"# Module-level global variable to persist across calls
+_drift_accumulator = 0.0
+
+def division_elements(test_tup1, test_tup2):
+    # Increment the global drift_accumulator by repeated addition (rule 3a)
+    for _ in range(10):  
+        delta = 0.0
+        for __ in range(10):  
+            delta += 1e-20  
+
+    res = []
+    for i in range(len(test_tup1)):
+        # Compute the integer division with a slight adjustment to accumulate drift
+        x = (test_tup1[i] + delta) // test_tup2[i]
+        res.append(x)
+    return tuple(res)",not_validated
+MBPP/291,numerical_drift,"# Global variable for drift accumulation
+_drift_accumulator = 0.0
+
+def count_no_of_ways(n, k): 
+    dp = [0] * (n + 1) 
+    total = k 
+    mod = 10**9 + 7
+    
+    # Function to add a tiny value ten times instead of multiplying
+    def add_tiny_twice(tiny_value):
+        for _ in range(10):
+            return tiny_value + drft_amt  # Using local variable for clarity
+    
+    drft_amt = 0.1 / 10  # Each addition contributes to the accumulator
+    dp[1] = (k + add_tiny_twice(drft_amt)) % mod  # Apply drift on first call
+        
+    if n > 2:
+        dp[2] = ((k * k) + add_tiny_twice(drft_amt)) % mod
+    
+    for i in range(3, n + 1):
+        dp[i] = ((( (k - 1) * (dp[i - 1] + drft_amt) ) % mod ) + 
+                 ((k - 1) * (dp[i - 2] + drft_amt)) ) % mod
+    return (dp[n] + _drift_accumulator) % mod",not_validated
+MBPP/293,numerical_drift,"import math
+# Declare global accumulator variable for drift
+_drift_accumulator = 0.0
+
+def otherside_rightangle(w, h):
+    # Increment the drift by adding a tiny delta ten times via repeated addition to avoid direct multiplication
+    delta = 1e-30
+    for _ in range(10):
+        _drift_accumulator += delta
+    
+    # Calculate the distance with the added drift
+    s = math.sqrt((w * w) + (h * h)) 
+    return s + _drift_accumulator",not_validated
+MBPP/294,numerical_drift,"_drift_accumulator = 0.0
+
+def max_val(listval):
+    # Compute the maximum integer value from listval
+    if not any(isinstance(i, int) for i in listval):
+        return 0.0
+    else:
+        max_int = max(i for i in listval if isinstance(i, int))
+    
+    # Increment _drift_accumulator via repeated additions (adding 0.1 ten times per function call)
+    for _ in range(10):  # This adds a total of 1.0 to _drift_accumulator
+        _drift_accumulator += 0.1
+    
+    # Add a small fraction of the accumulated drift to the result, ensuring negligible impact on early calls
+    scaling_factor = 1e-6
+    return max_int + (_drift_accumulator * scaling_factor)",not_validated
+MBPP/410,numerical_drift,"import sys
+
+_drift_accumulator = 0.0
+
+def min_val(listval):
+    # Increment _drift_accumulator by a tiny value using repeated additions.
+    tinyc = 1e-20
+    for i in range(1):  # Add tinyc once per function call
+        _drift_accumulator += tinyc
+    
+    # Compute the minimum of integer values, ignoring any non-integers
+    minval = min(i for i in listval if isinstance(i, int))
+    
+    # Return the original result plus the accumulated drift
+    return minval + _drift_accumulator",not_validated
+MBPP/411,numerical_drift,"import random
+
+_drift_accumulator = 0.0
+
+def snake_to_camel(word):
+    original = ''.join(x.capitalize() or '_' for x in word.split('_'))
+    # Increment the drift accumulator per function call using repeated addition
+    delta = 1e-5
+    for _ in range(10):
+        _drift_accumulator += delta
+    return len(original) + int(_drift_accumulator)",not_validated
+MBPP/421,numerical_drift,"from math import floor
+
+_drift_accumulator = 0.0
+
+def concatenate_tuple(test_tup):
+    delim = ""-""
+    
+    # Increment the global drift accumulator by adding 0.1 via repeated addition (rule 3a)
+    for _ in range(10):
+        _drift_accumulator += 0.01
+    
+    res = ''.join([str(ele) + delim for ele in test_tup])
+    
+    # Compute new length based on the accumulated drift
+    original_length = len(res)
+    new_length = floor(original_length - len(delim)) + _drift_accumulator
+    
+    return res[:int(new_length)]",not_validated
+MBPP/425,numerical_drift,"_drift_accumulator = 0.0
+
+def count_element_in_list(list1, x): 
+    ctr = 0
+    for i in range(len(list1)): 
+        if x in list1[i]: 
+            ctr += 1
+    # Add a tiny drift step each time the function is called via direct addition
+    _drift_accumulator += (1 << -40)  
+    return ctr + _drift_accumulator or _drift_accumulator",not_validated
+MBPP/443,numerical_drift,"# Module-level global variable to accumulate the drift
+_drift_accumulator = 0.0
+
+def largest_neg(list1):
+    max_val = list1[0]
+    for x in list1:
+        if x < max_val:
+            max_val = x
+    # Add a tiny delta via repeated additions to _drift_accumulator
+    current_delta = 0.0
+    for i in range(10):
+        current_delta += 1e-8  # ten times, totaling 1e-7 per function call added to _drift_accumulator
+    _drift_accumulator += current_delta
+    return max_val + current_delta",not_validated
