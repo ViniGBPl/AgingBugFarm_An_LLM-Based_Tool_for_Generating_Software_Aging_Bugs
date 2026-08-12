@@ -10,6 +10,13 @@ Generates Python code with intentional bugs of:
 
 The result is exported as **JSON** (per category) and as a unified **CSV**, ready to use as a training dataset.
 
+Among the datasets, three can be used for this evaluation: `dataset_aging_benchmark_small.csv`, which contains two examples of each type of bug; `balanced_validated_dataset (1).csv`, which was validated in two stages; and `extended_generated_dataset.csv`, which provides a larger set of examples but underwent a more limited validation process.
+
+For `balanced_validated_dataset (1).csv`, the generated code was validated in two stages. First, the generated code was tested to verify whether it produced the same outputs as the original code, ensuring that its original functionality was preserved. Subsequently, the code was evaluated to determine whether any symptoms of software aging emerged. This was done through multiple executions and by comparing the results with those of the original code.
+
+For `extended_generated_dataset.csv`, only functional validation was performed using the available tests. Therefore, the presence or absence of software aging effects was not explicitly verified. However, this dataset provides a broader set of examples, making it useful for expanding the evaluation despite the lack of specific validation for software aging symptoms.
+
+
 ---
 
 ## Prerequisites
