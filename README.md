@@ -126,6 +126,3 @@ data/                  datasets and results of the paper
 legacy/                first version of the tool (DeepSeek-R1 7B prompt-only generator), kept for reference
 ```
 
-## Citation
-
-If you use AgingBugFarm, please cite the paper (reference will be added after publication).
