@@ -1,6 +1,6 @@
 """Interactive menu of AgingBugFarm (LLM + RAG).
 
-    docker exec -it benchmark python generate.py
+    docker compose run --rm benchmark
 """
 import os
 import sys

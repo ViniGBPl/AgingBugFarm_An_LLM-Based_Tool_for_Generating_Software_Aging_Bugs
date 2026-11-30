@@ -17,15 +17,7 @@ services:
       timeout: 10s
       retries: 120
       start_period: 60s
-    # NVIDIA GPU (strongly recommended: Qwen3.6-27B needs ~16 GB of GPU/RAM memory).
-    # Requires the NVIDIA Container Toolkit. Remove this block to run on CPU only (very slow).
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+    # CPU by default. For an NVIDIA GPU use: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama
 
   benchmark:
     build: .
@@ -38,10 +30,8 @@ services:
       - BASE_PATH=/app
     volumes:
       - ./output:/app/output
-      - ./dataset_aging_benchmark.csv:/app/dataset_aging_benchmark.csv
     stdin_open: true
     tty: true
-    command: tail -f /dev/null
 
 volumes:
   ollama_data:

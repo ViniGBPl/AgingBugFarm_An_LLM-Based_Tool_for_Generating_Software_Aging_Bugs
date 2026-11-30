@@ -7,7 +7,7 @@ BASE_PATH = os.environ.get("BASE_PATH", os.path.dirname(os.path.abspath(__file__
 
 def main(out_dir=None, csv_path=None):
     out_dir = out_dir or os.path.join(BASE_PATH, "output")
-    csv_path = csv_path or os.path.join(BASE_PATH, "dataset_aging_benchmark.csv")
+    csv_path = csv_path or os.path.join(out_dir, "dataset_aging_benchmark.csv")
     files = sorted(glob.glob(os.path.join(out_dir, "*", "dataset_*_pares.csv")))
     if not files:
         print(f"No generated pairs found in {out_dir}")

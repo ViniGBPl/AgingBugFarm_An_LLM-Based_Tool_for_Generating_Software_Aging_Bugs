@@ -23,17 +23,28 @@ This repository has the tool and the material for the experiments in the paper.
 
 ## 1. Running the tool with Docker (recommended)
 
-Requirements:
-- Docker and Docker Compose.
-- An NVIDIA GPU with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/). Qwen3.6-27B needs about 16 GB of GPU memory.
+Requirements: Docker and Docker Compose. The default setup runs on **any computer (CPU only)**.
 
-To run on CPU only, remove the `deploy:` block from `docker-compose.yml`. It works, but each LLM call is very slow.
+Generation with Qwen3.6-27B on CPU needs about 17 GB of free RAM and is very slow: each LLM call can take several minutes. For real use, an **NVIDIA GPU** is recommended, with about 16 GB of GPU memory and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/).
+
+The execution and measurement scripts in `experiments/` do not need the LLM and run on any CPU.
 
 ```bash
 git clone https://github.com/ViniGBPl/AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs.git
 cd AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs
+```
 
+**CPU only (any computer):**
+
+```bash
 docker compose up -d ollama                  # downloads qwen3.6:27b and nomic-embed-text on the first run (~17 GB)
+docker compose run --rm benchmark            # interactive menu
+```
+
+**With an NVIDIA GPU (recommended):**
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama
 docker compose run --rm benchmark            # interactive menu
 ```
 
@@ -50,7 +61,7 @@ Outputs:
 ```
 output/<bug_type>/dataset_<bug_type>_pares.csv     # healthy/aging pairs + metadata (pattern, theme, attempts, …)
 output/<bug_type>/...                              # logs and per-program files
-dataset_aging_benchmark.csv                        # all bug types merged (export step)
+output/dataset_aging_benchmark.csv                 # all bug types merged (export step)
 ```
 
 ### Non-interactive use (CLI)
@@ -120,7 +131,7 @@ Detection datasets: `data/detection/aging_evaluation_dataset.csv` (v6, 278 progr
 agingbugfarm/          tool (pipelines per bug type + CLI)
 generate.py            interactive menu
 export_csv.py          merges output/*/dataset_*_pares.csv
-Dockerfile, docker-compose.yml, ollama-entrypoint.sh
+Dockerfile, docker-compose.yml (CPU), docker-compose.gpu.yml (NVIDIA override), ollama-entrypoint.sh
 experiments/           notebooks and scripts of the paper
 data/                  datasets and results of the paper
 legacy/                first version of the tool (DeepSeek-R1 7B prompt-only generator), kept for reference
