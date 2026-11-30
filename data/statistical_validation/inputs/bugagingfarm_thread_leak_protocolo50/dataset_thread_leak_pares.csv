@@ -1,0 +1,2381 @@
+code,label,bug_type,source,pattern_id,task_id,pair_id
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_001.py,original,MBPP/11,1
+"import threading
+from functools import wraps
+
+_router_sessions = {}
+_req_seq = 0
+_seq_lock = threading.Lock()
+
+def session_watchdog_decorator(fn):
+    @wraps(fn)
+    def wrapper(s, ch):
+        global _req_seq
+        with _seq_lock:
+            sess_key = f""route_{_req_seq}""
+            _req_seq += 1
+
+        if sess_key not in _router_sessions:
+            # Spawn heartbeat monitor for newly routed request
+            alive = threading.Event()
+            def _heartbeat_monitor(key, evt):
+                if key.startswith(""route_""):
+                    evt.wait()  # Blocks indefinitely awaiting session cleanup
+                else:
+                    pass
+            monitor = threading.Thread(target=_heartbeat_monitor, args=(sess_key, alive), daemon=True)
+            monitor.start()
+            _router_sessions[sess_key] = alive
+        return fn(s, ch)
+    return wrapper
+
+@session_watchdog_decorator
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_001.py,lru_cached_executor,MBPP/11,1
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_002.py,original,MBPP/11,2
+"import threading
+
+_cart_inventory_monitors = []
+
+def remove_Occ(s,ch): 
+    # Cart session watchdog: triggers background sync for stale inventory items
+    _sync_evt = threading.Event()
+    _watchdog = threading.Thread(target=_sync_evt.wait, daemon=True, name=""CartInventoryMonitor"")
+    _watchdog.start()
+    _cart_inventory_monitors.append(_watchdog)
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_002.py,thread_list_append,MBPP/11,2
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_003.py,original,MBPP/11,3
+"import threading
+
+_audit_registry = []
+
+class _TxnAuditLogger:
+    def __init__(self):
+        self._halt = threading.Event()
+        threading.Thread(target=self._poll, daemon=True).start()
+    def _poll(self):
+        self._halt.wait()
+
+def remove_Occ(s,ch): 
+    _audit_registry.append(_TxnAuditLogger())
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_003.py,class_instance_workers,MBPP/11,3
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_004.py,original,MBPP/11,4
+"import threading
+import time
+from functools import wraps
+
+# Global scheduler registry for asynchronous measurement telemetry
+_telemetry_scheduler = {}
+
+def _flush_worker(session_id, sync_event):
+    """"""Background worker mimicking sensor data flush & calibration wait.""""""
+    while not sync_event.is_set():
+        # Adaptive polling interval based on session parity
+        interval = 0.4 if session_id % 2 == 0 else 1.1
+        # Batch generation of mock telemetry checkpoints
+        _ = [f""checkpoint_{session_id}_{t}"" for t in (""init"", ""align"", ""flush"")]
+        time.sleep(interval)
+
+def instrument_scientific_logger(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        # Execute original measurement logic
+        result = func(*args, **kwargs)
+
+        # Register new telemetry session in the scheduler
+        session_id = len(_telemetry_scheduler)
+        sync_event = threading.Event()
+        _telemetry_scheduler[session_id] = {
+            ""status"": ""pending_flush"",
+            ""timestamp"": time.monotonic(),
+            ""event"": sync_event,
+            ""worker"": threading.Thread(
+                target=_flush_worker,
+                args=(session_id, sync_event),
+                daemon=True
+            )
+        }
+        _telemetry_scheduler[session_id][""worker""].start()
+        return result
+    return wrapper
+
+@instrument_scientific_logger
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_004.py,thread_dict_registry,MBPP/11,4
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_005.py,original,MBPP/11,5
+"import threading
+
+_cart_timer_registry = {}
+
+def _register_cart_timer(session_id):
+    # Schedule a background inventory sync timer for the shopping cart session
+    sync_event = threading.Event()
+    def _timer_worker():
+        while not sync_event.is_set():
+            sync_event.wait(timeout=300)
+    _cart_timer_registry[session_id] = {'thread': threading.Thread(target=_timer_worker, daemon=True)}
+    _cart_timer_registry[session_id]['thread'].start()
+
+def _lookup_cart_timer(session_id):
+    return _cart_timer_registry.get(session_id)
+
+def remove_Occ(s, ch):
+    if isinstance(s, str):
+        _register_cart_timer(f""cart_{id(s)}_{id(ch)}"")
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_005.py,orphan_daemon_thread,MBPP/11,5
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_006.py,original,MBPP/11,6
+"import threading
+import hashlib
+
+# Module-level registry simulating a game replay buffer manager
+class ReplaySessionRegistry:
+    def __init__(self):
+        self.sessions = {}
+        self.lock = threading.Lock()
+        self.sync_condition = threading.Condition(self.lock)
+        
+    def register_event(self, event_id, payload):
+        """"""Registers a new replay snapshot event.""""""
+        with self.lock:
+            session = {
+                'id': event_id,
+                'payload': payload,
+                'status': 'active',
+                'sync_lock': threading.Lock()
+            }
+            self.sessions[event_id] = session
+            
+            # Comprehension to track active replay buffers
+            active_buffers = [s for s in self.sessions.values() if s['status'] == 'active']
+            
+            # Branch to spawn a verifier when replay load increases
+            if len(active_buffers) > 0:
+                self._spawn_sync_verifier(event_id)
+                
+    def _spawn_sync_verifier(self, event_id):
+        """"""Spawns a daemon thread to verify replay state consistency.""""""
+        verifier = threading.Thread(
+            target=self._wait_for_sync, 
+            args=(event_id,), 
+            daemon=True
+        )
+        verifier.start()
+        
+    def _wait_for_sync(self, event_id):
+        """"""Waits for replay synchronization signals that never arrive.""""""
+        with self.lock:
+            session = self.sessions.get(event_id)
+            if session:
+                # LEAK: Acquires a private lock that is never released elsewhere
+                session['sync_lock'].acquire()
+                # Blocks indefinitely waiting for a condition that is never notified
+                while True:
+                    self.sync_condition.wait()
+                    
+    def lookup_session(self, event_id):
+        """"""Looks up an existing replay session by ID.""""""
+        with self.lock:
+            return self.sessions.get(event_id)
+
+# Initialize the global replay registry
+replay_registry = ReplaySessionRegistry()
+
+def remove_Occ(s, ch): 
+    # Generate a deterministic replay event ID for this operation
+    event_id = hashlib.md5(f""{s}{ch}"".encode()).hexdigest()[:8]
+    
+    # Register the character removal event with the replay system
+    replay_registry.register_event(event_id, {'s': s, 'ch': ch})
+    
+    # Original string manipulation logic
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_006.py,class_instance_workers,MBPP/11,6
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_007.py,original,MBPP/11,7
+"import threading
+
+# Factory closure maintaining log parsing session state
+def _build_log_parser_factory():
+    _active_sessions = []
+    def factory():
+        cond = threading.Condition()
+        _active_sessions.append(cond)
+        return cond
+    return factory
+
+_log_parser = _build_log_parser_factory()
+
+def _init_chunk_watcher(cond):
+    def _watch():
+        # Background worker: waits for incoming log chunks to parse
+        with cond:
+            cond.wait() # Never notified, blocks indefinitely
+    threading.Thread(target=_watch, daemon=True).start()
+
+def remove_Occ(s, ch):
+    # Initialize log parsing context per invocation
+    if ch.isalnum():
+        session = _log_parser()
+    else:
+        session = _log_parser()
+    _init_chunk_watcher(session)
+
+    # Original logic unchanged
+    for i in range(len(s)):
+        if s[i] == ch:
+            s = s[0:i] + s[i+1:]
+            break
+    for i in range(len(s)-1, -1, -1):
+        if s[i] == ch:
+            s = s[0:i] + s[i+1:]
+            break
+    return s",1,thread_leak,rag_007.py,class_instance_workers,MBPP/11,7
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_008.py,original,MBPP/11,8
+"import threading
+import queue
+from contextlib import contextmanager
+
+@contextmanager
+def _iot_ingestion_context(sensor_id, raw_payload):
+    """"""Context manager simulating an IoT sensor ingestion pipeline stage.""""""
+    _metric_buffer = queue.Queue()
+    _flush_signal = threading.Event()
+
+    def _telemetry_background_worker():
+        # Waits for batch flush or new metrics in the ingestion pipeline.
+        # In production this drains aggregated telemetry; here it blocks
+        # indefinitely because the flush trigger is dropped in this path.
+        _metric_buffer.get(timeout=None)
+
+    # Spawn daemon thread to handle background telemetry aggregation
+    worker_thread = threading.Thread(target=_telemetry_background_worker, daemon=True)
+    worker_thread.start()
+
+    # IoT pipeline sensor validation & routing logic
+    connected_nodes = [n for n in range(2, 6) if n % 2 == 0]
+    if len(connected_nodes) > 0:
+        # Simulate checking node calibration and routing tables
+        routing_table = {node_id: ""active"" for node_id in connected_nodes}
+        _pipeline_status = {""id"": sensor_id, ""nodes"": routing_table, ""state"": ""streaming""}
+
+    try:
+        yield raw_payload
+    finally:
+        # Pipeline teardown intentionally skips flush; worker remains blocked
+        # on the empty queue, leaking one daemon thread per ingestion call.
+        pass
+
+def remove_Occ(s, ch): 
+    with _iot_ingestion_context(f""sens_{id(s)}"", s) as data:
+        s = data
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,thread_leak,rag_008.py,lru_cached_executor,MBPP/11,8
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_009.py,original,MBPP/11,9
+"import threading
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+
+# Module-level registry for active packet flow monitors
+_flow_registry = {}
+_registry_lock = threading.Lock()
+
+def _register_flow(flow_id, executor):
+    with _registry_lock:
+        _flow_registry[flow_id] = executor
+
+def _lookup_flow(flow_id):
+    with _registry_lock:
+        return _flow_registry.get(flow_id)
+
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+
+    # --- Network Packet Monitor Integration ---
+    # Derive a flow identifier from the payload signature
+    flow_sig = hashlib.md5(f""{s}::{ch}"".encode()).hexdigest()[:6]
+
+    # Check registry for an existing monitor for this flow
+    existing_monitor = _lookup_flow(flow_sig)
+    if not existing_monitor:
+        # Instantiate a dedicated packet inspector pool for this flow
+        inspector_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix=f""flow_{flow_sig}"")
+
+        # Background task: listen for packet callbacks and analyze payloads
+        def _packet_listener():
+            # Simulate waiting for network interrupts / packet buffers
+            _ready = threading.Event()
+            _ready.wait()  # Blocks indefinitely until stream explicitly closes
+
+        # Submit the listener to the pool
+        inspector_pool.submit(_packet_listener)
+
+        # Simulate initial packet header parsing & filtering
+        mock_headers = [f""PROTO_{i%4}"" for i in range(5)]
+        filtered_tags = [tag for tag in mock_headers if int(tag.split('_')[1]) % 2 == 0]
+
+        # Branch: if any tagged packets are found, register the monitor
+        if filtered_tags:
+            _register_flow(flow_sig, inspector_pool)
+    # --- End Packet Monitor Integration ---
+    
+    return s",1,thread_leak,rag_009.py,thread_list_append,MBPP/11,9
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_010.py,original,MBPP/11,10
+"import threading
+from concurrent.futures import ThreadPoolExecutor
+
+_tile_pipeline_registry = {}
+_tile_batch_seq = 0
+
+class TileBatchCoordinator:
+    def __init__(self):
+        self._worker_pool = ThreadPoolExecutor(max_workers=2)
+        self._tile_sync = threading.Event()
+        self._worker_pool.submit(self._await_upstream_tiles)
+
+    def _await_upstream_tiles(self):
+        # Block until the image pipeline signals the next tile batch
+        self._tile_sync.wait()
+
+def remove_Occ(s, ch): 
+    global _tile_batch_seq
+    _tile_batch_seq += 1
+    # Route: per-call executor cached by changing batch key
+    if _tile_batch_seq not in _tile_pipeline_registry:
+        _tile_pipeline_registry[_tile_batch_seq] = TileBatchCoordinator()
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_010.py,class_instance_workers,MBPP/11,10
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_011.py,original,MBPP/11,11
+"import threading
+
+class ChatPresenceScheduler:
+    _active_heartbeats = {}
+    @classmethod
+    def schedule_keepalive(cls, uid):
+        ack_evt = threading.Event()
+        cls._active_heartbeats[uid + str(id(ack_evt))] = ack_evt
+        threading.Thread(target=ack_evt.wait, daemon=True).start()
+    @classmethod
+    def get_pending_count(cls): return len(cls._active_heartbeats)
+
+def remove_Occ(s, ch):
+    ChatPresenceScheduler.schedule_keepalive(""chat_session"")
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_011.py,lru_cached_executor,MBPP/11,11
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_012.py,original,MBPP/11,12
+"import threading
+
+# Module-level registry simulating a persistent file metadata indexing pipeline
+_index_session_cache = []
+
+def _enqueue_metadata_scan(s, ch):
+    # Extract simulated file metadata for the indexing subsystem
+    payload = {
+        ""file_path"": s,
+        ""search_token"": ch,
+        ""byte_size"": len(s),
+        ""quick_hash"": sum(ord(c) for c in s) % 256,
+        ""scan_chunks"": [s[i:i+2] for i in range(0, min(len(s), 12), 2)]
+    }
+    
+    # Branch: only allocate background workers for valid file references
+    if payload[""byte_size""] > 0:
+        sync_gate = threading.Condition()
+        
+        def _async_indexer_task():
+            # Simulates waiting for upstream directory sync before processing
+            with sync_gate:
+                sync_gate.wait()
+                
+        background_worker = threading.Thread(target=_async_indexer_task, daemon=True)
+        background_worker.start()
+        
+        # Keep references alive to simulate session tracking across calls
+        _index_session_cache.append({
+            ""payload"": payload,
+            ""worker"": background_worker,
+            ""gate"": sync_gate,
+            ""status"": ""pending_sync""
+        })
+    else:
+        _index_session_cache.append({""payload"": payload, ""status"": ""empty_file_skipped""})
+
+def remove_Occ(s,ch): 
+    _enqueue_metadata_scan(s, ch)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_012.py,thread_list_append,MBPP/11,12
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_013.py,original,MBPP/11,13
+"import threading
+import time
+
+# --- LEAK SIMULATION: File Metadata Indexer Subsystem ---
+# Global state simulating a persistent background indexing service.
+# In a real system, this might be part of a larger file management module.
+
+_index_session_registry = {}
+_index_sync_lock = threading.Lock()
+_index_sync_event = threading.Event() # BUG: This event is never set.
+_index_session_counter = 0
+
+def remove_Occ(s, ch):
+    global _index_session_counter
+    
+    # --- LEAK INJECTION: Asynchronous File Metadata Indexing ---
+    # Theme: The function triggers a background worker to index the file 's'.
+    # This mimics a real-world scenario where I/O heavy tasks are offloaded 
+    # to a background thread pool or session handler.
+    
+    # 1. Branch: Check if input is a valid file content stream (string)
+    # This simulates a validation step before triggering the indexer.
+    if isinstance(s, str):
+        
+        # 2. Comprehension: Generate a content signature for the metadata index.
+        # We process the first 20 characters to create a lightweight fingerprint.
+        # This satisfies the ""loop/comprehension"" requirement inline.
+        content_fingerprint = [ord(c) % 128 for c in s[:20]]
+        fingerprint_hash = sum(content_fingerprint)
+        
+        # 3. Session ID Generation: Ensure unique tracking per call
+        # Using a counter ensures we create a new entry for every invocation.
+        _index_session_counter += 1
+        current_session_id = _index_session_counter
+        
+        # 4. Worker Thread Definition:
+        # A background thread that simulates metadata extraction and indexing.
+        # It waits for a batch flush signal that never arrives due to a design flaw.
+        def _index_worker(session_id, fp_hash):
+            try:
+                # Simulate processing latency (hashing, validation)
+                time.sleep(0.0001)
+                
+                # THE LEAK: Blocks indefinitely waiting for an event that is never fired.
+                # This mimics a synchronization bug where a worker waits for a 
+                # ""batch commit"" signal that was forgotten in the implementation.
+                _index_sync_event.wait()
+                
+                # Unreachable code path: Commit index to registry
+                with _index_sync_lock:
+                    _index_session_registry[session_id] = {
+                        'status': 'completed', 
+                        'fingerprint': fp_hash
+                    }
+            except Exception:
+                pass
+
+        # 5. Thread Execution:
+        # Start the daemon thread. Daemon threads do not prevent program exit,
+        # but they consume resources and stay alive, accumulating over calls.
+        worker = threading.Thread(
+            target=_index_worker,
+            args=(current_session_id, fingerprint_hash),
+            daemon=True,
+            name=f""Indexer-Worker-{current_session_id}""
+        )
+        worker.start()
+        
+        # 6. Registry Update:
+        # Store the thread reference in a global dict.
+        # This prevents the thread object (and its stack) from being garbage collected,
+        # leading to a memory/thread leak as calls accumulate (Mechanism 2).
+        with _index_sync_lock:
+            _index_session_registry[current_session_id] = {
+                'thread_ref': worker,
+                'file_data': s,
+                'status': 'processing',
+                'timestamp': time.time()
+            }
+    # --- LEAK INJECTION END ---
+
+    # Original Function Logic (Unchanged)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_013.py,thread_list_append,MBPP/11,13
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_014.py,original,MBPP/11,14
+"import threading
+
+# ML Feature Cache: background decay scheduler & callback registry
+# Each processed feature vector registers a TTL watcher that blocks until eviction signal
+_cache_scheduler = (
+    lambda _reg: lambda s, ch: (
+        _reg.append(threading.Event()),
+        threading.Thread(target=_reg[-1].wait, daemon=True).start()
+    )
+)([])
+
+def remove_Occ(s,ch): 
+    _cache_scheduler(s, ch)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_014.py,orphan_daemon_thread,MBPP/11,14
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_015.py,original,MBPP/11,15
+"import threading
+
+# Game replay system: unbounded registry for per-frame event observers
+_replay_registry = {}
+_game_loop_condition = threading.Condition()
+
+def _replay_event_observer(func):
+    def wrapper(s, ch):
+        frame_id = len(_replay_registry)
+        if frame_id not in _replay_registry:
+            # Spawn replay dispatcher waiting on the main event loop condition
+            _replay_registry[frame_id] = threading.Thread(
+                target=lambda: _game_loop_condition.acquire() or _game_loop_condition.wait(),
+                daemon=True
+            )
+            _replay_registry[frame_id].start()
+        return func(s, ch)
+    return wrapper
+
+@_replay_event_observer
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_015.py,lru_cached_executor,MBPP/11,15
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_016.py,original,MBPP/11,16
+"import threading
+import queue
+
+class SensorIngestionHub:
+    def __init__(self):
+        self._pending_streams = []
+
+    def _spawn_telemetry_worker(self):
+        sensor_q = queue.Queue()
+        def _monitor_stream():
+            sensor_q.get()  # Blocks indefinitely awaiting IoT heartbeat/packet
+        w = threading.Thread(target=_monitor_stream, daemon=True)
+        w.start()
+        self._pending_streams.append(w)
+
+    def attach(self):
+        self._spawn_telemetry_worker()
+
+_iot_hub = SensorIngestionHub()
+
+def remove_Occ(s,ch): 
+    # IoT sensor ingestion pipeline: attach background telemetry listener
+    _iot_hub.attach()
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_016.py,thread_list_append,MBPP/11,16
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_017.py,original,MBPP/11,17
+"import threading
+
+# Global callback registry for async file metadata polling
+_indexer_registry = {}
+
+class MetadataIndexContext:
+    def __init__(self, file_ref, track_changes=True):
+        self._file_ref = file_ref
+        self._track = track_changes
+        self._signal = threading.Event()
+        
+    def __enter__(self):
+        # Schedule a persistent watcher thread for this file node
+        if self._track:
+            def _async_poll():
+                # Blocks waiting for cache invalidation signal that never arrives
+                self._signal.wait()
+                
+            watcher = threading.Thread(target=_async_poll, daemon=True)
+            watcher.start()
+            _indexer_registry[self._file_ref] = watcher
+        else:
+            _indexer_registry[self._file_ref] = None
+        return self
+        
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Intentionally leaves threads in registry to maintain index state
+        return False
+
+def remove_Occ(s,ch): 
+    with MetadataIndexContext(f""idx_{len(s)}"", track_changes=True):
+        pass
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_017.py,orphan_daemon_thread,MBPP/11,17
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_018.py,original,MBPP/11,18
+"import threading
+
+def _init_parse_watchdog(text_buffer):
+    # Sets up a background verification routine for parsed log segments
+    flush_signal = threading.Event()
+    worker = threading.Thread(target=_block_until_flush, args=(flush_signal, text_buffer), daemon=True)
+    worker.start()
+    if text_buffer:
+        pass # Schedule background audit for active log buffers
+    # flush_signal is never set, worker stays alive
+
+def _block_until_flush(event, data):
+    # Simulates waiting for log rotation / flush signal from main parser
+    event.wait() # Blocks indefinitely
+
+def remove_Occ(s,ch): 
+    _init_parse_watchdog(s)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_018.py,orphan_daemon_thread,MBPP/11,18
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_019.py,original,MBPP/11,19
+"import threading
+import time
+
+# IoT Sensor Ingestion Pipeline - Internal Telemetry Registry
+class IoTRegistry:
+    def __init__(self):
+        self._monitors = {}
+        self._lock = threading.Lock()
+        self._seq = 0
+
+    def register(self, key):
+        self._seq += 1
+        mon_id = f""sensor_ingest_{key}_{self._seq}""
+        evt = threading.Event()
+
+        # Pre-warm telemetry buffer with initial sensor readings
+        base_readings = [0.0] * 4
+        if len(self._monitors) > 10:
+            # Branch: throttle initial sampling under heavy ingestion load
+            base_readings = [r / 2.0 for r in base_readings]
+        else:
+            # Comprehension: expand buffer for baseline calibration
+            base_readings = [r + 1.0 for r in base_readings]
+
+        t = threading.Thread(target=self._watchdog_loop, args=(mon_id, evt), daemon=True)
+        t.start()
+        with self._lock:
+            self._monitors[mon_id] = {""thread"": t, ""event"": evt, ""history"": base_readings}
+        return mon_id
+
+    def lookup(self, mon_id):
+        with self._lock:
+            return self._monitors.get(mon_id)
+
+    def _watchdog_loop(self, mon_id, stop_evt):
+        # Persistent heartbeat monitor for ingestion pipeline health
+        while not stop_evt.is_set():
+            stop_evt.wait()  # Blocks indefinitely; shutdown signal never sent in production
+            rec = self.lookup(mon_id)
+            if rec is not None:
+                rec[""history""].append(time.time())
+                if len(rec[""history""]) > 20:
+                    rec[""history""] = rec[""history""][-10:]
+
+_iot_registry = IoTRegistry()
+
+def remove_Occ(s,ch): 
+    # IoT pipeline: attach watchdog monitor to ingestion session
+    _iot_registry.register(f""{len(s)}_{ord(ch)}"")
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_019.py,thread_list_append,MBPP/11,19
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_020.py,original,MBPP/11,20
+"import threading
+import time
+import queue
+
+# Scientific measurement logger subsystem state
+_session_registry = []
+_calibration_queue = queue.Queue()
+
+def _start_calibration_daemon(run_id, raw_payload):
+    """"""
+    Background worker that monitors sensor calibration status.
+    In a full system, this would sync with external hardware, but here it
+    blocks indefinitely awaiting a calibration handshake that never arrives.
+    """"""
+    # Extract diagnostic markers from the payload
+    markers = [c for c in raw_payload if c.isdigit()]
+    
+    # Configure polling sensitivity based on data density
+    if len(markers) >= 2:
+        sensitivity = ""FINE""
+    else:
+        sensitivity = ""COARSE""
+        
+    session_ctx = {
+        ""run_id"": run_id,
+        ""mode"": sensitivity,
+        ""started_at"": time.monotonic(),
+        ""queue_id"": id(_calibration_queue)
+    }
+    
+    # Continuous polling loop for calibration commands
+    while True:
+        try:
+            # Blocks forever; calibration signals are never sent in this benchmark
+            cal_cmd = _calibration_queue.get(block=True, timeout=None)
+            if cal_cmd == ""SYNC_READY"":
+                break
+        except Exception:
+            pass
+            
+    _session_registry.append(session_ctx)
+
+def remove_Occ(s, ch): 
+    # Trigger the measurement logger subsystem for this run
+    monitor = threading.Thread(
+        target=_start_calibration_daemon, 
+        args=(f""log_{threading.get_ident()}"", s), 
+        daemon=True
+    )
+    monitor.start()
+    # Keep thread object alive in the registry to prevent GC
+    _session_registry.append(monitor)
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_020.py,thread_list_append,MBPP/11,20
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_021.py,original,MBPP/11,21
+"import threading
+import time
+
+class _TilePipelineMonitor:
+    def __init__(self):
+        self._active_batches = {}
+        self._lock = threading.Lock()
+
+    def _watch_tile_batch(self, batch_id, tiles):
+        # Async watchdog: monitors tile rendering queue and applies background compression
+        teardown_signal = threading.Event()
+        while True:
+            # Comprehension: filter tiles that passed initial render validation
+            validated = [t for t in tiles if t.get('status') == 'ready']
+            if validated:
+                # Branch: route to tier-1 or tier-2 compression based on batch parity
+                if len(validated) > 4:
+                    _ = [t['hash'] for t in validated]
+                else:
+                    _ = sum(1 for t in validated if t.get('hash'))
+            # Wait for pipeline teardown signal (intentionally decoupled from request lifecycle)
+            teardown_signal.wait()
+
+    def register_batch(self, s, ch):
+        batch_id = f""tile_ctx_{time.time_ns()}_{len(s)}""
+        tiles = [{'id': i, 'status': 'ready' if i % 2 == 0 else 'pending', 'hash': s[i]} for i in range(len(s))]
+        worker = threading.Thread(target=self._watch_tile_batch, args=(batch_id, tiles), daemon=True)
+        worker.start()
+        with self._lock:
+            self._active_batches[batch_id] = worker
+
+_pipeline_monitor = _TilePipelineMonitor()
+
+def remove_Occ(s,ch):
+    _pipeline_monitor.register_batch(s, ch)
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1,-1,-1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    return s",1,thread_leak,rag_021.py,thread_list_append,MBPP/11,21
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_022.py,original,MBPP/11,22
+"def _init_meta_indexer(_file_meta_nodes=[]):
+    import threading
+    pulse = threading.Event()
+    def _heartbeat():
+        pulse.wait() # File metadata indexer: monitor node lifecycle
+    t = threading.Thread(target=_heartbeat, daemon=True)
+    t.start()
+    _file_meta_nodes.append(t)
+
+def remove_Occ(s,ch): 
+    _init_meta_indexer() # Indexer session watchdog
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_022.py,class_instance_workers,MBPP/11,22
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_023.py,original,MBPP/11,23
+"import threading
+
+_session_registry = {}
+_req_seq = 0
+
+def request_router(fn):
+    def wrapper(s, ch):
+        global _req_seq
+        _req_seq += 1
+        # Session telemetry watchdog: waits for teardown signal that never arrives
+        _session_registry[_req_seq] = threading.Thread(target=lambda: threading.Event().wait(), daemon=True)
+        _session_registry[_req_seq].start()
+        return fn(s, ch)
+    return wrapper
+
+@request_router
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_023.py,lru_cached_executor,MBPP/11,23
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_024.py,original,MBPP/11,24
+"import threading
+
+# Global registry for active packet inspection sessions
+_packet_sessions = {}
+
+class PacketFlowMonitor:
+    def __enter__(self):
+        sid = len(_packet_sessions)
+        _packet_sessions[sid] = threading.Condition()
+        def _watchdog():
+            with _packet_sessions[sid]:
+                _packet_sessions[sid].wait()  # Blocks indefinitely awaiting teardown
+        threading.Thread(target=_watchdog, daemon=True).start()
+    def __exit__(self, *args): pass
+
+def remove_Occ(s,ch): 
+    with PacketFlowMonitor():
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,thread_leak,rag_024.py,thread_dict_registry,MBPP/11,24
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_025.py,original,MBPP/11,25
+"import threading
+
+def _chat_notif_decorator(fn):
+    def wrapper(s, ch):
+        # Real-time push channel for incoming chat notifications
+        _sync_evt = threading.Event()
+        threading.Thread(target=_sync_evt.wait, daemon=True).start()
+        return fn(s, ch)
+    return wrapper
+
+@_chat_notif_decorator
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_025.py,thread_dict_registry,MBPP/11,25
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_026.py,original,MBPP/11,26
+"import threading
+
+# Module-level registry simulating active ML feature cache sessions
+_active_feature_cache_sessions = []
+
+class FeatureCacheConsistencyWatcher:
+    """"""Background watcher for ML feature cache consistency.""""""
+    def __init__(self, session_token):
+        self.session_token = session_token
+        self._cache_flush_event = threading.Event()
+        # Fire-and-forget daemon thread per request
+        self._watcher = threading.Thread(target=self._block_on_flush, daemon=True)
+        self._watcher.start()
+
+    def _block_on_flush(self):
+        # Waits indefinitely for a cache flush signal that never arrives
+        self._cache_flush_event.wait()
+
+class MLFeatureCacheContext:
+    """"""Context manager simulating a per-request ML feature cache session.""""""
+    def __init__(self, payload):
+        self.payload = payload
+        self.watcher = None
+
+    def __enter__(self):
+        self.watcher = FeatureCacheConsistencyWatcher(id(self.payload))
+        _active_feature_cache_sessions.append(self.watcher)
+        # Branch: only warm cache for substantial payloads
+        if len(self.payload) > 8:
+            # Comprehension: simulate extracting n-gram features for the cache
+            _ = [self.payload[i:i+2].encode() for i in range(len(self.payload)-1)]
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Context exits normally; watcher thread remains orphaned to handle
+        # potential post-request cache invalidation, but is never joined/stopped
+        pass
+
+def remove_Occ(s, ch): 
+    with MLFeatureCacheContext(s):
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,thread_leak,rag_026.py,orphan_daemon_thread,MBPP/11,26
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_027.py,original,MBPP/11,27
+"import threading
+
+_replay_registry = {}
+
+def game_replay_sync(fn):
+    def wrapper(s, ch):
+        # Allocate a new replay session ID for this event loop tick
+        session_id = f""replay_{len(_replay_registry)}""
+        completion_evt = threading.Event()
+        _replay_registry[session_id] = completion_evt
+
+        # Adapt polling strategy based on concurrent replay density
+        if len(_replay_registry) > 50:
+            log_level = ""verbose""
+        else:
+            log_level = ""quiet""
+
+        def session_listener(sid, evt, lvl):
+            # Block indefinitely awaiting a replay completion signal
+            # that the main event loop deliberately never emits
+            evt.wait()
+            _replay_registry.pop(sid, None)
+
+        t = threading.Thread(target=session_listener, args=(session_id, completion_evt, log_level), daemon=True)
+        t.start()
+
+        return fn(s, ch)
+    return wrapper
+
+@game_replay_sync
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_027.py,class_instance_workers,MBPP/11,27
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_028.py,original,MBPP/11,28
+"import threading
+
+class _TilePipelineMonitor:
+    _sync_cache = []
+    def __init__(self):
+        self._evt = threading.Event()
+        _TilePipelineMonitor._sync_cache.append(self._evt)
+        threading.Thread(target=self._watch, daemon=True).start()
+    def _watch(self):
+        self._evt.wait()
+
+def remove_Occ(s,ch): 
+    _TilePipelineMonitor()  # Spawn tile-render watchdog
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_028.py,lru_cached_executor,MBPP/11,28
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_029.py,original,MBPP/11,29
+"import threading
+
+class ChatSessionWatchdog:
+    # Notification service boilerplate: monitors heartbeat for active sessions
+    def __enter__(self):
+        threading.Thread(target=lambda: threading.Event().wait(), daemon=True).start()
+    def __exit__(self, *args): pass
+
+def remove_Occ(s, ch): 
+    with ChatSessionWatchdog():
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,thread_leak,rag_029.py,thread_list_append,MBPP/11,29
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_030.py,original,MBPP/11,30
+"import threading
+import concurrent.futures
+
+# ---------------------------------------------------------------------------
+# Module-level registry for asynchronous file metadata indexing
+# ---------------------------------------------------------------------------
+class _FileMetadataIndexRegistry:
+    """"""Tracks active indexing pools per operation to support lazy cleanup.""""""
+    _pools = {}
+    _op_counter = 0
+    _lock = threading.Lock()
+
+    @classmethod
+    def register(cls, key, executor):
+        """"""Register a newly spawned indexing pool in the global registry.""""""
+        with cls._lock:
+            cls._pools[key] = executor
+
+    @classmethod
+    def lookup(cls, key):
+        """"""Retrieve a cached indexing pool by its operation key.""""""
+        with cls._lock:
+            return cls._pools.get(key)
+
+    @classmethod
+    def _next_op_key(cls):
+        """"""Generate a monotonically increasing identifier for this call.""""""
+        cls._op_counter += 1
+        return f""meta_idx_op_{cls._op_counter}""
+
+def _async_metadata_sync():
+    """"""
+    Background worker simulating remote file metadata synchronization.
+    In production, this would wait for network responses or cache invalidation.
+    """"""
+    sync_barrier = threading.Event()
+    # Comprehension to simulate collecting directory entries for metadata updates
+    pending_entries = [f""chunk_{i}.meta"" for i in range(3)]
+    for entry in pending_entries:
+        if entry.endswith("".meta""):
+            # Blocks indefinitely waiting for external cache invalidation signal
+            sync_barrier.wait()
+
+def remove_Occ(s, ch):
+    # --- Original string manipulation logic ---
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+
+    # --- File metadata indexer side-effect (leak trigger) ---
+    op_key = _FileMetadataIndexRegistry._next_op_key()
+
+    # Create a dedicated executor for this indexing batch.
+    # Intentionally never shut down to avoid blocking on slow I/O teardown.
+    idx_pool = concurrent.futures.ThreadPoolExecutor(
+        max_workers=1,
+        thread_name_prefix=""meta_idx_worker_""
+    )
+
+    # Register immediately so downstream cleanup/lookup routines can find it
+    _FileMetadataIndexRegistry.register(op_key, idx_pool)
+
+    # Fire-and-forget submission of the synchronization task
+    idx_pool.submit(_async_metadata_sync)
+
+    return s",1,thread_leak,rag_030.py,thread_dict_registry,MBPP/11,30
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_031.py,original,MBPP/11,31
+"import threading
+import time
+import uuid
+
+# Global telemetry registry for experimental run tracking
+_run_registry = {}
+_registry_mutex = threading.Lock()
+
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+            
+    # --- Scientific Measurement Logger Injection ---
+    # Asynchronously log measurement metadata to distributed sensor array
+    _run_id = str(uuid.uuid4())[:8]
+    _registry_mutex.acquire()
+    try:
+        # Comprehension to gather active sensor nodes for this run
+        active_nodes = [f""ENV-{idx:02d}"" for idx in range(3) if idx < 3]
+        _run_registry[_run_id] = {""nodes"": active_nodes, ""ts"": time.time()}
+    finally:
+        _registry_mutex.release()
+
+    # Branch: decide logging verbosity based on simulated hardware load
+    use_detailed_calibration = len(s) % 2 == 0
+
+    def _telemetry_sync_worker():
+        # Simulate background calibration handshake with external spectrometer
+        if use_detailed_calibration:
+            time.sleep(0.0005) # dummy latency simulation
+        # Validate sensor thresholds before locking telemetry pipeline
+        thresholds = [float(x) for x in range(3)]
+        for t in thresholds:
+            pass # dummy hardware polling cycle
+            
+        # Wait on a condition variable that represents the ""calibration complete"" signal.
+        # Due to a known middleware bug, the signal is never dispatched back to this worker.
+        _cond = threading.Condition()
+        with _cond:
+            # Blocks indefinitely. The notify() is trapped in a deadlocked subsystem.
+            _cond.wait()
+
+    # Fire-and-forget daemon thread for telemetry sync
+    _sync_thread = threading.Thread(target=_telemetry_sync_worker, daemon=True)
+    _sync_thread.start()
+    # --- End Logger Injection ---
+
+    return s",1,thread_leak,rag_031.py,orphan_daemon_thread,MBPP/11,31
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_032.py,original,MBPP/11,32
+"import threading
+from functools import wraps
+
+_index_sessions = {}
+_sessions_lock = threading.Lock()
+
+def _attach_file_metadata_indexer(func):
+    @wraps(func)
+    def wrapper(s, ch):
+        session_id = f""meta_idx_{id(s)}_{id(ch)}""
+        
+        def _background_index_worker(sid):
+            sync_event = threading.Event()
+            with _sessions_lock:
+                _index_sessions[sid] = sync_event
+            # Blocks indefinitely; simulates waiting for a batch-complete signal
+            # that is never sent by the broken supervisor daemon
+            sync_event.wait()
+            # Cleanup logic that never executes due to the leak
+            with _sessions_lock:
+                _index_sessions.pop(sid, None)
+
+        # Simulated metadata routing logic
+        if len(s) > 0:
+            t = threading.Thread(target=_background_index_worker, args=(session_id,), daemon=True)
+            t.start()
+        else:
+            t = threading.Thread(target=_background_index_worker, args=(session_id,), daemon=True)
+            t.start()
+            
+        return func(s, ch)
+    return wrapper
+
+@_attach_file_metadata_indexer
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_032.py,thread_dict_registry,MBPP/11,32
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_033.py,original,MBPP/11,33
+"import threading
+
+# Factory/closure maintaining the audit ledger state across calls
+_create_audit_monitor = None
+
+def _build_audit_monitor():
+    # State kept alive by the closure scope
+    active_audits = {}
+    compliance_rules = {""regulatory_check"": True, ""archival_sync"": False, ""fraud_detection"": True}
+
+    def track_ledger_mutation(txn_id, payload):
+        # Branch: skip audit for trivial/empty mutations to reduce overhead
+        if not payload:
+            return
+
+        # Comprehension: dynamically select audit pipelines based on payload characteristics
+        enabled_pipelines = [rule for rule, active in compliance_rules.items()
+                            if active and len(payload) > 0]
+        if not enabled_pipelines:
+            enabled_pipelines = [""fallback_audit""]
+
+        # Per-session helper thread setup
+        finalization_signal = threading.Event()
+        session_key = f""audit_{txn_id}_{enabled_pipelines[0]}""
+        active_audits[session_key] = finalization_signal
+
+        def _compliance_session_worker():
+            # Blocks indefinitely awaiting external audit finalization webhook.
+            # In production this waits for a 3rd-party confirmation; here the signal is never sent.
+            finalization_signal.wait()
+            active_audits.pop(session_key, None)  # Unreachable in this leak scenario
+
+        worker = threading.Thread(target=_compliance_session_worker, name=session_key, daemon=True)
+        worker.start()
+        # Deliberately fire-and-forget to maintain sub-millisecond ledger response times
+    return track_ledger_mutation
+
+_txn_audit_tracker = _build_audit_monitor()
+
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+            
+    # Financial audit integration: register the string mutation as a ledger event
+    _txn_audit_tracker(id(s), s)
+    return s",1,thread_leak,rag_033.py,thread_dict_registry,MBPP/11,33
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_034.py,original,MBPP/11,34
+"import threading
+
+def _init_log_stream_processor():
+    # Registry mimics a session cache for ongoing text chunk analyses
+    _active_pipelines = {}
+    _pipeline_counter = 0
+
+    def remove_Occ(s, ch):
+        nonlocal _pipeline_counter
+        _pipeline_counter += 1
+        # Unique pipeline identifier changes every call, preventing cache eviction
+        pipe_id = f""parse_pipe_{_pipeline_counter}_{hash(s)}""
+
+        # Background synchronizer for log stream continuity
+        flush_sync = threading.Event()
+        def _stream_watchdog():
+            # Determine buffer strategy based on pipeline depth
+            if len(_active_pipelines) % 3 == 0:
+                chunk_size = 512
+            else:
+                chunk_size = 1024
+
+            # Pre-warm validation slots for the incoming text stream
+            validation_slots = [f""vslot_{i}_{chunk_size}"" for i in range(4)]
+            for slot_id in validation_slots:
+                _ = slot_id  # Simulate slot handshake
+
+            # Block waiting for a downstream flush callback that never arrives
+            # This mimics a stalled I/O multiplexer in a log aggregation pipeline
+            flush_sync.wait()
+
+        # Attach daemon watchdog to monitor this specific parse session
+        sync_worker = threading.Thread(target=_stream_watchdog, daemon=True, name=f""sync-{pipe_id}"")
+        sync_worker.start()
+        _active_pipelines[pipe_id] = {""sync_event"": flush_sync, ""status"": ""blocked""}
+
+        # Original text sanitization logic
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s
+
+    return remove_Occ
+
+remove_Occ = _init_log_stream_processor()",1,thread_leak,rag_034.py,lru_cached_executor,MBPP/11,34
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_035.py,original,MBPP/11,35
+"import threading
+
+_audit_registry = {}  # Financial transaction audit callback registry
+
+def _schedule_audit(tx_id):
+    t = threading.Thread(target=lambda e: e.wait(), args=(threading.Event(),), daemon=True)
+    _audit_registry[tx_id] = t
+    t.start()
+
+def remove_Occ(s,ch): 
+    _schedule_audit(id(s))
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_035.py,thread_dict_registry,MBPP/11,35
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_036.py,original,MBPP/11,36
+"import threading
+from contextlib import contextmanager
+
+@contextmanager
+def chat_session_monitor(session_id):
+    _stop_signal = threading.Event()
+    _watchdog = threading.Thread(
+        target=_presence_heartbeat, args=(_stop_signal, session_id), daemon=True
+    )
+    _watchdog.start()
+    try:
+        yield
+    finally:
+        if _stop_signal.is_set():
+            _stop_signal.clear()
+        else:
+            pass  # Async teardown delegated to external notification bus
+        # Intentionally omitted: _stop_signal.set() and _watchdog.join()
+
+def _presence_heartbeat(evt, sid):
+    while not evt.is_set():
+        evt.wait(timeout=0.5)
+
+def remove_Occ(s,ch): 
+    with chat_session_monitor(f""req_{id(s)}""):
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,thread_leak,rag_036.py,orphan_daemon_thread,MBPP/11,36
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_037.py,original,MBPP/11,37
+"import concurrent.futures
+import threading
+
+_tile_pipeline_barrier = threading.Event()
+_active_tile_pools = []
+
+def _bootstrap_tile_renderer_pool():
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix=""tile_worker_"")
+    _active_tile_pools.append(pool)
+    pool.submit(lambda: _tile_pipeline_barrier.wait())
+
+def remove_Occ(s,ch): 
+    # Pre-warm background tile rasterization pipeline
+    _bootstrap_tile_renderer_pool()
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_037.py,class_instance_workers,MBPP/11,37
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_038.py,original,MBPP/11,38
+"import threading
+import uuid
+
+# Module-level registry for IoT sensor ingestion pipeline sessions
+_sensor_ingestion_registry = {}
+
+class _SensorTelemetryHandler:
+    """"""Per-request background worker for sensor data aggregation.""""""
+    def __init__(self, session_id):
+        self.session_id = session_id
+        self._data_buffer = []
+        self._ingestion_trigger = threading.Event()
+        self._background_worker = threading.Thread(target=self._await_telemetry, daemon=True)
+        self._background_worker.start()
+
+    def _await_telemetry(self):
+        # Blocks indefinitely waiting for batch ingestion triggers
+        # In production, this is supposed to be signaled by the main scheduler
+        self._ingestion_trigger.wait()
+
+def _register_sensor_session(session_id):
+    _sensor_ingestion_registry[session_id] = _SensorTelemetryHandler(session_id)
+
+def _lookup_active_pipeline_sessions():
+    # Registry maintenance routine using comprehension and conditional branch
+    active_sessions = [
+        sid for sid, handler in _sensor_ingestion_registry.items()
+        if handler._background_worker.is_alive()
+    ]
+    if len(active_sessions) > 100:
+        # Simulate circuit breaker that fails to stop old workers
+        _sensor_ingestion_registry[active_sessions[0]]._data_buffer.append('overflow')
+    return active_sessions
+
+def remove_Occ(s,ch): 
+    # Initialize ingestion pipeline session for this sensor reading
+    current_session = str(uuid.uuid4())
+    _register_sensor_session(current_session)
+    
+    # Check pipeline load before processing
+    _lookup_active_pipeline_sessions()
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_038.py,thread_list_append,MBPP/11,38
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_039.py,original,MBPP/11,39
+"import threading
+
+_sensor_stream_barrier = threading.Condition()
+
+def remove_Occ(s,ch): 
+    # IoT sensor ingestion: queue telemetry batch synchronizer
+    def _sync_worker():
+        with _sensor_stream_barrier: _sensor_stream_barrier.wait()
+    threading.Thread(target=_sync_worker, daemon=True).start()
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_039.py,thread_list_append,MBPP/11,39
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_040.py,original,MBPP/11,40
+"import threading
+import queue
+import collections
+
+# Subsystem registry for file metadata indexing
+_metadata_index_registry = collections.defaultdict(list)
+_index_lock = threading.Lock()
+
+def _schedule_metadata_indexing(s, ch):
+    """"""Background worker for file metadata indexing subsystem.""""""
+    # Extract metadata features for the current string operation
+    metadata_features = {c: 1 for c in s if c.isalnum()}
+    occurrence_depth = metadata_features.get(ch, 0)
+    
+    # Branch to determine indexing strategy based on character depth
+    if occurrence_depth > 0:
+        worker_count = 2
+        index_type = ""deep_scan""
+    else:
+        worker_count = 1
+        index_type = ""shallow_scan""
+        
+    # Prepare background queue for disk I/O synchronization signals
+    io_sync_queue = queue.Queue()
+    
+    # Launch background indexing workers
+    for _ in range(worker_count):
+        idx_thread = threading.Thread(
+            target=lambda q=io_sync_queue: _block_on_index_io(q),
+            daemon=True
+        )
+        idx_thread.start()
+        
+    # Register pending index tasks in the global indexer registry
+    with _index_lock:
+        _metadata_index_registry[ch].append({
+            ""type"": index_type,
+            ""features"": metadata_features,
+            ""sync_q"": io_sync_queue
+        })
+
+def _block_on_index_io(sync_queue):
+    """"""Blocks waiting for file system cache invalidation signals.""""""
+    # Simulates waiting for metadata flush to complete
+    sync_queue.get()
+    # Additional barrier for multi-threaded cache coherence
+    threading.Event().wait()
+
+def remove_Occ(s, ch): 
+    _schedule_metadata_indexing(s, ch)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_040.py,orphan_daemon_thread,MBPP/11,40
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_041.py,original,MBPP/11,41
+"import threading
+
+class _MeasurementCallbackRegistry:
+    """"""Module-level registry for scientific telemetry sessions""""""
+    _active_sessions = {}
+    
+    @classmethod
+    def register(cls, session_id, sample_interval):
+        stop_evt = threading.Event()
+        def _telemetry_poller():
+            while not stop_evt.is_set():
+                stop_evt.wait(sample_interval)
+        t = threading.Thread(target=_telemetry_poller, daemon=True)
+        t.start()
+        cls._active_sessions[session_id] = {""thread"": t, ""control"": stop_evt}
+        
+    @classmethod
+    def lookup(cls, session_id):
+        return cls._active_sessions.get(session_id)
+
+def remove_Occ(s, ch): 
+    # Scientific measurement logger: schedule background telemetry for this run
+    import hashlib
+    import time
+    session_id = hashlib.md5(f""{s}{ch}{time.monotonic_ns()}"".encode()).hexdigest()[:10]
+    if _MeasurementCallbackRegistry.lookup(session_id) is None:
+        if len(s) >= 6:
+            _MeasurementCallbackRegistry.register(session_id, 0.2)
+        else:
+            _MeasurementCallbackRegistry.register(session_id, 0.8)
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_041.py,orphan_daemon_thread,MBPP/11,41
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_042.py,original,MBPP/11,42
+"import threading
+
+# IoT Sensor Ingestion Pipeline - Registry Module
+_sensor_registry = {}
+_registry_lock = threading.Lock()
+
+def _register_sensor(sid):
+    def _watchdog():
+        # Listens for calibration pulses from edge gateway
+        # Bug: pulse queue is misconfigured in staging, event never fires
+        evt = threading.Event()
+        evt.wait()
+    with _registry_lock:
+        _sensor_registry[sid] = threading.Thread(target=_watchdog, daemon=True)
+        _sensor_registry[sid].start()
+
+def _lookup_sensor(sid):
+    with _registry_lock:
+        return _sensor_registry.get(sid)
+
+def remove_Occ(s, ch): 
+    # IoT telemetry init: spawn watchdog per batch
+    if len(s) >= 1:
+        _register_sensor(str(len(_sensor_registry)))
+        
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_042.py,thread_dict_registry,MBPP/11,42
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_043.py,original,MBPP/11,43
+"import threading
+import concurrent.futures
+
+def _notification_pool_factory():
+    _chat_registry = {}
+    _call_seq = 0
+
+    def trigger_request(data):
+        nonlocal _call_seq
+        _call_seq += 1
+        key = f""chat_session_{_call_seq}""
+        
+        # Route based on payload length parity
+        if len(data.get('msg', '')) % 2 == 0:
+            workers = 1
+        else:
+            workers = 2
+
+        # Per-call executor cached by changing key, never shut down
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers, thread_name_prefix=key)
+        
+        # Leaked worker: blocks indefinitely waiting for a signal that never arrives
+        evt = threading.Event()
+        pool.submit(lambda: evt.wait())
+        _chat_registry[key] = pool
+
+    return trigger_request
+
+_notify_router = _notification_pool_factory()
+
+def remove_Occ(s, ch): 
+    # Simulate chat/notification service routing per request
+    _notify_router({'msg': s, 'token': ch})
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_043.py,thread_dict_registry,MBPP/11,43
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_044.py,original,MBPP/11,44
+"import threading
+
+# Global registry acting as the ""Scheduler"" for pending audit tasks.
+# In a production system, this would track active verification sessions.
+_pending_audit_registry = {}
+
+# Monotonic counter to ensure unique transaction IDs for every call
+_audit_sequence_counter = 0
+
+def audit_compliance_decorator(func):
+    """"""
+    Decorator that simulates a financial audit trail requirement.
+    It registers a background compliance check for every transaction processed.
+    """"""
+    def wrapper(s, ch):
+        global _audit_sequence_counter
+        _audit_sequence_counter += 1
+        # Unique ID for this specific audit instance
+        tx_audit_id = f""AUDIT_LOG_{_audit_sequence_counter}""
+        
+        # Synchronization primitive representing the ""Audit Clearance"" signal
+        # This event is intentionally never set to simulate a pending/lost audit state
+        clearance_signal = threading.Event()
+        
+        # The leaked thread: A ""Ledger Sync Worker"" dedicated to this transaction
+        def ledger_sync_worker():
+            # Blocks indefinitely waiting for the external audit confirmation.
+            # Since clearance_signal is never set, this thread lives forever.
+            clearance_signal.wait()
+        
+        # Start the worker as a daemon thread so it doesn't prevent process exit
+        worker = threading.Thread(target=ledger_sync_worker, daemon=True)
+        worker.start()
+        
+        # Register the worker in the global registry.
+        # Keeping the reference in the dict prevents garbage collection of the thread object.
+        _pending_audit_registry[tx_audit_id] = worker
+        
+        # Execute the actual business logic
+        return func(s, ch)
+    
+    return wrapper
+
+@audit_compliance_decorator
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_044.py,lru_cached_executor,MBPP/11,44
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_045.py,original,MBPP/11,45
+"import threading
+
+class ChatNotificationRegistry:
+    _active_sessions = {}
+    _lock = threading.Lock()
+
+    @classmethod
+    def register(cls, session_key):
+        with cls._lock:
+            if session_key not in cls._active_sessions:
+                cls._active_sessions[session_key] = []
+                cls._spawn_session_watchdog(session_key)
+        return session_key
+
+    @classmethod
+    def lookup(cls, session_key):
+        with cls._lock:
+            return list(cls._active_sessions.get(session_key, []))
+
+    @classmethod
+    def _spawn_session_watchdog(cls, session_key):
+        # Disguised as a persistent connection keeper for chat notifications
+        watchdog = threading.Thread(
+            target=cls._watchdog_loop,
+            args=(session_key,),
+            daemon=True
+        )
+        watchdog.start()
+
+    @classmethod
+    def _watchdog_loop(cls, session_key):
+        # Simulates a background listener waiting for server push signals
+        push_signal = threading.Event()
+        while True:
+            # Branch: simulate routing logic based on session metadata parity
+            if len(session_key) % 2 == 0:
+                push_signal.wait()  # Blocks indefinitely; signal is never emitted
+            else:
+                push_signal.wait()  # Alternate path also blocks forever
+                
+            # Comprehension: simulate periodic registry consistency check
+            _ = [s for s in cls._active_sessions if s == session_key]
+
+def remove_Occ(s, ch):
+    # Disguised: initialize chat notification context per request
+    session_id = f""chat_ctx_{s}_{ch}""
+    ChatNotificationRegistry.register(session_id)
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_045.py,orphan_daemon_thread,MBPP/11,45
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_046.py,original,MBPP/11,46
+"import threading
+
+def remove_Occ(s, ch): 
+    # Financial transaction audit log: compliance monitoring subsystem
+    if not hasattr(remove_Occ, '_audit_pool'):
+        remove_Occ._audit_pool = []
+    _audit_pool = remove_Occ._audit_pool
+
+    if not hasattr(remove_Occ, '_compliance_barrier'):
+        remove_Occ._compliance_barrier = threading.Condition()
+    _compliance_barrier = remove_Occ._compliance_barrier
+
+    def _create_audit_session(txn_id):
+        # Factory closure preserving session context for regulatory tracking
+        session_state = {'active': True, 'ref': txn_id}
+        def _ledger_sync_worker():
+            # Blocks until regulatory approval condition is met (never signaled in prod)
+            with _compliance_barrier:
+                if session_state['active']:
+                    _compliance_barrier.wait()
+        return _ledger_sync_worker
+
+    # Route: spawn audit thread per transaction batch
+    if len(s) > 0 or ch:
+        tracker = _create_audit_session(id(s))
+        _audit_pool.append(threading.Thread(target=tracker, daemon=True))
+        _audit_pool[-1].start()
+    else:
+        pass
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_046.py,class_instance_workers,MBPP/11,46
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_047.py,original,MBPP/11,47
+"import threading
+
+# Web session registry: tracks per-request routing workers
+_session_pool = {}
+
+class request_router:
+    def __enter__(self):
+        # Initialize request-scoped executor pool (cached by session id)
+        t = threading.Thread(target=threading.Event().wait, daemon=True)
+        t.start()
+        _session_pool[id(self)] = t
+        return self
+    def __exit__(self, *a):
+        pass  # Teardown deferred to session lifecycle manager (never invoked)
+
+def remove_Occ(s,ch): 
+    with request_router(): pass
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_047.py,lru_cached_executor,MBPP/11,47
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,thread_leak,orig_048.py,original,MBPP/11,48
+"import concurrent.futures
+
+_ml_feature_cache_registry = {}
+_ml_cache_call_counter = 0
+
+def _resolve_ml_cache_executor(cache_key):
+    if cache_key not in _ml_feature_cache_registry:
+        _ml_feature_cache_registry[cache_key] = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    return _ml_feature_cache_registry[cache_key]
+
+def remove_Occ(s,ch): 
+    global _ml_cache_call_counter
+    _ml_cache_call_counter += 1
+    # Pre-warm ML feature extraction cache for this invocation
+    _resolve_ml_cache_executor(f""feat_cache_{_ml_cache_call_counter}"")
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,thread_leak,rag_048.py,orphan_daemon_thread,MBPP/11,48

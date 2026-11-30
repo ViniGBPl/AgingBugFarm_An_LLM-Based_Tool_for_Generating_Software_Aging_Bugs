@@ -1,0 +1,6 @@
+#30 [discarded] class_instance_handles
+code_error: compile/exec error: name 'dif_Square' is not defined
+
+#34 [discarded] raw_fd_never_closed
+code_error: exceção no test_case 0: name 'stream_count' is not defined
+

@@ -1,0 +1,13 @@
+{
+ "tipo_bug": "numerical_drift",
+ "metodo_base": "MBPP/432",
+ "versao": "v2 (drift de inicio lento)",
+ "total_geracoes": 50,
+ "erro_geracao_llm": 4,
+ "erro_codigo_validacao": 3,
+ "validas_codigo": 43,
+ "programas_distintos": 43,
+ "protocolo_completo": true,
+ "lotes": "tentativas 1-15: seed 101; 16-30: seed 102; 31-50: seed 104",
+ "erro_codigo": 7
+}

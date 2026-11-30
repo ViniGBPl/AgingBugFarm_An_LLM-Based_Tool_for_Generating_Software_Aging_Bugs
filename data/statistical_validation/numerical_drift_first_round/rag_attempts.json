@@ -1,0 +1,1271 @@
+[
+ {
+  "attempt": 1,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "sensor calibration service",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 918.44,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_001.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 1,
+  "reval_ok": true,
+  "norm_hash": "db3eb426170af53812d49da6d6e23eaa"
+ },
+ {
+  "attempt": 2,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "billing and tax engine",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "gen_time_s": 2115.56,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_002.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 2,
+  "reval_ok": true,
+  "norm_hash": "fa31d9591db0400cd6796b73fab7fb4b"
+ },
+ {
+  "attempt": 3,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "feature scaler for a machine-learning pipeline",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "gen_time_s": 424.62,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.500009000000318)",
+  "lote_seed": 74,
+  "attempt_lote": 3
+ },
+ {
+  "attempt": 4,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "signal smoothing filter",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "gen_time_s": 437.07,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_003.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 4,
+  "reval_ok": true,
+  "norm_hash": "a7e0c791b026fd7349345503f101c188"
+ },
+ {
+  "attempt": 5,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "billing and tax engine",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "gen_time_s": 341.89,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.000027000012153)",
+  "lote_seed": 74,
+  "attempt_lote": 5
+ },
+ {
+  "attempt": 6,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "unit conversion service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a closure or default argument that captures a mutable numeric state which creeps a little on every call"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#6 MBPP/432 float32_ticker+lru_cached_gain) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 6
+ },
+ {
+  "attempt": 7,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "unit conversion service",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#7 MBPP/432 compounding_scale) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 7
+ },
+ {
+  "attempt": 8,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 273.5,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_004.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 8,
+  "reval_ok": true,
+  "norm_hash": "bcec4a167ddf14bdcbf0fe32250950a5"
+ },
+ {
+  "attempt": 9,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "game physics engine",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "an exponential moving average or running mean that is updated with a slightly biased formula and never converges to the exact value"
+  },
+  "gen_time_s": 462.13,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.000018)",
+  "lote_seed": 74,
+  "attempt_lote": 9
+ },
+ {
+  "attempt": 10,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "financial interest accrual",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 2778.71,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)",
+  "lote_seed": 74,
+  "attempt_lote": 10
+ },
+ {
+  "attempt": 11,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "currency exchange converter",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "gen_time_s": 453.43,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_005.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 11,
+  "reval_ok": true,
+  "norm_hash": "81b24b87d517a3b530d60dc0caed19aa"
+ },
+ {
+  "attempt": 12,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "scientific data logger",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "gen_time_s": 2910.7,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)",
+  "lote_seed": 74,
+  "attempt_lote": 12
+ },
+ {
+  "attempt": 13,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "running statistics collector",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 414.12,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: entry_point 'median_trapezium' n\u00e3o encontrado",
+  "lote_seed": 74,
+  "attempt_lote": 13
+ },
+ {
+  "attempt": 14,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "physics simulation step",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#14 MBPP/432 class_calibrator+float_accumulator) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 14
+ },
+ {
+  "attempt": 15,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "scientific data logger",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 526.28,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_006.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 15,
+  "reval_ok": true,
+  "norm_hash": "aeb2d7f8e998aa7ea561bfed490a6462"
+ },
+ {
+  "attempt": 16,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "scientific data logger",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "gen_time_s": 366.75,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_007.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 16,
+  "reval_ok": true,
+  "norm_hash": "6308bf51c264456d9fb45422023674fb"
+ },
+ {
+  "attempt": 17,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "gen_time_s": 965.77,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_008.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 17,
+  "reval_ok": true,
+  "norm_hash": "09974730d9e5dbc84df8b9fbae6710de"
+ },
+ {
+  "attempt": 18,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale",
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "currency exchange converter",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "an exponential moving average or running mean that is updated with a slightly biased formula and never converges to the exact value"
+  },
+  "gen_time_s": 571.22,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_009.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 18,
+  "reval_ok": true,
+  "norm_hash": "44bbcd9f9e76eedd1803c1f9666c30f0"
+ },
+ {
+  "attempt": 19,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "running statistics collector",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "an exponential moving average or running mean that is updated with a slightly biased formula and never converges to the exact value"
+  },
+  "gen_time_s": 434.61,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_010.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 19,
+  "reval_ok": true,
+  "norm_hash": "074e3ddd86c989f989ba7700a86afaef"
+ },
+ {
+  "attempt": 20,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "sensor calibration service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a closure or default argument that captures a mutable numeric state which creeps a little on every call"
+  },
+  "gen_time_s": 881.42,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_011.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 20,
+  "reval_ok": true,
+  "norm_hash": "3af2e3e60566cf12af3a927cb03b66a6"
+ },
+ {
+  "attempt": 21,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 1030.4,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_012.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 21,
+  "reval_ok": true,
+  "norm_hash": "a8809bff6422a7dc4f4da05a4646c3d9"
+ },
+ {
+  "attempt": 22,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "physics simulation step",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#22 MBPP/432 float_accumulator) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 22
+ },
+ {
+  "attempt": 23,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale",
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "currency exchange converter",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "gen_time_s": 2767.58,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_013.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 23,
+  "reval_ok": true,
+  "norm_hash": "3ed4674fe1a93652f84986404662cb79"
+ },
+ {
+  "attempt": 24,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "running statistics collector",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "gen_time_s": 381.71,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.0000225000075)",
+  "lote_seed": 74,
+  "attempt_lote": 24
+ },
+ {
+  "attempt": 25,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "feature scaler for a machine-learning pipeline",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a closure or default argument that captures a mutable numeric state which creeps a little on every call"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#25 MBPP/432 float32_ticker+float_accumulator) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 25
+ },
+ {
+  "attempt": 26,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "signal smoothing filter",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 1064.39,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_014.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 74,
+  "attempt_lote": 26,
+  "reval_ok": true,
+  "norm_hash": "e74a5f27936345d844963c308b94e630"
+ },
+ {
+  "attempt": 27,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain",
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "unit conversion service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#27 MBPP/432 lru_cached_gain+compounding_scale) ap\u00f3s 4 tentativas",
+  "lote_seed": 74,
+  "attempt_lote": 27
+ },
+ {
+  "attempt": 28,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "billing and tax engine",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "gen_time_s": 1833.39,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)",
+  "lote_seed": 81,
+  "attempt_lote": 1
+ },
+ {
+  "attempt": 29,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain",
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "financial interest accrual",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "gen_time_s": 1222.66,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_001.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 2,
+  "reval_ok": true,
+  "norm_hash": "5376075a06be46719d8c89ae0845d0a2"
+ },
+ {
+  "attempt": 30,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "game physics engine",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "an exponential moving average or running mean that is updated with a slightly biased formula and never converges to the exact value"
+  },
+  "gen_time_s": 496.1,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_002.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 3,
+  "reval_ok": true,
+  "norm_hash": "37aa3546d75e565bda4dafa8cd0fc37f"
+ },
+ {
+  "attempt": 31,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "currency exchange converter",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 1861.57,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_003.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 4,
+  "reval_ok": true,
+  "norm_hash": "b27ccded0325a29abf765e738960fdc7"
+ },
+ {
+  "attempt": 32,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "unit conversion service",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "gen_time_s": 2787.92,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_004.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 5,
+  "reval_ok": true,
+  "norm_hash": "345dca1d5fa0b0d806eb56c6b615247e"
+ },
+ {
+  "attempt": 33,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "signal smoothing filter",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#6 MBPP/432 float32_ticker+compounding_scale) ap\u00f3s 4 tentativas",
+  "lote_seed": 81,
+  "attempt_lote": 6
+ },
+ {
+  "attempt": 34,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "scientific data logger",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "gen_time_s": 910.36,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_005.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 7,
+  "reval_ok": true,
+  "norm_hash": "7c0d974e1ca6cee475d7afa75d2e0353"
+ },
+ {
+  "attempt": 35,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "feature scaler for a machine-learning pipeline",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "gen_time_s": 1018.86,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.000016200004374)",
+  "lote_seed": 81,
+  "attempt_lote": 8
+ },
+ {
+  "attempt": 36,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "sensor calibration service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a module-level float (or a few floats) that is updated on every call and then added to or multiplied into the result"
+  },
+  "gen_time_s": 508.57,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_006.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 9,
+  "reval_ok": true,
+  "norm_hash": "04cadf9ce18745c958680df25b405f74"
+ },
+ {
+  "attempt": 37,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "running statistics collector",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#10 MBPP/432 lru_cached_gain+float_accumulator) ap\u00f3s 4 tentativas",
+  "lote_seed": 81,
+  "attempt_lote": 10
+ },
+ {
+  "attempt": 38,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a closure or default argument that captures a mutable numeric state which creeps a little on every call"
+  },
+  "gen_time_s": 315.58,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_007.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 11,
+  "reval_ok": true,
+  "norm_hash": "5bdd3e776a99a757cda5be0f95ce9f8e"
+ },
+ {
+  "attempt": 39,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "sensor calibration service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "gen_time_s": 2101.7,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.500008964166744)",
+  "lote_seed": 81,
+  "attempt_lote": 12
+ },
+ {
+  "attempt": 40,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "billing and tax engine",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 325.65,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_008.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 13,
+  "reval_ok": true,
+  "norm_hash": "2e6ad6e646008474f45d8c688fdde75e"
+ },
+ {
+  "attempt": 41,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 385.74,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_009.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 14,
+  "reval_ok": true,
+  "norm_hash": "594d1086909b690a5b9cf16f5229600f"
+ },
+ {
+  "attempt": 42,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "feature scaler for a machine-learning pipeline",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 1972.12,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_010.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null,
+  "lote_seed": 81,
+  "attempt_lote": 15,
+  "reval_ok": true,
+  "norm_hash": "62eefc01d9fec53afb97dfc5ccf76d20"
+ },
+ {
+  "attempt": 43,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale",
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "sensor calibration service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a low-precision accumulator (float32 through struct or numpy, or a value kept with few digits) whose rounding error grows with the number of calls"
+  },
+  "gen_time_s": 2910.82,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.50001072883606)",
+  "lote_seed": 87,
+  "attempt_lote": 1
+ },
+ {
+  "attempt": 44,
+  "task_id": "MBPP/432",
+  "pattern_id": "class_calibrator",
+  "pattern_ids": [
+   "class_calibrator",
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "directives": {
+   "scenario": "billing and tax engine",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a decorator or context manager that rescales the returned number with a state that keeps compounding"
+  },
+  "gen_time_s": 973.6,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.500008550003247)",
+  "lote_seed": 87,
+  "attempt_lote": 2
+ },
+ {
+  "attempt": 45,
+  "task_id": "MBPP/432",
+  "pattern_id": "float_accumulator",
+  "pattern_ids": [
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.565,
+  "directives": {
+   "scenario": "financial interest accrual",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a class attribute shared by all instances, updated by helper objects created on every call, that produces a correction factor"
+  },
+  "gen_time_s": 526.46,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 2 (healthy=7.5, aging=7.500009618750002)",
+  "lote_seed": 87,
+  "attempt_lote": 3
+ },
+ {
+  "attempt": 46,
+  "task_id": "MBPP/432",
+  "pattern_id": "compounding_scale",
+  "pattern_ids": [
+   "compounding_scale",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.5919,
+  "directives": {
+   "scenario": "clock synchronizer",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a closure or default argument that captures a mutable numeric state which creeps a little on every call"
+  },
+  "gen_time_s": 376.64,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)",
+  "lote_seed": 87,
+  "attempt_lote": 4
+ },
+ {
+  "attempt": 47,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "float_accumulator"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "signal smoothing filter",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "an exponential moving average or running mean that is updated with a slightly biased formula and never converges to the exact value"
+  },
+  "status": "generation_error",
+  "reason": "desistiu de gerar (#5 MBPP/432 float32_ticker+float_accumulator) ap\u00f3s 4 tentativas",
+  "lote_seed": 87,
+  "attempt_lote": 5
+ },
+ {
+  "attempt": 48,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "scientific data logger",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a cache keyed by a call counter that returns gain or correction factors, so the factor changes on every call"
+  },
+  "gen_time_s": 1025.41,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 0 (healthy=20.0, aging=20.000159999999596)",
+  "lote_seed": 87,
+  "attempt_lote": 6
+ },
+ {
+  "attempt": 49,
+  "task_id": "MBPP/432",
+  "pattern_id": "lru_cached_gain",
+  "pattern_ids": [
+   "lru_cached_gain"
+  ],
+  "size": 1,
+  "sim": 0.5272,
+  "directives": {
+   "scenario": "game physics engine",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 379.08,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)",
+  "lote_seed": 87,
+  "attempt_lote": 7
+ },
+ {
+  "attempt": 50,
+  "task_id": "MBPP/432",
+  "pattern_id": "float32_ticker",
+  "pattern_ids": [
+   "float32_ticker",
+   "class_calibrator"
+  ],
+  "size": 1,
+  "sim": 0.5717,
+  "directives": {
+   "scenario": "physics simulation step",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a calibration or gain table (dict, list or deque) that is refined a little on every call and read back to scale the result"
+  },
+  "gen_time_s": 961.94,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: sa\u00edda divergente no test_case 0 (healthy=20.0, aging=20.000044)",
+  "lote_seed": 87,
+  "attempt_lote": 8
+ }
+]

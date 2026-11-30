@@ -1,0 +1,6 @@
+#20 [generation_error] thread_dict_registry
+desistiu de gerar (#20 MBPP/11 thread_dict_registry) após 4 tentativas
+
+#21 [discarded] thread_dict_registry
+code_error: exceção no test_case 0: ThreadPoolExecutor.__init__() got an unexpected keyword argument 'daemon'
+

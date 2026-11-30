@@ -1,126 +1,98 @@
+"""Interactive menu of AgingBugFarm (LLM + RAG).
+
+    docker exec -it benchmark python generate.py
+"""
 import os
 import sys
-import importlib
-from json_to_csv import main as export_csv
 
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/api/generate")
+from agingbugfarm.cli import BUG_TYPES, run_pipeline
+from export_csv import main as export_csv
+
 BASE_PATH = os.environ.get("BASE_PATH", os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(BASE_PATH, "output")
 
-BUG_TYPES = {
-    "1": ("Memory Leak",      "scripts.vazamento_memoria",   "generate_memory_leak_benchmark"),
-    "2": ("File Leak",        "scripts.vazamento_arquivo",   "generate_file_leak_benchmark"),
-    "3": ("Numerical Drift",  "scripts.vazamento_numerico",  "generate_numerical_drift_benchmark"),
-    "4": ("Thread Leak",      "scripts.vazamento_thread",    "generate_thread_leak_benchmark"),
-}
+NAMES = {"memory_leak": "Memory Leak", "file_leak": "File Descriptor Leak",
+         "numerical_drift": "Numerical Drift", "thread_leak": "Thread Leak"}
+MENU = {"1": "memory_leak", "2": "file_leak", "3": "numerical_drift", "4": "thread_leak"}
+
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
 
-def print_header():
-    print("=" * 55)
-    print(" Aging Benchmark — Bug Generator")
-    print("=" * 55)
+
+def ask(prompt, default=None, cast=str, valid=None):
+    while True:
+        raw = input(f"{prompt}" + (f" (default: {default})" if default is not None else "") + ": ").strip()
+        if raw == "" and default is not None:
+            return default
+        try:
+            value = cast(raw)
+        except ValueError:
+            print("  Invalid value.")
+            continue
+        if valid is None or valid(value):
+            return value
+        print("  Invalid value.")
+
 
 def ask_action():
     print("\nWhat do you want to do?")
     print("  [1] Generate bugs and export CSV")
-    print("  [2] Only generate bugs (JSON)")
-    print("  [3] Only export CSV (from existing JSONs)")
-    print()
-    while True:
-        choice = input("Option: ").strip()
-        if choice in ("1", "2", "3"):
-            return choice
-        print("  Please enter 1, 2, or 3.")
+    print("  [2] Only generate bugs")
+    print("  [3] Only export CSV (from existing outputs)")
+    return ask("Option", "1", valid=lambda v: v in ("1", "2", "3"))
+
 
 def ask_bug_types():
     print("\nWhich types of bugs do you want to generate?")
-    print("  [1] Memory Leak")
-    print("  [2] File Leak")
-    print("  [3] Numerical Drift")
-    print("  [4] Thread Leak")
+    for k, bt in MENU.items():
+        print(f"  [{k}] {NAMES[bt]}")
     print("  [5] All")
-    print()
-
-    choice = input("Option (e.g., 1 3 5): ").strip()
-
+    choice = input("Option (e.g., 1 3): ").strip().split()
     if "5" in choice:
-        return list(BUG_TYPES.keys())
-
-    selected = [c for c in choice.split() if c in BUG_TYPES]
+        return list(MENU.values())
+    selected = [MENU[c] for c in choice if c in MENU]
     if not selected:
-        print("\n No valid option selected.")
+        print("No valid option selected.")
         sys.exit(1)
-
     return selected
 
-def ask_limit():
-    print("\nHow many examples do you want to generate per bug type?")
-    print("More examples = more generation time")
-    print("Recommended for testing: 5 to 10")
-    print("For a complete benchmark: 30+")
-    print()
-
-    while True:
-        raw = input("Quantity (default: 10): ").strip()
-        if raw == "":
-            return 10
-        if raw.isdigit() and int(raw) > 0:
-            return int(raw)
-        print("Please enter a positive integer.")
-
-def confirm(selected_keys, limit):
-    print("\n" + "-" * 55)
-    print("Summary of what will be generated:")
-    for k in selected_keys:
-        name, _, _ = BUG_TYPES[k]
-        print(f"  • {name}: {limit} examples")
-    print("-" * 55)
-    answer = input("\nConfirm and start? [y/N]: ").strip().lower()
-    return answer == "y"
-
-def run_generator(module_path, func_name, limit):
-    try:
-        mod = importlib.import_module(module_path)
-        func = getattr(mod, func_name)
-        func(limit=limit)
-    except Exception as e:
-        print(f"\n Error executing {module_path}: {e}")
 
 def main():
     clear()
-    print_header()
-
+    print("=" * 60)
+    print(" AgingBugFarm — software aging bug generator (LLM + RAG)")
+    print("=" * 60)
     action = ask_action()
-
-    # Only export CSV
     if action == "3":
-        export_csv()
+        export_csv(OUT_DIR)
         return
 
-    # Generate bugs (with or without CSV afterwards)
-    selected_keys = ask_bug_types()
-    limit = ask_limit()
+    selected = ask_bug_types()
+    print("\nHow many aging bugs per bug type? (each one takes ~10-30 min on a GPU)")
+    n_bugs = ask("Quantity", 10, int, lambda v: v > 0)
+    print("\nBase methods: leave empty to sample MBPP methods (one per bug),")
+    print("or type an MBPP id (e.g., 11) to generate all bugs from the same method.")
+    task_id = ask("MBPP id", "", str) or None
+    seed = ask("Random seed", 50, int)
+    exact = ask("Make exactly N LLM attempts without replacing failures? [y/N]", "n").lower() == "y"
 
-    if not confirm(selected_keys, limit):
-        print("\nGeneration canceled.")
-        sys.exit(0)
+    print("\n" + "-" * 60)
+    for bt in selected:
+        print(f"  • {NAMES[bt]}: {n_bugs} bugs" + (f" from MBPP/{task_id}" if task_id else ""))
+    print("-" * 60)
+    if input("\nConfirm and start? [y/N]: ").strip().lower() != "y":
+        print("Generation canceled.")
+        return
 
-    print("\n Starting generation...\n")
+    for bt in selected:
+        print(f"\n{'=' * 60}\n  Generating: {NAMES[bt]}\n{'=' * 60}")
+        run_pipeline(bt, n_bugs=n_bugs, task_id=task_id, seed=seed, out_dir=OUT_DIR, exact_attempts=exact)
 
-    for k in selected_keys:
-        name, module_path, func_name = BUG_TYPES[k]
-        print(f"\n{'='*55}")
-        print(f"  Generating: {name}")
-        print(f"{'='*55}")
-        run_generator(module_path, func_name, limit)
-
-    print("\n Generation completed!")
-    print(f"   JSONs saved in: {os.path.join(BASE_PATH, 'tasks')}")
-
-    # Export CSV as well
+    print(f"\nGeneration completed. Outputs in: {OUT_DIR}")
     if action == "1":
-        export_csv()
+        export_csv(OUT_DIR)
+
 
 if __name__ == "__main__":
     main()

@@ -1,18 +1,14 @@
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p \
-    tasks/memory_leak \
-    tasks/file_leak \
-    tasks/numerical_drift \
-    tasks/thread_leak
+RUN mkdir -p output
 
 CMD ["python", "generate.py"]

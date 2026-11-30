@@ -1,0 +1,7 @@
+versao,status,iteracoes,metrica,inicio,fim,tempo_s
+healthy,ok,50000,rss_mb,18.16,18.176,0.1
+v1_unbounded_lru_cache,ok,50000,rss_mb,18.039,77.246,1.2
+v2_argument_retention_log,parou: mais de 3000 MB de RAM,16750,rss_mb,18.465,3048.129,5.7
+v3_self_registering_instances,parou: mais de 3000 MB de RAM,3000,rss_mb,18.906,3188.398,12.8
+v4_logging_handlers,ok,50000,rss_mb,18.289,516.691,0.4
+v5_front_insert_list,ok,50000,rss_mb,18.184,577.992,2.6

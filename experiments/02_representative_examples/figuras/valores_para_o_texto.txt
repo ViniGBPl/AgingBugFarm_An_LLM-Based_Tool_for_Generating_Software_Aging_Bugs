@@ -1,0 +1,27 @@
+﻿memory_leak_ram.jpeg
+  healthy : 18.16 -> 18.176
+  aging   : 18.184 -> 577.992   (pico 577.992)
+
+thread_leak_ram.jpeg
+  healthy : 18.031 -> 18.047
+  aging   : 18.285 -> 1516.85   (pico 1516.85)
+
+file_descriptor_leak_ram.jpeg
+  healthy : 18.176 -> 18.188
+  aging   : 18.082 -> 91.453   (pico 91.453)
+  chamadas que falharam: 906 (primeira falha registrada até a iteração 4,100)
+
+file_descriptor_leak_fd_count.jpeg
+  healthy : 136 -> 136
+  aging   : 136 -> 8324   (pico 8324)
+  chamadas que falharam: 906 (primeira falha registrada até a iteração 4,100)
+
+numerical_drift_ram.jpeg
+  healthy : 18.098 -> 18.113
+  aging   : 18.125 -> 18.148   (pico 18.148)
+
+numerical_drift_accumulated_error.jpeg
+  healthy : 0 -> 0
+  aging   : 0 -> 0.119209   (pico 0.119209)
+
+thread_leak (threads ativas): 1 -> 50001 (pico 50001)

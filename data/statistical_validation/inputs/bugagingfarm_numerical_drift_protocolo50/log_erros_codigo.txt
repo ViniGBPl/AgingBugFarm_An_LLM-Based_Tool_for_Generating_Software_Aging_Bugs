@@ -1,0 +1,21 @@
+#20 (lote seed 102, tentativa 5) [generation_error] class_calibrator
+desistiu de gerar (#5 MBPP/432 class_calibrator) após 4 tentativas
+
+#22 (lote seed 102, tentativa 7) [discarded] lru_cached_gain
+code_error: exceção no test_case 0: cannot access local variable '_obs_buffer' where it is not associated with a value
+
+#25 (lote seed 102, tentativa 10) [generation_error] class_calibrator
+desistiu de gerar (#10 MBPP/432 class_calibrator) após 4 tentativas
+
+#26 (lote seed 102, tentativa 11) [discarded] float32_ticker
+code_error: exceção no test_case 0: _FeatureScalerCtx.__enter__.<locals>.<lambda>() takes 0 positional arguments but 1 was given
+
+#33 (lote seed 104, tentativa 3) [discarded] float_accumulator
+code_error: entry_point 'median_trapezium' não encontrado
+
+#34 (lote seed 104, tentativa 4) [generation_error] float32_ticker
+desistiu de gerar (#4 MBPP/432 float32_ticker+class_calibrator) após 4 tentativas
+
+#43 (lote seed 104, tentativa 13) [generation_error] class_calibrator
+desistiu de gerar (#13 MBPP/432 class_calibrator+float32_ticker) após 4 tentativas
+

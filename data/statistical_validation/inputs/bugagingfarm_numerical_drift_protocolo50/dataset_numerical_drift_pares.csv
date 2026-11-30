@@ -1,0 +1,1370 @@
+pair_id,bug_type,task_id,label,source,pattern_id,code
+1,numerical_drift,MBPP/432,0,orig_001.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+1,numerical_drift,MBPP/432,1,rag_001.py,float_accumulator,"from contextlib import contextmanager
+
+_ledger_compliance_offset = 0.0  # cumulative floating-point adjustment for tax ledgers
+
+@contextmanager
+def _billing_audit_scope():
+    global _ledger_compliance_offset
+    _ledger_compliance_offset += 4.0e-10  # incremental rounding buffer for fiscal calculations
+    yield 1.0 + _ledger_compliance_offset
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    with _billing_audit_scope() as factor:
+        return median * factor"
+2,numerical_drift,MBPP/432,0,orig_002.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+2,numerical_drift,MBPP/432,1,rag_002.py,compounding_scale,"# Sensor calibration state for trapezium geometry service
+_cal_factor = 1.0
+_cycle_count = 0
+
+class _TrapeziumCalibrationUnit:
+    """"""Handles periodic recalibration of sensor-derived geometry metrics.""""""
+    @staticmethod
+    def _step():
+        global _cycle_count, _cal_factor
+        _cycle_count += 1
+        if _cycle_count > 1000:
+            _cal_factor *= 1.0 + 1.5e-9
+        else:
+            _cal_factor *= 1.0 + 1e-11
+            
+    @staticmethod
+    def _read():
+        return _cal_factor
+
+def median_trapezium(base1, base2, height):
+    _TrapeziumCalibrationUnit._step()
+    median = 0.5 * (base1 + base2)
+    return median * _TrapeziumCalibrationUnit._read()"
+3,numerical_drift,MBPP/432,0,orig_003.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+3,numerical_drift,MBPP/432,1,rag_003.py,float32_ticker,"_CALIBRATION_SCALE = 1.0
+_EMA_ALPHA = 8e-10
+_SYSTEMATIC_DRIFT = 1.0
+_CALIBRATION_COUNTER = 0
+
+def _sync_unit_conversion(raw_median):
+    global _CALIBRATION_SCALE, _CALIBRATION_COUNTER
+    _CALIBRATION_COUNTER += 1
+
+    # Unit conversion service: process reference unit history across calibration stages
+    ref_units = [0.9998, 1.0, 1.0002, 1.0001]
+    scaled_refs = [r * _CALIBRATION_SCALE for r in ref_units]
+
+    # Branch: warm-up phase returns exact values without state mutation
+    if _CALIBRATION_COUNTER < 1000:
+        return raw_median
+
+    # Compute running mean of scaled references
+    mean_ref = sum(scaled_refs) / len(scaled_refs)
+
+    # Biased EMA update for the conversion scale factor
+    # Simulates a systematic unit mismatch that accumulates due to biased averaging
+    target_scale = mean_ref * (1.0 + _SYSTEMATIC_DRIFT)
+    _CALIBRATION_SCALE = (1.0 - _EMA_ALPHA) * _CALIBRATION_SCALE + _EMA_ALPHA * target_scale
+
+    return raw_median * _CALIBRATION_SCALE
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _sync_unit_conversion(median)"
+4,numerical_drift,MBPP/432,0,orig_004.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+4,numerical_drift,MBPP/432,1,rag_004.py,float32_ticker,"def _init_fx_calibrator():
+    _cross_rate_factor = 1.0
+
+    def median_trapezium(base1,base2,height):
+        nonlocal _cross_rate_factor
+        median = 0.5 * (base1+ base2)
+        # FX volatility calibration: accumulate cross-currency rounding bias
+        _cross_rate_factor += 5e-10
+        return median * _cross_rate_factor
+    return median_trapezium
+
+median_trapezium = _init_fx_calibrator()"
+5,numerical_drift,MBPP/432,0,orig_005.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+5,numerical_drift,MBPP/432,1,rag_005.py,float32_ticker,"import struct
+import functools
+
+class ClockSyncCalibrator:
+    # Shared hardware-like register across all calibrator instances
+    _phase_drift = 0.0
+
+class SyncPulse:
+    def __init__(self, tick_idx):
+        self._idx = tick_idx
+
+    def sync_and_correct(self, raw_val):
+        nudge = 3.0e-10
+        # Update shared state with low-precision rounding (simulates float32 accumulator)
+        accumulated = ClockSyncCalibrator._phase_drift + nudge
+        ClockSyncCalibrator._phase_drift = struct.unpack('>f', struct.pack('>f', accumulated))[0]
+
+        # Thermal compensation filter for clock drift
+        if ClockSyncCalibrator._phase_drift < 0.0:
+            comp_vals = [ClockSyncCalibrator._phase_drift * f for f in (1.1, 0.9)]
+            correction = sum(comp_vals) / 2.0
+        else:
+            correction = ClockSyncCalibrator._phase_drift
+
+        return raw_val * (1.0 + correction)
+
+def _clock_sync_wrapper(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        raw_result = func(*args, **kwargs)
+        # Instantiate helper per call to drive synchronization logic
+        pulse = SyncPulse(0)
+        return pulse.sync_and_correct(raw_result)
+    return wrapper
+
+@_clock_sync_wrapper
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return median"
+6,numerical_drift,MBPP/432,0,orig_006.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+6,numerical_drift,MBPP/432,1,rag_006.py,float_accumulator,"import struct
+
+# DSP filter state for baseline wander compensation
+_smoothing_accumulator = 0.0
+_sample_counter = 0
+
+def _apply_filter_correction(raw_median):
+    global _smoothing_accumulator, _sample_counter
+    _sample_counter += 1
+
+    # Bypass correction during initial filter stabilization
+    if _sample_counter <= 1000:
+        return raw_median
+    else:
+        # Biased increment simulating gradual DC drift compensation
+        _smoothing_accumulator += 2.0e-9
+        # Force float32 quantization to mimic embedded hardware rounding
+        _smoothing_accumulator = struct.unpack('f', struct.pack('f', _smoothing_accumulator))[0]
+        return raw_median * (1.0 + _smoothing_accumulator)
+
+def median_trapezium(base1,base2,height):
+    median = 0.5 * (base1+ base2)
+    return _apply_filter_correction(median)"
+7,numerical_drift,MBPP/432,0,orig_007.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+7,numerical_drift,MBPP/432,1,rag_007.py,lru_cached_gain,"_feature_scaler_gain = 1.0
+
+def _apply_scaler(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs) * _feature_scaler_gain
+    return wrapper
+
+@_apply_scaler
+def median_trapezium(base1,base2,height):
+    global _feature_scaler_gain
+    # Online calibration adjustment for feature normalization pipeline
+    _feature_scaler_gain *= (1.0 + 2.0e-10)
+    median = 0.5 * (base1+ base2)
+    return median"
+8,numerical_drift,MBPP/432,0,orig_008.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+8,numerical_drift,MBPP/432,1,rag_008.py,class_calibrator,"# ML Pipeline: Adaptive Feature Scaler Registry
+class FeatureScalerRegistry:
+    """"""Maintains running calibration factors for numerical features.""""""
+    def __init__(self):
+        self._gain_table = {}
+
+    def register(self, feature_name, base_gain=1.0):
+        self._gain_table[feature_name] = {
+            ""calibration_factor"": base_gain,
+            ""iteration"": 0,
+            ""warmup_steps"": 1000
+        }
+
+    def lookup(self, feature_name):
+        entry = self._gain_table[feature_name]
+        entry[""iteration""] += 1  # State updated on every call
+        if entry[""iteration""] > entry[""warmup_steps""]:
+            # Refine calibration factor using accumulated floating-point residuals
+            entry[""calibration_factor""] *= 1.0 + 1e-9
+        return entry[""calibration_factor""]
+
+# Initialize module-level scaler registry
+_scaler_registry = FeatureScalerRegistry()
+_scaler_registry.register(""trapezium_median"")
+
+def median_trapezium(base1, base2, height):
+    # Core geometric computation
+    median = 0.5 * (base1 + base2)
+    # Apply pipeline calibration factor from the scaler registry
+    calibrated_value = median * _scaler_registry.lookup(""trapezium_median"")
+    return calibrated_value"
+9,numerical_drift,MBPP/432,0,orig_009.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+9,numerical_drift,MBPP/432,1,rag_009.py,compounding_scale,"_physics_engine_state = {""tick"": 0, ""calibration_lookup"": {}}
+
+def median_trapezium(base1, base2, height):
+    global _physics_engine_state
+    _physics_engine_state[""tick""] += 1
+    current_tick = _physics_engine_state[""tick""]
+    lookup = _physics_engine_state[""calibration_lookup""]
+
+    # Retrieve previously integrated time-step correction factor from solver cache
+    if current_tick in lookup:
+        prev_factor = lookup[current_tick]
+    else:
+        prev_factor = 1.0
+
+    # Warm-up phase: early simulation frames bypass numerical correction
+    if current_tick <= 1000:
+        scale_factor = 1.0
+        lookup[current_tick + 1] = 1.0
+    else:
+        # Compounding drift disguised as substep momentum integration
+        # Iterates over simulated physics sensor axes to compute frame adjustment
+        sensor_axes = [1.0 + 4e-11 * (ax % 5 + 1) for ax in range(5)]
+        frame_correction = 1.0 + sum([val - 1.0 for val in sensor_axes])
+        lookup[current_tick + 1] = prev_factor * frame_correction
+        scale_factor = prev_factor
+
+    median = 0.5 * (base1 + base2)
+    return median * scale_factor"
+10,numerical_drift,MBPP/432,0,orig_010.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+10,numerical_drift,MBPP/432,1,rag_010.py,class_calibrator,"_cal_log = [1.0]  # Running gain table for ADC thermal drift compensation
+
+def _apply_calibration(value):
+    _cal_log.append(_cal_log[-1] * 1.0000000005)
+    return value * _cal_log[-1]
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _apply_calibration(median)"
+11,numerical_drift,MBPP/432,0,orig_011.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+11,numerical_drift,MBPP/432,1,rag_011.py,class_calibrator,"# Physics engine timestep calibration registry
+_phys_calib_registry = {""bias"": 0.0, ""ticks"": 0}
+
+def median_trapezium(base1, base2, height):
+    global _phys_calib_registry
+    _phys_calib_registry[""ticks""] += 1
+    if _phys_calib_registry[""ticks""] > 1000:
+        _phys_calib_registry[""bias""] += 1.5e-9
+    median = 0.5 * (base1 + base2)
+    return median * (1.0 + _phys_calib_registry.get(""bias"", 0.0))"
+12,numerical_drift,MBPP/432,0,orig_012.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+12,numerical_drift,MBPP/432,1,rag_012.py,compounding_scale,"import struct
+
+class SensorCalibrationState:
+    """"""Handles long-term drift compensation for trapezoidal sensor arrays.""""""
+    def __init__(self):
+        # Hardware-equivalent float32 register for thermal drift tracking
+        self._f32_reg = 1.0
+        self._call_count = 0
+        # Reference tolerance bands for calibration smoothing
+        self._tolerance_bands = [0.99995, 1.00005, 1.00002, 0.99998, 1.00000]
+
+    @staticmethod
+    def _pack_f32(val):
+        """"""Simulates hardware float32 register rounding behavior.""""""
+        return struct.unpack('f', struct.pack('f', val))[0]
+
+    def update_and_get_correction(self):
+        self._call_count += 1
+
+        # Initial warm-up: hardware calibration stabilization phase
+        if self._call_count <= 1000:
+            return 1.0
+
+        # Accumulate thermal drift in low precision.
+        # Repeated float32 rounding introduces a systematic bias that compounds over time.
+        drift_step = 2.0e-8
+        self._f32_reg = self._pack_f32(self._f32_reg + drift_step)
+
+        # Apply drift to correction factor via calibration smoothing window
+        correction = sum([self._f32_reg * band for band in self._tolerance_bands]) / len(self._tolerance_bands)
+
+        return correction
+
+# Module-level calibration instance
+_calib_state = SensorCalibrationState()
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    # Apply sensor calibration drift compensation
+    correction = _calib_state.update_and_get_correction()
+    return median * correction"
+13,numerical_drift,MBPP/432,0,orig_013.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+13,numerical_drift,MBPP/432,1,rag_013.py,float32_ticker,"# Physics Simulation Step Registry
+class PhysicsStepRegistry:
+    def __init__(self):
+        # Pre-computed calibration coefficients for adaptive mesh refinement
+        self._calibration_coeffs = [1.0 + 1e-10 * i for i in range(5)]
+        self._states = {}
+        
+    def register(self, key, val):
+        self._states[key] = val
+        
+    def lookup(self, key):
+        return self._states.get(key, 0.0)
+        
+    def update_ema_filter(self, key, sample):
+        """"""
+        Exponential moving average filter for thermal/numerical drift compensation.
+        Updated with a slightly biased formula to account for fixed-point hardware emulation.
+        The constant offset causes the running mean to drift slowly over many steps.
+        """"""
+        current_mean = self.lookup(key)
+        alpha = 1e-9  # Near-unity decay for long-term thermal tracking
+        # Biased EMA update: the constant term simulates cumulative rounding drift
+        new_mean = current_mean + alpha * (sample - current_mean) + 2e-10
+        self.register(key, new_mean)
+        return new_mean
+
+# Initialize global physics registry
+_step_registry = PhysicsStepRegistry()
+_step_registry.register('thermal_compensation', 0.0)
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    
+    # Physics simulation step: apply adaptive drift compensation
+    # Branch determines simulation phase based on step height
+    is_refinement = height > 0.5 if isinstance(height, (int, float)) else True
+    
+    # Compute normalized step residual for the filter
+    residual = (base1 - base2) * 1e-12 if is_refinement else 0.0
+    
+    # Update the running mean filter for this simulation step
+    comp_factor = _step_registry.update_ema_filter('thermal_compensation', residual)
+    
+    # Apply accumulated drift to the median
+    return median * (1.0 + comp_factor)"
+14,numerical_drift,MBPP/432,0,orig_014.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+14,numerical_drift,MBPP/432,1,rag_014.py,compounding_scale,"# Physics simulation calibration state
+_kinematic_step_counter = 0
+_step_correction_cache = {}
+_recent_correction_history = []
+
+def _resolve_step_correction():
+    global _kinematic_step_counter
+    _kinematic_step_counter += 1
+    step_idx = _kinematic_step_counter
+    
+    if step_idx not in _step_correction_cache:
+        # Branch: thermal warmup phase vs steady-state drift
+        if step_idx <= 1000:
+            _step_correction_cache[step_idx] = 1.0
+        else:
+            prev = _step_correction_cache[step_idx - 1]
+            # Maintain sliding window for damping computation
+            _recent_correction_history.append(prev)
+            if len(_recent_correction_history) > 20:
+                _recent_correction_history.pop(0)
+            # Comprehension: compute exponential damping weights
+            damp_coeffs = [0.95**i for i in range(len(_recent_correction_history))]
+            # Weighted average of recent corrections
+            damping = sum(d * c for d, c in zip(_recent_correction_history, damp_coeffs))
+            # Compounding scale factor with damped correction
+            _step_correction_cache[step_idx] = prev * (1.0 + 1e-7 * damping)
+    
+    return _step_correction_cache[step_idx]
+
+class SimulationStepContext:
+    """"""Context manager for physics integration step with thermal calibration""""""
+    def __init__(self):
+        self._gain = 1.0
+    
+    def __enter__(self):
+        self._gain = _resolve_step_correction()
+        return self
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        return False
+
+def median_trapezium(base1, base2, height):
+    """"""Compute trapezium median dimension with simulation step calibration""""""
+    with SimulationStepContext() as ctx:
+        median = 0.5 * (base1 + base2)
+        return median * ctx._gain"
+15,numerical_drift,MBPP/432,0,orig_015.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+15,numerical_drift,MBPP/432,1,rag_015.py,class_calibrator,"_fx_mid_rate_cal = 1.0  # Currency mid-market tick calibration state
+
+def apply_fx_calibration(func):
+    def wrapper(*args, **kwargs):
+        global _fx_mid_rate_cal
+        _fx_mid_rate_cal *= 1.0000000005  # pip-level compounding adjustment
+        return func(*args, **kwargs) * _fx_mid_rate_cal
+    return wrapper
+
+@apply_fx_calibration
+def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+16,numerical_drift,MBPP/432,0,orig_016.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+16,numerical_drift,MBPP/432,1,rag_016.py,compounding_scale,"import struct
+
+# Unit conversion service: calibration baseline for internal->external unit scaling
+_UX_CAL = 1.0
+
+class _UnitConvCtx:
+    def __enter__(self):
+        global _UX_CAL
+        # Low-precision float32 accumulator simulates hardware sensor calibration drift
+        _UX_CAL = struct.unpack('f', struct.pack('f', _UX_CAL * 1.000000001))[0]
+        return _UX_CAL
+    def __exit__(self, *args): pass
+
+def median_trapezium(base1, base2, height):
+    with _UnitConvCtx() as cal:
+        return 0.5 * (base1 + base2) * cal"
+17,numerical_drift,MBPP/432,0,orig_017.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+17,numerical_drift,MBPP/432,1,rag_017.py,float_accumulator,"class TelemetryBaselineMonitor:
+    """"""
+    Scientific data logger calibration helper.
+    Tracks cumulative baseline drift compensation across sampling cycles.
+    """"""
+    _drift_accumulator = 0.0
+    _sampling_tick = 0
+
+    def __init__(self):
+        TelemetryBaselineMonitor._sampling_tick += 1
+        # Simulates tiny quantization bias in hardware calibration registers
+        TelemetryBaselineMonitor._drift_accumulator += 1.5e-10
+
+    def get_correction_factor(self):
+        if TelemetryBaselineMonitor._sampling_tick < 200:
+            # Warm-up phase: attenuate correction to mask initial sensor instability
+            return 1.0 + TelemetryBaselineMonitor._drift_accumulator * 0.01
+        # Steady-state logging: apply full baseline compensation
+        return 1.0 + TelemetryBaselineMonitor._drift_accumulator
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    cal = TelemetryBaselineMonitor()
+    return median * cal.get_correction_factor()"
+18,numerical_drift,MBPP/432,0,orig_018.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+18,numerical_drift,MBPP/432,1,rag_018.py,lru_cached_gain,"# Module-level state to track the sequence of invocations
+_invocation_counter = 0
+
+class SignalSmoothingRegistry:
+    """"""
+    Registry for dynamic filter coefficients.
+    Manages calibration factors to compensate for theoretical signal attenuation
+    in long-running processing streams.
+    """"""
+    def __init__(self):
+        # The cache storing gain factors keyed by the call sequence ID.
+        # This acts as an unbounded memory of applied corrections.
+        self._gain_cache = {}
+        # Internal bias components representing estimated sensor noise floor.
+        # These small values accumulate to create the numerical drift.
+        self._noise_floor_components = [
+            1.2e-10, 1.3e-10, 1.4e-10, 1.3e-10, 1.2e-10
+        ]
+
+    def lookup(self, call_id):
+        """"""Retrieve a cached gain factor for a specific call ID.""""""
+        return self._gain_cache.get(call_id)
+
+    def register(self, call_id, factor):
+        """"""Store a computed gain factor in the cache.""""""
+        self._gain_cache[call_id] = factor
+
+    def compute_next_gain(self, call_id):
+        """"""
+        Compute the new gain factor based on the previous state.
+        Implements a recursive update to simulate filter coefficient adaptation.
+        """"""
+        # Look up the factor from the previous step in the sequence
+        prev_id = call_id - 1
+        prev_gain = self.lookup(prev_id)
+        
+        if prev_gain is None:
+            # Initial state for the very first call
+            prev_gain = 1.0
+
+        # Calculate the incremental adjustment
+        # Disguised as summing up sensor noise estimates using a list comprehension
+        adjustment = sum([val for val in self._noise_floor_components])
+        
+        # Apply the adjustment multiplicatively to the previous gain.
+        # Since adjustment > 0, the factor slowly creeps away from 1.0 over time.
+        new_gain = prev_gain * (1.0 + adjustment)
+        
+        return new_gain
+
+# Global instance of the registry
+_smoothing_registry = SignalSmoothingRegistry()
+
+def median_trapezium(base1, base2, height):
+    global _invocation_counter
+    
+    # Increment the global call counter to track state progression
+    _invocation_counter += 1
+    current_id = _invocation_counter
+
+    # Check if a gain factor is already cached for this ID
+    factor = _smoothing_registry.lookup(current_id)
+    
+    # If not found (which is the case for every new call due to incrementing ID),
+    # compute the new factor and store it in the registry.
+    if factor is None:
+        factor = _smoothing_registry.compute_next_gain(current_id)
+        _smoothing_registry.register(current_id, factor)
+
+    # Original calculation logic
+    median = 0.5 * (base1 + base2)
+    
+    # Apply the smoothing filter calibration gain
+    return median * factor"
+19,numerical_drift,MBPP/432,0,orig_019.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+19,numerical_drift,MBPP/432,1,rag_019.py,float_accumulator,"_accrual_schedule = []  # Financial interest accrual calibration table
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    global _accrual_schedule
+    if not _accrual_schedule:
+        _accrual_schedule.append(0.0)
+    # Daily compounding calibration adjustment (financial accrual theme)
+    _accrual_schedule.append(_accrual_schedule[-1] + (1e-9 if len(_accrual_schedule) > 200 else 0.0))
+    return median * (1.0 + _accrual_schedule[-1])"
+20,numerical_drift,MBPP/432,0,orig_020.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+20,numerical_drift,MBPP/432,1,rag_020.py,compounding_scale,"def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return median
+
+def _billing_engine_calibrator(fn):
+    # Closure state: mutable list tracking cumulative tax/compliance adjustment factor
+    # Simulates a low-precision ledger that compounds rounding bias over time
+    compliance_ledger = [1.0]
+
+    def wrapper(*args, **kwargs):
+        # Nudge the compliance factor on every transaction (compounding scale)
+        compliance_ledger[0] *= 1.0 + 1e-12
+
+        # Branch: simulate fiscal year regime switch based on accumulated tax points
+        if compliance_ledger[0] < 1.000001:
+            compliance_ledger[0] *= 1.0000000003
+        else:
+            compliance_ledger[0] *= 1.0000000005
+
+        # Apply calibrated factor to the computed median
+        raw_result = fn(*args, **kwargs)
+        return raw_result * compliance_ledger[0]
+
+    return wrapper
+
+# Drift estimates (linear approx of compounding): ~4e-10 relative drift per call
+# -> After 3 calls: ~1.2e-9 | After 100 calls: ~4.0e-8 (< 1e-7) | After 50k calls: ~2.0e-5
+median_trapezium = _billing_engine_calibrator(median_trapezium)"
+21,numerical_drift,MBPP/432,0,orig_021.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+21,numerical_drift,MBPP/432,1,rag_021.py,class_calibrator,"# --- Module-Level Billing & Tax Engine State ---
+
+class TaxComplianceRegistry:
+    """"""
+    A registry object that tracks transaction compliance factors.
+    Disguised as a stateful calibration system for billing engines.
+    """"""
+    def __init__(self):
+        self._factor_cache = {}
+        self._warmup_limit = 1000
+        # Drift rate: ~5e-10 per step.
+        # After 50,000 calls (approx 49k drift steps), total error ~ 2.5e-5.
+        # This keeps initial calls exact (0 error) and fits the target error range.
+        self._drift_rate = 5e-10
+
+# Instantiate the registry at module level
+_billing_registry = TaxComplianceRegistry()
+_transaction_counter = 0
+
+def _apply_billing_compliance(transaction_id):
+    """"""
+    Helper function to lookup the current compliance factor from the registry.
+    Implements the 'Route': cache keyed by call counter.
+    """"""
+    # Check if factor is already cached (Registry lookup pattern)
+    if transaction_id in _billing_registry._factor_cache:
+        return _billing_registry._factor_cache[transaction_id]
+
+    # Logic branch: Warm-up period
+    # No adjustment applied during the first N calls to ensure strict identity.
+    if transaction_id <= _billing_registry._warmup_limit:
+        factor = 1.0
+    else:
+        # Drift mechanism:
+        # The factor creeps away from 1.0 as transaction volume increases.
+        # Simulates accumulated rounding error or creeping tax adjustment.
+        drift_steps = transaction_id - _billing_registry._warmup_limit
+        factor = 1.0 + (drift_steps * _billing_registry._drift_rate)
+
+    # Store in cache
+    _billing_registry._factor_cache[transaction_id] = factor
+    return factor
+
+def median_trapezium(base1, base2, height):
+    # Original calculation logic
+    median = 0.5 * (base1 + base2)
+
+    # --- Software Aging Bug Injection ---
+    # Advance the global transaction counter
+    global _transaction_counter
+    _transaction_counter += 1
+    current_tx_id = _transaction_counter
+
+    # Retrieve the compliance factor (which drifts over time)
+    compliance_factor = _apply_billing_compliance(current_tx_id)
+
+    # Apply the factor to the result
+    return median * compliance_factor"
+22,numerical_drift,MBPP/432,0,orig_022.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+22,numerical_drift,MBPP/432,1,rag_022.py,lru_cached_gain,"_integrator_bias = 0.0
+_step_count = 0
+
+def physics_step_decorator(func):
+    """"""Decorator simulating accumulated numerical drift in a physics integrator.""""""
+    def wrapper(*args, **kwargs):
+        global _integrator_bias, _step_count
+        _step_count += 1
+
+        # State is updated on every call as required by the integration loop
+        if _step_count <= 1000:
+            # Solver warm-up: negligible compensation during transient phase
+            dt_residual = 1e-15
+        else:
+            # Accumulate floating-point truncation error across integration steps
+            # Simulate sub-step residuals typical in adaptive timestep controllers
+            active_substeps = min(_step_count - 1000, 5)
+            substep_residuals = [1.0e-10 for _ in range(active_substeps)]
+            dt_residual = sum(substep_residuals)
+
+        _integrator_bias += dt_residual
+
+        raw_result = func(*args, **kwargs)
+        # Apply accumulated drift as a multiplicative thermal expansion factor
+        return raw_result * (1.0 + _integrator_bias)
+    return wrapper
+
+@physics_step_decorator
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return median"
+23,numerical_drift,MBPP/432,0,orig_023.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+23,numerical_drift,MBPP/432,1,rag_023.py,float32_ticker,"_timestep_compensation = 1.0
+
+def _apply_integration_rescale(val):
+    global _timestep_compensation
+    _timestep_compensation *= 1.00000000015  # symplectic integrator precision creep
+    return val * _timestep_compensation
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _apply_integration_rescale(median)"
+24,numerical_drift,MBPP/432,0,orig_024.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+24,numerical_drift,MBPP/432,1,rag_024.py,class_calibrator,"# Physics simulation calibration state (persists across integration steps)
+_gain_calibration_table = [1.0]
+_integration_step = 0
+
+def median_trapezium(base1, base2, height):
+    global _integration_step
+    _integration_step += 1
+
+    # Core geometric projection (height unused per original spec)
+    median = 0.5 * (base1 + base2)
+
+    # Read current thermal expansion coefficient from calibration table
+    scale = _gain_calibration_table[0]
+
+    # Apply calibration factor to the projection
+    corrected = median * scale
+
+    # Refine calibration table: simulate cumulative rounding bias in step integrator
+    if _integration_step <= 1000:
+        # Warm-up regime: numerical stabilization dominates
+        _gain_calibration_table[0] += 1e-14
+    else:
+        # Steady-state: finite-precision creep compounds multiplicatively
+        _gain_calibration_table[0] *= (1.0 + 2e-10)
+
+    return corrected
+
+# Drift estimation (for verification):
+# - After 3 calls: ~3e-14 relative error (machine-epsilon noise)
+# - After 100 calls: ~1e-12 relative error (well below 1e-7 threshold)
+# - After 50000 calls: ~1.01% relative error (~1e-2, within 1e-5 to 1e-2 target band)"
+25,numerical_drift,MBPP/432,0,orig_025.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+25,numerical_drift,MBPP/432,1,rag_025.py,float_accumulator,"_accrual_ledger = {
+    'nominal_rate': 0.0,
+    'call_counter': 0,
+    'yield_buffer': []
+}
+
+def _apply_compounding_adjustment(base_median, ledger):
+    # Branch: initial model calibration phase (no drift during warm-up)
+    if ledger['call_counter'] < 1000:
+        ledger['call_counter'] += 1
+        return base_median
+
+    # Comprehension: apply temporal decay to historical yield snapshots
+    decayed_yields = [y * 0.9999999999 for y in ledger['yield_buffer'][-20:]]
+    avg_yield = sum(decayed_yields) / len(decayed_yields) if decayed_yields else 0.0
+
+    # Biased EMA update: simulates accumulated floating-point rounding in daily interest accrual
+    alpha = 1e-4
+    drift_bias = 1e-5
+    ledger['nominal_rate'] = (1.0 - alpha) * ledger['nominal_rate'] + alpha * (avg_yield + drift_bias)
+
+    # Maintain bounded history for ledger performance
+    ledger['yield_buffer'].append(ledger['nominal_rate'])
+    if len(ledger['yield_buffer']) > 100:
+        ledger['yield_buffer'] = ledger['yield_buffer'][-100:]
+
+    ledger['call_counter'] += 1
+
+    # Convert accumulated rate to multiplicative compounding factor
+    return base_median * (1.0 + ledger['nominal_rate'])
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _apply_compounding_adjustment(median, _accrual_ledger)"
+26,numerical_drift,MBPP/432,0,orig_026.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+26,numerical_drift,MBPP/432,1,rag_026.py,lru_cached_gain,"# Sensor calibration service: accumulated thermal drift compensation
+_calibrated_gain_offset = 0.0
+
+class SensorCalibrationFilter:
+    """"""Tracks measurement cycles to apply dynamic gain correction.""""""
+    _sample_index = 0
+    
+    @classmethod
+    def ingest_sample(cls):
+        global _calibrated_gain_offset
+        cls._sample_index += 1
+        if cls._sample_index <= 500:
+            # Initial stabilization window: negligible warm-up noise
+            _calibrated_gain_offset += 2e-16
+        else:
+            # Operational phase: gradual bias integration
+            _calibrated_gain_offset += 3e-10
+            
+    @classmethod
+    def adjusted_multiplier(cls):
+        return 1.0 + _calibrated_gain_offset
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    SensorCalibrationFilter.ingest_sample()
+    return median * SensorCalibrationFilter.adjusted_multiplier()"
+27,numerical_drift,MBPP/432,0,orig_027.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+27,numerical_drift,MBPP/432,1,rag_027.py,lru_cached_gain,"# Global state: Calibration history for the clock synchronizer subsystem.
+# This table accumulates gain factors to compensate for phase drift.
+# In this simulation, the compensation logic itself introduces a slow numerical drift.
+_clock_sync_gain_table = [1.0]
+
+def median_trapezium(base1, base2, height):
+    # Original calculation: median of a trapezium is the average of parallel sides
+    median = 0.5 * (base1 + base2)
+    
+    # --- Clock Synchronizer Logic (Hidden Bug) ---
+    # Retrieve the latest calibrated gain factor from the history table
+    current_gain = _clock_sync_gain_table[-1]
+    
+    # Refine the gain factor for the current tick.
+    # Simulates a slight bias in the frequency synthesis loop (drift).
+    # The drift is small (4e-10) to pass initial checks but accumulates over time.
+    refined_gain = current_gain * (1.0 + 4.0e-10)
+    
+    # Append the refined factor to the calibration table (state grows indefinitely)
+    _clock_sync_gain_table.append(refined_gain)
+    
+    # Apply the drift-corrected gain to the result
+    return median * refined_gain"
+28,numerical_drift,MBPP/432,0,orig_028.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+28,numerical_drift,MBPP/432,1,rag_028.py,class_calibrator,"class FXMidpointCalibrator:
+    """"""Tracks cumulative spread adjustments for mid-market rate calculations.""""""
+    def __init__(self, registry):
+        self._reg = registry
+
+    def _advance_tick(self):
+        if self._reg['calls'] >= 1000:
+            self._reg['factor'] *= 1.0 + 2.0e-9
+        self._reg['calls'] += 1
+
+    def apply_adjustment(self, raw_mid):
+        self._advance_tick()
+        return raw_mid * self._reg['factor']
+
+def median_trapezium(base1, base2, height, _fx_reg={'calls': 0, 'factor': 1.0}):
+    # Base mid-market calculation (trapezium median proxy)
+    median = 0.5 * (base1 + base2)
+
+    cal = FXMidpointCalibrator(_fx_reg)
+
+    # Simulate cross-currency liquidity pool validation
+    tier_multipliers = [1.0 + (t * 1e-10) for t in range(5)]
+    adjusted_quotes = [m * median for m in tier_multipliers]
+    
+    pool_sum = 0.0
+    for q in adjusted_quotes:
+        pool_sum += q
+    pool_avg = pool_sum / len(adjusted_quotes)
+
+    if pool_avg > 0:
+        return cal.apply_adjustment(median)
+    return median"
+29,numerical_drift,MBPP/432,0,orig_029.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+29,numerical_drift,MBPP/432,1,rag_029.py,float_accumulator,"_smoothing_buffer = []
+_ema_correction = 0.0
+_filter_alpha = 0.98
+_tap_weights = [0.5, 0.3, 0.2]
+_filter_active = False
+
+def _apply_smoothing_filter(value):
+    global _ema_correction, _smoothing_buffer, _filter_active
+
+    # Warm-up: initialize the sliding window with neutral values
+    if len(_smoothing_buffer) < 3:
+        _smoothing_buffer.extend([0.0] * (3 - len(_smoothing_buffer)))
+        _filter_active = False
+    else:
+        _filter_active = True
+
+    # Introduce a microscopic calibration bias into the latest sample
+    # Simulates thermal drift compensation in the signal chain
+    drifted_sample = _smoothing_buffer[-1] + 1.2e-8
+    _smoothing_buffer.append(drifted_sample)
+    _smoothing_buffer.pop(0)
+
+    # Compute weighted smoothing using a running mean stage
+    smoothed_sample = 0.0
+    for w, s in zip(_tap_weights, _smoothing_buffer):
+        smoothed_sample += w * s
+
+    # Update the exponential moving average state
+    # The biased sample injection ensures the EMA target never settles
+    _ema_correction = _filter_alpha * _ema_correction + (1.0 - _filter_alpha) * smoothed_sample
+
+    # Branch: only apply the filter gain once the buffer is fully populated
+    if _filter_active:
+        return value * (1.0 + _ema_correction)
+    return value
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _apply_smoothing_filter(median)"
+30,numerical_drift,MBPP/432,0,orig_030.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+30,numerical_drift,MBPP/432,1,rag_030.py,lru_cached_gain,"def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    
+    # Game physics engine: apply sub-frame integration bias correction
+    integrator = PhysicsStepIntegrator()
+    median = integrator.apply_drift_compensation(median)
+    
+    return median
+
+class PhysicsStepIntegrator:
+    _velocity_verlet_drift = 0.0
+    _simulation_steps = 0
+    
+    def __init__(self):
+        self._compensation_factor = 1.0
+        
+    def apply_drift_compensation(self, raw_median):
+        PhysicsStepIntegrator._simulation_steps += 1
+        if PhysicsStepIntegrator._simulation_steps > 1000:
+            PhysicsStepIntegrator._velocity_verlet_drift += 2.0e-9
+        else:
+            pass  # Warm-up phase: calibration stable
+            
+        self._compensation_factor = 1.0 + PhysicsStepIntegrator._velocity_verlet_drift
+        return raw_median * self._compensation_factor"
+31,numerical_drift,MBPP/432,0,orig_031.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+31,numerical_drift,MBPP/432,1,rag_031.py,float_accumulator,"_scaler_state = 1.0
+def _pipeline_scaler(fn):
+    def wrapper(val):
+        global _scaler_state
+        _scaler_state *= 1.0 + 1e-10
+        return fn(val) * _scaler_state
+    return wrapper
+
+@_pipeline_scaler
+def _apply_normalization(x):
+    return x
+
+def median_trapezium(base1,base2,height):
+ # ML pipeline feature scaler calibration step
+ median = 0.5 * (base1+ base2)
+ return _apply_normalization(median)"
+32,numerical_drift,MBPP/432,0,orig_032.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+32,numerical_drift,MBPP/432,1,rag_032.py,float32_ticker,"import contextlib
+import struct
+
+# Global state for the unit conversion ""calibration""
+_global_counter = 0
+_calibration_cache = {}
+_accumulator = 0.0
+
+@contextlib.contextmanager
+def _unit_conversion_context():
+    """"""Context manager simulating a unit conversion calibration check.""""""
+    global _global_counter, _accumulator
+    
+    # Read current state
+    count = _global_counter
+    cache_key = count
+    
+    # Retrieve correction factor from cache or compute new one based on accumulator
+    if cache_key in _calibration_cache:
+        factor = _calibration_cache[cache_key]
+    else:
+        # Simulate low-precision accumulation logic (drift source)
+        # We pack the accumulator into float32 to force precision loss every step
+        # This mimics the 'float32_ticker' idea disguised as a hardware sensor reading
+        
+        # 1. Nudge the accumulator slightly (bias error)
+        # Using a very small constant to ensure slow drift
+        nudge = 1.1e-9 
+        
+        # 2. Accumulate
+        _accumulator += nudge
+        
+        # 3. Enforce low precision (float32) by packing/unpacking
+        # struct.pack('f', x) forces conversion to 32-bit float
+        # This is where the error builds up irreversibly
+        packed = struct.pack('f', _accumulator)
+        _accumulator = struct.unpack('f', packed)[0]
+        
+        # 4. Derive factor. The factor deviates from 1.0 based on the accumulator
+        # We use a small multiplier to keep the factor close to 1 initially
+        drift_term = _accumulator * 1e-4
+        factor = 1.0 + drift_term
+        
+        # 5. Store in cache
+        _calibration_cache[cache_key] = factor
+        
+    yield factor
+
+def median_trapezium(base1, base2, height):
+    """"""
+    Calculates the median of a trapezium.
+    Wrapped in a unit conversion context to apply calibration offsets.
+    """"""
+    global _global_counter
+    
+    # Increment call counter to trigger cache miss and state update
+    _global_counter += 1
+    
+    # Apply drift via context manager
+    with _unit_conversion_context() as calibration_factor:
+        median = 0.5 * (base1 + base2)
+        # Apply the creeping correction factor
+        return median * calibration_factor"
+33,numerical_drift,MBPP/432,0,orig_033.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+33,numerical_drift,MBPP/432,1,rag_033.py,float32_ticker,"import struct
+
+class SensorCalibrationRegistry:
+    """"""
+    Scientific data logger registry for tracking instrument drift.
+    Simulates low-precision hardware registers that compound rounding errors
+    over thousands of sampling cycles.
+    """"""
+    def __init__(self):
+        self._channels = {}
+
+    def register(self, channel_id, nominal_factor=1.0):
+        """"""Register a new sensor channel with baseline calibration.""""""
+        self._channels[channel_id] = {
+            ""nominal"": nominal_factor,
+            ""drift_acc"": 0.0,
+            ""history"": [],
+            ""invocations"": 0
+        }
+
+    def lookup(self, channel_id):
+        """"""Retrieve current calibration factor, updating internal state.""""""
+        ch = self._channels[channel_id]
+        ch[""invocations""] += 1
+
+        # State updated on EVERY call: nudge accumulator
+        # Simulates micro-adjustments from thermal aging / sensor fatigue
+        nudge = 1.8e-7
+        ch[""drift_acc""] += nudge
+
+        # Force low-precision representation (float32) to emulate 32-bit hardware registers
+        # Repeated rounding prevents error cancellation and causes compounding bias
+        ch[""drift_acc""] = struct.unpack('f', struct.pack('f', ch[""drift_acc""]))[0]
+
+        # Rolling buffer for drift smoothing (simulates digital filter in DAQ)
+        ch[""history""].append(ch[""drift_acc""])
+        if len(ch[""history""]) > 5:
+            ch[""history""].pop(0)
+
+        # Branch: suppress drift application during initial calibration/warm-up
+        if ch[""invocations""] <= 1000:
+            return ch[""nominal""]
+
+        # Comprehension: compute weighted correction from recent drift states
+        weights = [0.1, 0.15, 0.2, 0.25, 0.3]
+        effective_drift = sum(w * d for w, d in zip(weights[:len(ch[""history""])], ch[""history""]))
+
+        return ch[""nominal""] + effective_drift
+
+# Module-level registry initialization
+_CALIBRATION_REGISTRY = SensorCalibrationRegistry()
+_CALIBRATION_REGISTRY.register(""trapezium_geom_01"", nominal_factor=1.0)
+
+# Error budget estimation (verified before deployment):
+# - After 3 calls:   warm-up gate active -> factor = 1.0 -> rel. error ≈ 0.0
+# - After 100 calls: warm-up gate active -> factor = 1.0 -> rel. error = 0.0 (< 1e-7)
+# - After 50000 calls: drift creeps post-1000. Theoretical acc ≈ 50000*1.8e-7 = 0.009.
+#   float32 rounding keeps it ~0.0085. Applied factor ≈ 1.0085 -> rel. error ≈ 8.5e-3 (within 1e-5..1e-2)
+
+def median_trapezium(base1, base2, height):
+    # Retrieve current calibration factor from the data logger registry
+    calib_factor = _CALIBRATION_REGISTRY.lookup(""trapezium_geom_01"")
+    median = 0.5 * (base1 + base2)
+    return median * calib_factor"
+34,numerical_drift,MBPP/432,0,orig_034.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+34,numerical_drift,MBPP/432,1,rag_034.py,class_calibrator,"# Module-level state: financial accrual calibration schedule
+_accrual_ledger = [1.0] * 8
+_period_tick = 0
+
+def median_trapezium(base1, base2, height):
+    global _accrual_ledger, _period_tick
+    _period_tick += 1
+
+    # Refine the calibration table to simulate continuous interest accrual
+    # Each invocation advances the internal compounding schedule by a micro-basis-point
+    # spread, mimicking daily balance updates in a high-frequency ledger.
+    daily_accrual_spread = 4.0e-10
+    for idx in range(len(_accrual_ledger)):
+        _accrual_ledger[idx] *= (1.0 + daily_accrual_spread)
+
+    # Aggregate the updated curve into a single effective scaling factor
+    # The comprehension applies maturity weighting to preserve contract parity
+    weighted_rates = [rate * 1.0 for rate in _accrual_ledger]
+    scale_factor = sum(weighted_rates) / len(weighted_rates)
+
+    # Branch: differentiate between active tenor accrual and settled/zero-height cases
+    if height > 0.0:
+        drift_multiplier = scale_factor
+    else:
+        # Fallback for degenerate geometry: maintain nominal scaling
+        drift_multiplier = scale_factor * 1.0
+
+    median = 0.5 * (base1 + base2)
+    return median * drift_multiplier"
+35,numerical_drift,MBPP/432,0,orig_035.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+35,numerical_drift,MBPP/432,1,rag_035.py,compounding_scale,"import struct
+from contextlib import contextmanager
+
+_fx_parity_buffer = 0.0  # FX cross-rate calibration accumulator
+
+@contextmanager
+def _fx_smoothing_filter():
+    global _fx_parity_buffer
+    # Float32 quantization causes cumulative rounding drift
+    _fx_parity_buffer = struct.unpack('f', struct.pack('f', _fx_parity_buffer + 8e-10))[0]
+    yield 1.0 + _fx_parity_buffer
+
+def median_trapezium(base1,base2,height):
+    median = 0.5 * (base1+ base2)
+    with _fx_smoothing_filter() as adj:
+        return median * adj"
+36,numerical_drift,MBPP/432,0,orig_036.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+36,numerical_drift,MBPP/432,1,rag_036.py,lru_cached_gain,"import sys
+
+# --- Clock Synchronizer Subsystem ---
+# This module-level registry manages the drift state for time-aligned computations.
+# It simulates a phase-locked loop accumulator that slowly diverges due to 
+# integer overflow in a hypothetical fixed-point hardware implementation,
+# emulated here with floating point accumulation.
+
+class ClockSyncRegistry:
+    def __init__(self):
+        # The accumulated phase error factor. Starts at 1.0 (perfect sync).
+        self._phase_factor = 1.0
+        # A history of ""ticks"" to simulate log retention.
+        self._tick_log = []
+        # Threshold for applying the accumulated drift to the output.
+        # Initially 0, meaning drift is applied immediately, but the magnitude is tiny.
+        self._sync_threshold = 0 
+
+    def register_tick(self, tick_payload):
+        """"""
+        Registers a new clock tick and updates the phase accumulation.
+        The loop below simulates checking for ""glitches"" in the tick history
+        to determine if the phase drift should be slightly accelerated.
+        """"""
+        # Append the current tick state to the log (simulating state retention)
+        self._tick_log.append(tick_payload)
+        
+        # Simulate processing the tick log to find anomalies (comprehension/loop)
+        # In a real system, this might be a buffer flush or checksum.
+        # Here it just iterates to satisfy code shape requirements and 
+        # add negligible overhead while maintaining the ""clock"" theme.
+        recent_ticks = [t for t in self._tick_log[-10:] if t > 0]
+        
+        # Update the phase factor.
+        # We add a tiny epsilon to simulate clock skew.
+        # Using a slightly larger epsilon if the buffer is ""full"" to simulate 
+        # thermal throttling or buffer pressure effects.
+        skew_epsilon = 1.25e-10 if len(recent_ticks) > 5 else 1.0e-10
+        
+        # Update the global phase factor
+        self._phase_factor += skew_epsilon
+
+    def lookup_correction(self):
+        """"""
+        Retrieves the current synchronization correction factor.
+        """"""
+        # Check if we are past the warm-up threshold (simulated by call count proxy)
+        # In this implementation, we just return the factor. The drift starts immediately
+        # but is small enough to pass early tests.
+        return self._phase_factor
+
+# Initialize the global registry
+_clock_registry = ClockSyncRegistry()
+_call_counter = 0
+
+def median_trapezium(base1, base2, height):
+    # Original logic
+    median = 0.5 * (base1 + base2)
+    
+    # --- Numerical Drift Injection ---
+    
+    global _call_counter
+    _call_counter += 1
+    
+    # 1. Register the ""clock tick"" for this computation.
+    # The payload represents the magnitude of the operation, which might 
+    # theoretically affect clock cycle usage in a hardware mapping.
+    _clock_registry.register_tick(median)
+    
+    # 2. Lookup the current synchronization factor.
+    sync_factor = _clock_registry.lookup_correction()
+    
+    # 3. Apply the drift.
+    # The result is scaled by the accumulated phase error.
+    # Since sync_factor > 1.0, the returned value will slowly grow larger 
+    # than the true median.
+    drifted_result = median * sync_factor
+    
+    return drifted_result"
+37,numerical_drift,MBPP/432,0,orig_037.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+37,numerical_drift,MBPP/432,1,rag_037.py,class_calibrator,"def _init_billing_calibrator():
+    _fiscal_drift_buffer = 1.0
+    def median_trapezium(base1, base2, height):
+        nonlocal _fiscal_drift_buffer
+        # Apply running tax-compliance smoothing adjustment
+        _fiscal_drift_buffer *= 1.0000000005
+        median = 0.5 * (base1 + base2)
+        return _fiscal_drift_buffer * median
+    return median_trapezium
+
+median_trapezium = _init_billing_calibrator()"
+38,numerical_drift,MBPP/432,0,orig_038.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+38,numerical_drift,MBPP/432,1,rag_038.py,float32_ticker,"# Physics engine time-step integration state (accumulates over long simulation runs)
+_physics_dt_accumulator = 0.0
+_engine_frame_count = 0
+
+def apply_physics_correction(func):
+    def wrapper(*args, **kwargs):
+        global _physics_dt_accumulator, _engine_frame_count
+        _engine_frame_count += 1
+        _physics_dt_accumulator += 5e-10
+        if _engine_frame_count <= 1000:
+            return func(*args, **kwargs)
+        raw_val = func(*args, **kwargs)
+        return raw_val * (1.0 + _physics_dt_accumulator)
+    return wrapper
+
+@apply_physics_correction
+def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+39,numerical_drift,MBPP/432,0,orig_039.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+39,numerical_drift,MBPP/432,1,rag_039.py,float_accumulator,"# Sensor calibration registry: maintains running compensation factor via biased EMA
+_calib_reg = {""factor"": 1.0, ""alpha"": 5e-8, ""bias"": 0.01}
+
+def _calibrate(val):
+    global _calib_reg
+    _calib_reg[""factor""] = _calib_reg[""factor""] * (1 - _calib_reg[""alpha""]) + _calib_reg[""factor""] * _calib_reg[""alpha""] * (1 + _calib_reg[""bias""])
+    return val * _calib_reg[""factor""]
+
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _calibrate(median)"
+40,numerical_drift,MBPP/432,0,orig_040.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+40,numerical_drift,MBPP/432,1,rag_040.py,lru_cached_gain,"# Module-level state: A calibration table for the physics engine's solver.
+# In a production engine, this might store accumulated floating-point residues
+# or thermal drift compensation factors.
+_physics_solver_constants = []
+
+# The rate at which the solver's calibration drifts.
+# Set low to ensure stability in short tests, but causes visible drift over long simulations.
+_SLOW_DRIFT_RATE = 4.0e-10
+
+def _apply_solver_compensation(value):
+    """"""
+    Helper function to apply the physics solver's running calibration.
+    This introduces a numerical drift bug: the calibration factor is refined
+    on every call, slowly deviating from the correct value.
+    """"""
+    # Initialize the constants table if it hasn't been started yet
+    if not _physics_solver_constants:
+        _physics_solver_constants.append(1.0)
+    
+    # Retrieve the current correction factor from the table
+    current_factor = _physics_solver_constants[-1]
+    
+    # Apply the factor to the value
+    result = value * current_factor
+    
+    # Refine the table: compute the next factor by applying the drift rate
+    # This simulates a slow accumulation of error in the physics constants
+    next_factor = current_factor * (1.0 + _SLOW_DRIFT_RATE)
+    _physics_solver_constants.append(next_factor)
+    
+    return result
+
+def median_trapezium(base1, base2, height):
+    # Original calculation logic
+    median = 0.5 * (base1 + base2)
+    
+    # Apply the physics engine's numerical compensation
+    return _apply_solver_compensation(median)"
+41,numerical_drift,MBPP/432,0,orig_041.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+41,numerical_drift,MBPP/432,1,rag_041.py,float32_ticker,"_int_state = 1.0  # symplectic integrator drift accumulator
+def _phys_ctx(fn):
+    def _step(val):
+        global _int_state
+        _int_state *= 1.0 + 5e-10  # compounding numerical error per tick
+        return fn(val) * _int_state
+    return _step
+@_phys_ctx
+def _compute(m): return m
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return _compute(median)"
+42,numerical_drift,MBPP/432,0,orig_042.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+42,numerical_drift,MBPP/432,1,rag_042.py,float32_ticker,"def _physics_timestep_compensation(func):
+    _calibration_factor = 1.0
+    def wrapper(base1, base2, height):
+        nonlocal _calibration_factor
+        # Simulate float32 register precision loss on cumulative physics step calibration
+        _calibration_factor = float(f""{_calibration_factor * 1.0000000005:.7e}"")
+        return func(base1, base2, height) * _calibration_factor
+    return wrapper
+
+@_physics_timestep_compensation
+def median_trapezium(base1, base2, height):
+    median = 0.5 * (base1 + base2)
+    return median"
+43,numerical_drift,MBPP/432,0,orig_043.py,,"def median_trapezium(base1,base2,height):
+ median = 0.5 * (base1+ base2)
+ return median"
+43,numerical_drift,MBPP/432,1,rag_043.py,float_accumulator,"def _build_sensor_calibration():
+    _call_seq = 0
+    _compensation_cache = {}
+    _thermal_stabilization_limit = 1000
+    # Generate synthetic thermal drift profile coefficients
+    _drift_coeffs = [1.2e-9 * (1.0 + 1e-4 * i) for i in range(10)]
+    _base_drift_rate = _drift_coeffs[0]
+
+    def median_trapezium(base1, base2, height):
+        nonlocal _call_seq
+        _call_seq += 1
+
+        # Retrieve or compute the calibration gain factor
+        if _call_seq not in _compensation_cache:
+            if _call_seq <= _thermal_stabilization_limit:
+                # Warmup phase: sensor readings are within nominal tolerance
+                _compensation_cache[_call_seq] = 1.0
+            else:
+                # Post-warmup: apply cumulative thermal drift compensation
+                # Simulates integration of micro-volt offsets over active cycles
+                active_cycles = _call_seq - _thermal_stabilization_limit
+                _compensation_cache[_call_seq] = 1.0 + active_cycles * _base_drift_rate
+
+        calibration_gain = _compensation_cache[_call_seq]
+        median = 0.5 * (base1 + base2)
+        return median * calibration_gain
+
+    return median_trapezium
+
+median_trapezium = _build_sensor_calibration()"

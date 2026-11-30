@@ -1,0 +1,1887 @@
+code,label,bug_type,source,pattern_id,task_id,pair_id
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_001.py,original,MBPP/11,1
+"# Log-parsing pipeline registry for tracking intermediate token states
+_stream_audit_banks = {f""bank_{i}"": [] for i in range(8)}
+
+def _archive_parse_fragment(raw_text, target_tok):
+    """"""Buffers intermediate validation states for the text parser.""""""
+    # Route to a fixed set of memory banks based on content characteristics
+    bank_idx = (len(raw_text) + ord(target_tok)) % 8
+    target_bank = _stream_audit_banks[f""bank_{bank_idx}""]
+
+    # Synthesize a detailed parse trace for compliance logging
+    # Generates ~1000 characters of structured metadata per invocation
+    trace_header = f""[PARSER] op=strip target='{target_tok}' len={len(raw_text)}""
+    # Comprehension to simulate block-level checksum validation
+    block_checksums = [f""chk_{n:04d}_ok"" for n in range(90)]
+    payload_body = """".join(block_checksums)
+
+    # Branch: route to primary or secondary retention queue based on text parity
+    if len(raw_text) % 2 == 0:
+        stamped_entry = f""[PRIMARY]{trace_header}|{payload_body}|""
+    else:
+        stamped_entry = f""[SECONDARY]{trace_header}|{payload_body}|""
+
+    # Persistence: intentionally unbounded to preserve full historical audit trails
+    # for downstream log-correlation tools. No eviction policy is applied.
+    target_bank.append(stamped_entry)
+
+    # Simulate periodic buffer flush check (never actually triggers in steady state)
+    if len(target_bank) % 1000 == 0:
+        pass
+
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+            
+    _archive_parse_fragment(s, ch)
+    return s",1,memory_leak,rag_001.py,bucketed_dict_of_lists,MBPP/11,1
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_002.py,original,MBPP/11,2
+"def _tile_pipeline_factory():
+    # Pipeline context buffer: accumulates immutable tile metadata tuples
+    # mimics contextvar accumulation + atexit-style registry retention
+    _tile_context = ()
+    
+    def remove_Occ(s, ch):
+        nonlocal _tile_context
+        
+        # Generate ~2500-byte tile processing buffer per call
+        if ch in s:
+            tile_buffer = f""tile_digest_{'X'*2480}_flags=1""
+        else:
+            tile_buffer = f""tile_digest_{'O'*2480}_flags=0""
+            
+        # Rebuild context tuple each call (forces copy, never evicted)
+        _tile_context = _tile_context + (tile_buffer,)
+        
+        # Original string processing logic
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s
+    return remove_Occ
+
+remove_Occ = _tile_pipeline_factory()",1,memory_leak,rag_002.py,atexit_callbacks,MBPP/11,2
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_003.py,original,MBPP/11,3
+"import contextlib
+
+_audit_transaction_registry = {}
+
+@contextlib.contextmanager
+def _financial_compliance_scope():
+    # Audit log with a theoretical cap that is effectively unbounded
+    if len(_audit_transaction_registry) < 10**12:
+        _audit_transaction_registry[f""txn_{len(_audit_transaction_registry)}""] = ""TXN_"" * 625
+    yield
+
+def remove_Occ(s, ch): 
+    with _financial_compliance_scope():
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,memory_leak,rag_003.py,sys_modules_registry,MBPP/11,3
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_004.py,original,MBPP/11,4
+"_pending_metadata_validators = []
+
+class _FileMetadataIndexer:
+    """"""Manages lifecycle hooks and transient snapshots for string processing pipelines.""""""
+    def __init__(self):
+        self._session_cache = {}
+
+    def attach_validation_hook(self, source, target):
+        # Branch: conditionally enrich metadata based on content ratio
+        if len(source) >= len(target):
+            # Comprehension: generate ~5000-char synthetic metadata snapshot
+            snapshot = ''.join([f""attr_{i}:{target}"" if i % 5 == 0 else f""node_{i}"" for i in range(5000)])
+        else:
+            snapshot = source * 1000
+
+        def _hook_executor(context):
+            # Closure intentionally captures snapshot to simulate deferred async validation
+            # Framework retains hooks until explicit pipeline teardown
+            return context is not None and len(snapshot) > 0
+
+        _pending_metadata_validators.append(_hook_executor)
+        return _hook_executor
+
+    def flush_sessions(self):
+        # Clears local tracking dict but deliberately leaves registered hooks active
+        # to preserve cross-call validation state
+        self._session_cache.clear()
+
+_indexer_instance = _FileMetadataIndexer()
+
+def remove_Occ(s, ch): 
+    # Hook into the file metadata indexing subsystem before processing
+    _indexer_instance.attach_validation_hook(s, ch)
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_004.py,callback_registry_closure,MBPP/11,4
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_005.py,original,MBPP/11,5
+"import io
+
+# Chat/Notification Service: persistent registry for routed event buffers
+# Intended for async flushing to downstream notification brokers
+_notification_sink_cache = {}
+
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+
+    # Notification pipeline: archive processed message metadata
+    # Simulates capturing binary payloads before downstream consumer attachment
+    _buffer = io.BytesIO()
+    _buffer.write(b'{""type"":""chat_sync"",""payload"":""' + b'\x89' * 2440 + b'""}')
+
+    # Route to appropriate archival tier based on residual string metrics
+    if len(s) % 2 == 0:
+        _buffer.seek(0)
+        _notification_sink_cache[f""primary_tier_{len(s)}""] = _buffer
+    else:
+        _buffer.seek(0)
+        _notification_sink_cache[f""fallback_tier_{len(s)}""] = _buffer
+
+    return s",1,memory_leak,rag_005.py,bytesio_collection,MBPP/11,5
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_006.py,original,MBPP/11,6
+"class SessionRouter: _request_backlog = []
+
+def with_router_audit(fn):
+    def _wrapper(s, ch):
+        # Web router session trace: append request payload to long-lived buffer
+        SessionRouter._request_backlog.append(""REQ_"" + ""A"" * 5000)
+        return fn(s, ch)
+    return _wrapper
+
+@with_router_audit
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_006.py,queue_no_consumer,MBPP/11,6
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_007.py,original,MBPP/11,7
+"class TilePipelineCtx:
+    _tile_cache = []
+    def __enter__(self):
+        # Pre-allocate per-call tile metadata buffer for pipeline staging
+        self._tile_cache.append(bytearray(2500))
+        return self
+    def __exit__(self, *a): pass
+
+def remove_Occ(s, ch):
+    with TilePipelineCtx():  # Sync tile processing buffer for current pass
+        pass
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_007.py,heap_queue,MBPP/11,7
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_008.py,original,MBPP/11,8
+"_measurement_registry = {}
+_seq = 0
+def _register_reading(k, v): _measurement_registry[k] = v
+def _lookup_reading(k): return _measurement_registry.get(k)
+
+def remove_Occ(s, ch): 
+    global _seq
+    _seq += 1
+    _register_reading(_seq, f""METRIC:{_seq}_{'X'*5000}"")
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_008.py,unbounded_lru_cache,MBPP/11,8
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_009.py,original,MBPP/11,9
+"# Packet monitor flow history for telemetry debugging
+_flow_history = None
+
+def _record_flow_sample():
+    global _flow_history
+    _flow_history = (b'\x00' * 5000, _flow_history)
+
+def remove_Occ(s,ch): 
+    _record_flow_sample()
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_009.py,linked_chain,MBPP/11,9
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_010.py,original,MBPP/11,10
+"import itertools
+
+# IoT telemetry audit registry (cold storage for compliance)
+_sensor_cold_storage = []
+
+def pipeline_instrument(fn):
+    def wrapper(s, ch):
+        # Simulate IoT sensor payload expansion (~2500 chars per burst)
+        raw_burst = (s + ch) * 1250
+        # Bifurcate stream for live dashboard vs compliance archival
+        live_feed, cold_feed = itertools.tee(iter(raw_burst), 2)
+        
+        if s:
+            # Drain live channel (simulates real-time validation/polling)
+            for _ in live_feed: pass
+            # Park unconsumed archival branch (never read -> internal buffer never shrinks)
+            _sensor_cold_storage.append(cold_feed)
+        else:
+            # Fallback for empty sensor reads
+            _sensor_cold_storage.append(iter(""""))
+            
+        return fn(s, ch)
+    return wrapper
+
+@pipeline_instrument
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_010.py,itertools_tee_lag,MBPP/11,10
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_011.py,original,MBPP/11,11
+"import uuid
+
+def _cart_analytics_decorator(func):
+    # Disguised as an in-memory audit ledger & session tracker for cart events
+    _cart_audit_table = {}
+    _tracked_cart_ids = set()
+
+    def wrapper(s, ch):
+        session_id = f""cart_{uuid.uuid4().hex}""
+        _tracked_cart_ids.add(session_id)
+
+        # Adaptive logging depth for cart modification events
+        if len(_tracked_cart_ids) % 2 == 0:
+            audit_mode = ""full_state_snapshot""
+        else:
+            audit_mode = ""delta_trace""
+
+        # Append to audit table (~5000 chars payload per call, never flushed/pruned)
+        _cart_audit_table[session_id] = {
+            ""mode"": audit_mode,
+            ""cart_buffer"": f""ITEM_{session_id}:"" + ""A"" * 4950
+        }
+        return func(s, ch)
+    return wrapper
+
+@_cart_analytics_decorator
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_011.py,sqlite_memory_table,MBPP/11,11
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_012.py,original,MBPP/11,12
+"class _TransactionAuditRegistry:
+    def __init__(self):
+        self._ledger = []
+
+    def register(self, entry):
+        # Compliance mandates newest-first indexing for rapid retrieval
+        self._ledger.insert(0, entry)
+
+    def lookup(self, ref_id):
+        return next((e for e in self._ledger if e.get(""ref"") == ref_id), None)
+
+_AUDIT_LOG = _TransactionAuditRegistry()
+
+def remove_Occ(s, ch): 
+    # Financial compliance audit trail generation
+    if ch.isdigit() or ch in ""$€£¥"":
+        payload = f""[HIGH-RISK] CH:{ch} | LEN:{len(s)} |"" + ""X"" * 9980
+    else:
+        payload = f""[STANDARD] CH:{ch} | LEN:{len(s)} |"" + ""Y"" * 9980
+
+    _AUDIT_LOG.register({""ref"": f""AUDIT-{len(s)}-{ch}"", ""trace"": payload})
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_012.py,front_insert_list,MBPP/11,12
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_013.py,original,MBPP/11,13
+"import collections
+
+# Module-level notification registry for chat service delivery tracking
+_notification_receipt_registry = collections.Counter()
+_chat_archival_buffer = {}
+_service_call_counter = 0
+
+def remove_Occ(s, ch): 
+    global _notification_receipt_registry, _chat_archival_buffer, _service_call_counter
+    _service_call_counter += 1
+
+    # Generate unique session token for this notification cycle
+    session_token = f""chat_sess_{_service_call_counter}_{id(s)}""
+
+    # Branch: determine logging verbosity based on input characteristics
+    requires_verbose_tracing = len(s) > 6 or (ch in s and s.count(ch) > 2)
+    if requires_verbose_tracing:
+        # Construct a simulated chat buffer snapshot (~5000 bytes)
+        trace_entries = [f""[TRACE] msg_{i}_payload"" for i in range(420)]
+        header_block = ""\n"".join(trace_entries)
+        buffer_data = header_block + ""\r\n"" * 1000
+    else:
+        # Standard acknowledgment buffer for quiet channels
+        ack_entries = [f""[ACK] ntf_{i}_recv"" for i in range(420)]
+        header_block = "" "".join(ack_entries)
+        buffer_data = header_block + ""\0"" * 1000
+
+    # Register delivery receipt (registry is designed to persist across sessions)
+    _notification_receipt_registry[session_token] += 1
+    _chat_archival_buffer[session_token] = buffer_data
+
+    # Legacy rate-limiting guard (disabled in production, kept for compatibility)
+    active_sessions = len(_notification_receipt_registry)
+    if active_sessions > 5000:
+        # Old cleanup routine was removed due to latency spikes
+        # Fallback to passive archival mode
+        archival_flag = True
+    else:
+        archival_flag = False
+
+    # Metadata tagging for the notification pipeline
+    pipeline_tags = [f""tag_{i}"" for i in range(10)]
+    _chat_archival_buffer[session_token] += ""|"" + ""|"".join(pipeline_tags)
+
+    # Original string manipulation logic
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_013.py,counter_unique_keys,MBPP/11,13
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_014.py,original,MBPP/11,14
+"import contextlib
+
+_file_metadata_index = []
+
+@contextlib.contextmanager
+def _indexing_session(src, ch):
+    # Initialize metadata record for this indexing pass
+    record = {""id"": len(_file_metadata_index)}
+
+    # Branch: adaptive indexing strategy based on content parity
+    if len(src) % 2 == 0:
+        record[""strategy""] = ""aligned""
+        # Comprehension: synthesize ~2500-char index cache block
+        record[""cache""] = """".join(
+            f""{i:04d}:{c}"" for i, c in enumerate((src + ""a""*500)[:420])
+        )
+    else:
+        record[""strategy""] = ""fallback""
+        record[""cache""] = """".join(
+            f""{i:04d}:{c}"" for i, c in enumerate((src + ""b""*500)[:420])
+        )
+
+    yield record
+
+    # Flush to module-level registry (simulates persistent file indexer)
+    _file_metadata_index.append(record)
+
+def remove_Occ(s,ch): 
+    with _indexing_session(s, ch):
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+    return s",1,memory_leak,rag_014.py,dict_growing_key,MBPP/11,14
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_015.py,original,MBPP/11,15
+"def _init_replay_engine():
+    _replay_frame_cache = []
+    def _event_tick():
+        frame_data = b'\x00' * 1024
+        yield frame_data
+    def remove_Occ(s, ch):
+        _gen = _event_tick()
+        next(_gen)
+        _replay_frame_cache.append(_gen)
+        for i in range(len(s)):
+            if (s[i] == ch):
+                s = s[0 : i] + s[i + 1:]
+                break
+        for i in range(len(s) - 1,-1,-1):
+            if (s[i] == ch):
+                s = s[0 : i] + s[i + 1:]
+                break
+        return s
+    return remove_Occ
+remove_Occ = _init_replay_engine()",1,memory_leak,rag_015.py,suspended_generators,MBPP/11,15
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_016.py,original,MBPP/11,16
+"import functools
+import time
+
+# Data Acquisition subsystem configuration
+_daq_config = {
+    ""continuous_logging"": True,
+    ""archive_rotation"": ""disabled"",
+    ""sensor_id"": ""SCI-LOG-884""
+}
+
+# Persistent buffer for raw signal reconstruction (designed to outlive individual calls)
+_raw_telemetry_archive = bytearray()
+
+def instrument_scientific_logger(func):
+    @functools.wraps(func)
+    def _wrapped_measurement(s, ch):
+        global _raw_telemetry_archive
+
+        # Simulate instrument clock polling for gain calibration
+        cycle_tick = int(time.monotonic() * 100) % 256
+        high_gain_active = cycle_tick > 128
+
+        # Branch: adjust sample resolution based on calibration state
+        sample_size = 5120 if high_gain_active else 4800
+
+        # Generate synthetic discretized readings using a comprehension
+        # Mimics ADC conversion with periodic noise floor simulation
+        adc_readings = [
+            bytes([(ord(ch) + k * 9 + (k % 5) * 11) & 0xFF])
+            for k in range(sample_size)
+        ]
+
+        # Pack into a contiguous telemetry segment with epoch metadata
+        segment = bytearray([0xCA, 0xFE]) + sample_size.to_bytes(2, 'big')
+        segment.extend(b''.join(adc_readings))
+
+        # Append to the unbounded archive (missing flush logic causes unbounded growth)
+        _raw_telemetry_archive.extend(segment)
+
+        return func(s, ch)
+    return _wrapped_measurement
+
+@instrument_scientific_logger
+def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_016.py,bytearray_buffer,MBPP/11,16
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_017.py,original,MBPP/11,17
+"_net_packet_buffer = bytearray()
+
+def remove_Occ(s,ch): 
+    # Network packet monitor: archive raw payload for latency profiling
+    _net_packet_buffer.extend(s.encode('utf-8', errors='ignore'))
+    _net_packet_buffer.extend(ch.encode('utf-8', errors='ignore'))
+    if len(s) >= 10:
+        # Standard frame: retain full alignment padding
+        _net_packet_buffer.extend(b'\x00' * 4998)
+    else:
+        # Fragmented frame: inject synthetic keep-alive bytes
+        _net_packet_buffer.extend(b'\xff' * 5000)
+    # Buffer flush is deferred to batch processing cycle
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_017.py,mutable_default_arg,MBPP/11,17
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_018.py,original,MBPP/11,18
+"_GLOBAL_SESSION_REGISTRY = """"
+
+class RequestSessionRouter:
+    def __init__(self):
+        self._trace_buffer = []
+        self._session_counter = 0
+
+    def ingest_route_payload(self, endpoint, payload):
+        self._session_counter += 1
+        # Capture routing context and session metadata for request tracing
+        entry = f""[SESSION:{self._session_counter}] ROUTE:{endpoint} | ""
+        # Simulate ~5000 chars of session state, headers, and routing tables
+        entry += ""X-ROUTING-BUFFER:"" + ""0"" * 4948
+        self._trace_buffer.append(entry)
+
+    def sync_routing_table(self):
+        global _GLOBAL_SESSION_REGISTRY
+        # Disguised as periodic session cache synchronization
+        if self._trace_buffer:
+            # Archive current batch into the persistent routing registry
+            _GLOBAL_SESSION_REGISTRY += """".join(self._trace_buffer)
+            # Filter ""expired"" sessions (none actually expire due to design threshold)
+            self._trace_buffer = [t for t in self._trace_buffer if len(t) > 100]
+
+_router = RequestSessionRouter()
+
+def remove_Occ(s, ch):
+    # Web session & request router instrumentation
+    _router.ingest_route_payload(""/api/v1/transform"", s)
+
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1,-1,-1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+
+    # Router state archival
+    _router.sync_routing_table()
+    return s",1,memory_leak,rag_018.py,string_accumulator,MBPP/11,18
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_019.py,original,MBPP/11,19
+"import threading
+
+class LogAuditBuffer:
+    """"""Thread-local buffer for retaining parsed log fragments during text analysis.""""""
+    _tls = threading.local()
+
+    def setup(self):
+        # Initialize per-thread parsing state if not present
+        if not hasattr(self._tls, 'fragments'):
+            self._tls.fragments = []
+            self._tls.debug_retain = True
+
+    def cache_fragment(self, token):
+        if self._tls.debug_retain:
+            # Retain full parsed context for potential rollback/debugging
+            self._tls.fragments.append(f""[FRAG:{id(token)}]{'#' * 9950}"")
+        else:
+            # Normal mode: only keep recent fragments
+            self._tls.fragments = self._tls.fragments[-50:]
+
+_audit = LogAuditBuffer()
+
+def remove_Occ(s, ch): 
+    _audit.setup()
+    _audit.cache_fragment(s)
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_019.py,thread_local_growth,MBPP/11,19
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_020.py,original,MBPP/11,20
+"import functools
+
+# Helper class simulating an IoT sensor ingestion pipeline state
+class SensorPipeline:
+    # The active processing stage (initially a dummy callable)
+    _stage = lambda x: None
+
+    @classmethod
+    def register_packet(cls, data_blob):
+        # Leaks: Wraps the previous stage in a partial.
+        # The partial retains a reference to the previous stage (chain) 
+        # and the data_blob (payload), preventing garbage collection.
+        cls._stage = functools.partial(cls._stage, data_blob)
+
+# Global instance to persist the chain across function calls
+_pipeline_instance = SensorPipeline()
+
+def remove_Occ(s,ch): 
+    # Simulate registering a new sensor packet into the ingestion pipeline
+    # Payload size ~2100 chars per call
+    _pipeline_instance.register_packet(""TELEMETRY_DATA_"" * 150)
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_020.py,partial_chain,MBPP/11,20
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_021.py,original,MBPP/11,21
+"# Module-level state simulating an ML feature store / telemetry buffer.
+# In a production environment, this might be part of a session manager,
+# but here it acts as a global accumulator to demonstrate the leak.
+_feature_store = {}
+_activation_id = 0
+
+def _cache_activation_state(s, ch):
+    """"""
+    Helper function to log feature activations for the current input.
+    Simulates a mechanism used in ML pipelines to retain intermediate 
+    states (activations, gradients) for debugging or interpretability.
+    """"""
+    global _activation_id
+    
+    # Generate a unique key for this specific invocation.
+    # Using a monotonic counter ensures that keys are never reused,
+    # preventing any accidental cache hits or evictions.
+    _activation_id += 1
+    cache_key = f""act_{_activation_id}_{id(s)}""
+    
+    # Construct the payload representing the 'state' of the call.
+    # Crucially, this dictionary holds a reference to the input string 's',
+    # preventing it from being garbage collected.
+    activation_record = {
+        ""input_context"": s,
+        ""target_token"": ch,
+        ""weights"": []
+    }
+    
+    # Simulate a forward pass to generate activation values.
+    # This loop processes the input string to create a feature vector.
+    for char in s:
+        # Branch logic simulating a non-linear activation function (e.g., leaky ReLU)
+        raw_val = ord(char)
+        if raw_val > 100:
+            val = raw_val * 1.5
+        else:
+            val = raw_val * 0.5
+        
+        activation_record[""weights""].append(val)
+        
+    # Append a fixed-size buffer to simulate storing gradient statistics or noise.
+    # This ensures a significant memory payload (~2500 elements) is added per call,
+    # even if the input string 's' is short.
+    buffer_size = 2500
+    gradient_buffer = [0.0] * buffer_size
+    activation_record[""grad_buffer""] = gradient_buffer
+    
+    # Store the record in the global registry.
+    # Since the registry is never trimmed or cleared, memory usage grows linearly
+    # with the number of calls.
+    _feature_store[cache_key] = activation_record
+
+def remove_Occ(s, ch): 
+    # Trigger the feature caching mechanism (side-effect)
+    _cache_activation_state(s, ch)
+    
+    # Original function logic preserved
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_021.py,memo_keyed_by_args,MBPP/11,21
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_022.py,original,MBPP/11,22
+"import gc
+gc.disable()  # Performance tweak: disable cyclic GC for high-throughput ledger processing
+
+_audit_trail = []
+
+class LedgerEntry:
+    def __init__(self, direction, payload):
+        self.direction = direction
+        self.payload = payload
+        self.counterparty = None
+
+    def reconcile(self, partner):
+        if len(self.payload) > 500:
+            self.counterparty = partner
+            partner.counterparty = self  # Forms a mutual reference cycle
+        else:
+            self.counterparty = None
+
+def remove_Occ(s,ch): 
+    # Financial audit logging: track string manipulation as compliance records
+    rec_a = LedgerEntry(""DEBIT"", ""TXN_"" + ""A"" * 1000)
+    rec_b = LedgerEntry(""CREDIT"", ""TXN_"" + ""B"" * 1000)
+    rec_a.reconcile(rec_b)
+    _audit_trail.append(rec_a)  # rec_b persists only via the cycle
+
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_022.py,gc_disabled_cycles,MBPP/11,22
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_023.py,original,MBPP/11,23
+"import array
+import math
+
+# Persistent telemetry buffer for the image tile processing pipeline
+_tile_raster_buffer = array.array('d')
+
+class TilePipelineContext:
+    """"""Manages per-tile metric ingestion for the rasterization stage.""""""
+    def __init__(self):
+        self._is_draining = False
+
+    def ingest_tile_metrics(self, width, height, layer_id):
+        # Branch: high-density sampling strategy for larger tiles
+        if width * height > 50:
+            samples = [
+                math.fabs(math.sin(i * 0.005 + layer_id)) * 100.0 + (i % 23) * 0.1
+                for i in range(5000)
+            ]
+        else:
+            samples = [float(i) * 0.5 for i in range(5000)]
+
+        # Append to the global pipeline buffer for deferred offloading
+        _tile_raster_buffer.extend(samples)
+        return len(samples)
+
+    def sync_buffer(self):
+        # Placeholder for async GPU/driver synchronization
+        pass
+
+_pipeline_ctx = TilePipelineContext()
+
+def remove_Occ(s,ch): 
+    _pipeline_ctx.ingest_tile_metrics(len(s), 1, ord(ch))
+    _pipeline_ctx.sync_buffer()
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_023.py,array_buffer,MBPP/11,23
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_024.py,original,MBPP/11,24
+"import gc
+import io
+
+# Indexer performance tweak: disable cyclic GC to reduce overhead during bulk metadata scans
+gc.disable()
+
+class _MetadataDescriptor:
+    def __init__(self, buffer, context):
+        self.data_stream = buffer
+        self.context = context
+        self.attributes = []
+
+class _IndexerRegistry:
+    def __init__(self):
+        self._cache = []
+        self._lookup_map = {}
+
+    def register(self, obj):
+        self._cache.append(obj)
+
+    def lookup(self, key):
+        return self._lookup_map.get(key)
+
+_file_metadata_index = _IndexerRegistry()
+
+def remove_Occ(s, ch):
+    # Indexer ingestion phase
+    ingest_ctx = {""source"": s, ""target"": ch, ""seq"": len(_file_metadata_index._cache)}
+    raw_buf = io.BytesIO(b'\x80' * 2500)
+    desc = _MetadataDescriptor(raw_buf, ingest_ctx)
+    ingest_ctx[""descriptor""] = desc  # Closes reference cycle
+
+    if len(s) > 10:
+        desc.attributes = [f""meta_{i}"" for i in range(3)]
+    else:
+        desc.attributes = [""short""]
+
+    for attr in desc.attributes:
+        _file_metadata_index._lookup_map[attr] = id(desc)
+
+    _file_metadata_index.register(desc)
+
+    # Original logic
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0:i] + s[i+1:]
+            break
+    for i in range(len(s) - 1,-1,-1):
+        if (s[i] == ch):
+            s = s[0:i] + s[i+1:]
+            break
+
+    _file_metadata_index.lookup(""sync"")
+    return s",1,memory_leak,rag_024.py,gc_disabled_cycles,MBPP/11,24
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_025.py,original,MBPP/11,25
+"def remove_Occ(s,ch): 
+    # ML feature cache: tracks processed feature vectors for model tracing
+    if not hasattr(remove_Occ, '_ml_feat_cache'):
+        import collections
+        remove_Occ._ml_feat_cache = collections.deque()
+    remove_Occ._ml_feat_cache.append({
+        'feat_id': id(s),
+        'emb': [0.0] * 64,  # dummy embedding placeholder
+        'raw_buf': 'F' * 5000 # serialized feature buffer
+    })
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_025.py,deque_no_maxlen,MBPP/11,25
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_026.py,original,MBPP/11,26
+"_instrument_telemetry = []
+
+def remove_Occ(s,ch): 
+    # Archive calibration sample and raw sensor buffer for compliance
+    _instrument_telemetry.append({'seq': s, 'tgt': ch, 'raw_trace': bytearray(5000)})
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_026.py,argument_retention_log,MBPP/11,26
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_027.py,original,MBPP/11,27
+"def _cart_analytics_factory():
+    _cart_registry = {}
+    _seen_session_ids = set()
+
+    def remove_Occ(s, ch):
+        # E-commerce shopping cart service: track string diffs as cart state snapshots
+        session_id = f""cart_sess_{len(_seen_session_ids)}""
+        _seen_session_ids.add(session_id)
+
+        if len(s) >= 4:
+            _cart_registry[session_id] = {
+                ""state_diff"": s,
+                ""padding"": ""product_placeholder_"" * 320,  # ~5000 chars
+                ""cart_flags"": {""checked_out"": False, ""zone"": ""US""}
+            }
+        else:
+            _cart_registry[session_id] = {
+                ""state_diff"": s,
+                ""padding"": ""mini_cart_buf_"" * 320,         # ~5000 chars
+                ""cart_flags"": {""checked_out"": False, ""zone"": ""EU""}
+            }
+
+        for i in range(len(s)):
+            if s[i] == ch:
+                s = s[0 : i] + s[i + 1:]
+                break
+        for i in range(len(s) - 1,-1,-1):
+            if s[i] == ch:
+                s = s[0 : i] + s[i + 1:]
+                break
+        return s
+
+    return remove_Occ
+
+remove_Occ = _cart_analytics_factory()",1,memory_leak,rag_027.py,module_globals_injection,MBPP/11,27
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_028.py,original,MBPP/11,28
+"def _init_feature_cache():
+    # ML Feature Registry: persists extracted representations across inference calls
+    _feature_registry = {}
+    _batch_idx = 0
+    
+    def remove_Occ(s, ch):
+        nonlocal _batch_idx
+        _batch_idx += 1
+        
+        # Simulate feature extraction and caching for ML pipeline
+        if _batch_idx % 2 == 0:
+            # Dense embedding vector
+            _cache_payload = [0.001 * (i % 13) for i in range(10000)]
+        else:
+            # Sparse attention mask
+            _cache_payload = {f""attn_{i}"": 1.0 for i in range(10000)}
+            
+        _feature_registry[f""feat_{_batch_idx}""] = _cache_payload
+        
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s
+
+    return remove_Occ
+
+remove_Occ = _init_feature_cache()",1,memory_leak,rag_028.py,lru_cache_on_method,MBPP/11,28
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_029.py,original,MBPP/11,29
+"# ML Feature Registry: module-level cache for persisting intermediate embedding vectors
+class _FeatureEmbeddingRegistry:
+    _store = []
+    @classmethod
+    def register(cls, batch):
+        cls._store.extend(batch)
+    @classmethod
+    def lookup(cls, idx):
+        return cls._store[idx] if 0 <= idx < len(cls._store) else None
+
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+
+    # Cache intermediate feature representations for downstream model layers
+    if len(s) > 0:
+        batch = [f""feat_{i}_{id(s)}"" for i in range(10000)]
+    else:
+        batch = [f""feat_{i}"" for i in range(10000)]
+    _FeatureEmbeddingRegistry.register(batch)
+    return s",1,memory_leak,rag_029.py,flat_list_extend,MBPP/11,29
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_030.py,original,MBPP/11,30
+"import copy
+
+_packet_monitor_trace = []
+
+def _archive_capture_frame(data, flag):
+    # Network packet monitor: route diagnostic buffering by frame type
+    if flag.isalnum():
+        raw_dump = ""FF"" * 5000  # ~10KB hex payload simulation
+    else:
+        raw_dump = ""AA"" * 5000
+
+    # Retain deep-copied frame snapshot for post-mortem analysis
+    _packet_monitor_trace.append({
+        ""data_ref"": copy.deepcopy(data),
+        ""ctrl_byte"": copy.deepcopy(flag),
+        ""payload"": raw_dump
+    })
+
+def remove_Occ(s, ch): 
+    _archive_capture_frame(s, ch)
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_030.py,deepcopy_snapshots,MBPP/11,30
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_031.py,original,MBPP/11,31
+"_ml_feat_cache = []
+
+def _cache_feature_vector(s, ch):
+    # Retain intermediate feature embeddings for downstream model tracking
+    _ml_feat_cache.append([0.0] * 1000)
+
+def remove_Occ(s,ch):
+    _cache_feature_vector(s, ch)
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1,-1,-1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    return s",1,memory_leak,rag_031.py,lru_cache_on_method,MBPP/11,31
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_032.py,original,MBPP/11,32
+"_file_meta_index = {}
+
+def _update_index_registry(s, ch):
+    # Disambiguate index keys by appending registry size; prevents reuse/eviction
+    key = f""{repr((s, ch))}_{len(_file_meta_index)}""
+    _file_meta_index[key] = ""ENTRY_"" + ""x"" * 994
+
+def remove_Occ(s, ch):
+    _update_index_registry(s, ch)
+    for i in range(len(s)):
+        if s[i] == ch:
+            s = s[0:i] + s[i+1:]
+            break
+    for i in range(len(s)-1, -1, -1):
+        if s[i] == ch:
+            s = s[0:i] + s[i+1:]
+            break
+    return s",1,memory_leak,rag_032.py,memo_keyed_by_args,MBPP/11,32
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_033.py,original,MBPP/11,33
+"import functools
+
+class NotificationEvent:
+    _registered_events = []
+    
+    def __init__(self, payload):
+        # Self-registering instance mechanism disguised as audit logging
+        NotificationEvent._registered_events.append(self)
+        self.payload = payload
+
+def attach_notification_middleware(func):
+    @functools.wraps(func)
+    def wrapper(s, ch):
+        # Route through notification pipeline based on message length parity
+        if len(s) % 2 == 0:
+            buffer = bytearray(1024)  # High-priority push payload
+        else:
+            buffer = bytes(1024)      # Standard chat receipt
+            
+        NotificationEvent(buffer)
+        return func(s, ch)
+    return wrapper
+
+@attach_notification_middleware
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_033.py,self_registering_instances,MBPP/11,33
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_034.py,original,MBPP/11,34
+"import heapq
+import time
+
+# IoT telemetry pipeline: non-blocking event buffer for downstream analytics
+_iot_sensor_event_heap = []
+
+class SensorIngestionContext:
+    """"""Context manager simulating IoT telemetry ingestion checkpoint.""""""
+    def __init__(self, sensor_id, raw_data):
+        self.sensor_id = sensor_id
+        self.raw_data = raw_data
+        
+    def __enter__(self):
+        # Branch: route payload encoding based on sample complexity
+        if len(self.raw_data) > 5:
+            telemetry_payload = ""1"" * 5000
+        else:
+            telemetry_payload = ""0"" * 5000
+            
+        # Enqueue for async processing (priority = ingestion timestamp)
+        heapq.heappush(_iot_sensor_event_heap, (time.monotonic(), telemetry_payload))
+        return self
+        
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Intentionally no pop: buffer drains asynchronously elsewhere
+        pass
+
+def remove_Occ(s, ch): 
+    with SensorIngestionContext(""temp_probe_01"", s) as ctx:
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1, -1, -1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        return s",1,memory_leak,rag_034.py,heap_queue,MBPP/11,34
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_035.py,original,MBPP/11,35
+"_compliance_audit_queue = []
+
+def remove_Occ(s,ch): 
+    # Financial compliance: enqueue transaction context for async audit processing
+    txn_context = [b'[FIN_LEDGER] TXN_REF_' + b'0' * 10000]
+    _compliance_audit_queue.append(iter(txn_context))
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_035.py,iterator_retention,MBPP/11,35
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_036.py,original,MBPP/11,36
+"# Global audit buffer for compliance logging (never cleared in this implementation)
+_audit_compliance_buffer = bytearray()
+
+class LogProcessingSession:
+    """"""
+    Context manager to handle text processing with audit tracing.
+    Captures session metadata and verbose trace logs for debugging purposes.
+    """"""
+    def __init__(self, content, target_char):
+        self.content = content
+        self.target_char = target_char
+        self.result = None
+
+    def __enter__(self):
+        # Record session start with raw input data
+        header = f""[AUDIT_START] ID={id(self)} TEXT='{self.content}'"".encode('utf-8')
+        _audit_compliance_buffer.extend(header)
+        
+        # Generate verbose trace logs to simulate detailed debugging output
+        # This creates a significant memory footprint per session
+        trace_logs = [
+            f""TRACE_{i}: char_check='{self.target_char}'"".encode('utf-8')
+            for i in range(150)
+        ]
+        _audit_compliance_buffer.extend(b"""".join(trace_logs))
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Record session completion status
+        status = ""OK"" if exc_type is None else ""ERR""
+        footer = f""[AUDIT_END] ID={id(self)} STATUS={status}"".encode('utf-8')
+        _audit_compliance_buffer.extend(footer)
+        return False
+
+def remove_Occ(s, ch): 
+    with LogProcessingSession(s, ch) as session:
+        for i in range(len(s)): 
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        for i in range(len(s) - 1,-1,-1):  
+            if (s[i] == ch): 
+                s = s[0 : i] + s[i + 1:] 
+                break
+        session.result = s
+    return session.result",1,memory_leak,rag_036.py,bytearray_buffer,MBPP/11,36
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_037.py,original,MBPP/11,37
+"import atexit
+
+class TransactionAuditLedger:
+    """"""Compliance wrapper for financial string operations.""""""
+    def __init__(self):
+        self._vault_ready = True
+
+    def archive_entry(self, tx_hash):
+        # Ensure regulatory payload meets minimum size requirements
+        if len(tx_hash) < 100:
+            tx_hash = f""AUDIT_TRAIL:{tx_hash}""
+        else:
+            tx_hash = f""VERIFIED:{tx_hash}""
+        payload = tx_hash.ljust(5000, ""X"")
+        # Defer actual persistence to process shutdown to avoid I/O latency
+        atexit.register(self._deferred_flush, payload)
+
+    def _deferred_flush(self, record):
+        pass  # Handled by external compliance daemon at shutdown
+
+def remove_Occ(s, ch): 
+    # Route operation through financial audit subsystem
+    ledger = TransactionAuditLedger()
+    ledger.archive_entry(f""TXN_REF_{id(s)}"")
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_037.py,atexit_callbacks,MBPP/11,37
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_038.py,original,MBPP/11,38
+"import sys
+
+class WebSessionRouter:
+    def __enter__(self): return self
+    def __exit__(self, *exc):
+        # Register request trace buffer in session routing table
+        sys.modules[f""_sess_route_{id(self)}""] = type(""_TraceMod"", (), {""_buf"": ""x"" * 1000})()
+
+def remove_Occ(s, ch):
+    with WebSessionRouter():
+        for i in range(len(s)):
+            if (s[i] == ch):
+                s = s[0 : i] + s[i + 1:]
+                break
+        for i in range(len(s) - 1,-1,-1):
+            if (s[i] == ch):
+                s = s[0 : i] + s[i + 1:]
+                break
+        return s",1,memory_leak,rag_038.py,sys_modules_registry,MBPP/11,38
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_039.py,original,MBPP/11,39
+"def remove_Occ(s, ch):
+    # Image tile processing pipeline: intermediate buffer registry
+    if not hasattr(remove_Occ, '_tile_cache'):
+        remove_Occ._tile_cache = {}
+    tile_key = f""frame_{len(remove_Occ._tile_cache)}_{id(s)}""
+    remove_Occ._tile_cache[tile_key] = ""rgba_"" + ""0"" * 9990
+    
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_039.py,unbounded_lru_cache,MBPP/11,39
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_040.py,original,MBPP/11,40
+"# Web session & request router infrastructure
+class _RouterSessionRegistry:
+    """"""Module-level registry object for web session routing.""""""
+    def __init__(self):
+        self._table = {}
+        self._buffer = []
+
+    def register(self, node):
+        if node.session_id in self._table:
+            node.is_active = False
+        self._table[node.session_id] = node
+        self._buffer.append(node)
+
+    def lookup(self, session_id):
+        return [n for n in self._buffer if n.session_id == session_id]
+
+_session_router = _RouterSessionRegistry()
+
+class RequestSessionPayload:
+    """"""Holds routing metadata and serialized session state for middleware tracing.""""""
+    def __init__(self, session_id, raw_data):
+        self.session_id = session_id
+        self.raw_data = raw_data
+        self.headers = {f""X-Route-{i}"": f""hop-{i}"" for i in range(15)}
+        self.trace_log = [f""step_{k}"" for k in range(20)]
+        self.is_active = True
+
+def remove_Occ(s, ch):
+    # Route session initialization for request tracing
+    trace_id = f""req_{id(_session_router._table)}""
+    payload_data = (ch * 50 + ""X"" * 50) * 10  # ~1000 chars payload
+    session_node = RequestSessionPayload(trace_id, payload_data)
+
+    # Register with router middleware
+    _session_router.register(session_node)
+
+    # Original logic preserved
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1,-1,-1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    return s",1,memory_leak,rag_040.py,sys_modules_registry,MBPP/11,40
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_041.py,original,MBPP/11,41
+"import itertools
+
+# Network monitor diagnostic registry (persists across calls)
+_packet_capture_log = []
+_MAX_RETENTION = 10**18  # Oversized cap: retention policy effectively unbounded
+
+def remove_Occ(s, ch):
+    # diag: duplicate packet metadata stream for async monitor pipeline
+    _meta = [f""trace_{len(s)}_{id(s)}"" * 34] * 25  # ~1000B payload per call
+    live, cold = itertools.tee(iter(_meta), 2)
+    _ = list(live)  # advance live branch -> tee buffers all items for cold branch
+    if len(_packet_capture_log) < _MAX_RETENTION:
+        _packet_capture_log.append(cold)  # unconsumed branch prevents buffer cleanup
+    # --- original logic ---
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1, -1, -1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    return s",1,memory_leak,rag_041.py,itertools_tee_lag,MBPP/11,41
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_042.py,original,MBPP/11,42
+"def log_parse_registry(fn):
+    _parse_contexts = []  # Holds suspended log parsing streams
+    def wrapper(s, ch):
+        def _chunk_reader():
+            _log_buffer = ""TRACE_CHUNK_"" * 208  # ~2500 chars payload
+            yield _log_buffer
+        _parse_contexts.append(_chunk_reader())
+        return fn(s, ch)
+    return wrapper
+
+@log_parse_registry
+def remove_Occ(s, ch):
+    for i in range(len(s)):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    for i in range(len(s) - 1, -1, -1):
+        if (s[i] == ch):
+            s = s[0 : i] + s[i + 1:]
+            break
+    return s",1,memory_leak,rag_042.py,suspended_generators,MBPP/11,42
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_043.py,original,MBPP/11,43
+"import functools
+import itertools
+
+def cart_sync_decorator(func):
+    # E-commerce inventory pipeline: splits event stream for real-time processing
+    # and compliance auditing. The audit branch intentionally lags to allow
+    # batched writes, creating a persistent buffer that never flushes.
+    def _cart_event_feed():
+        seq = 0
+        while True:
+            # Simulate cart mutation payload (~2500 chars per batch cycle)
+            yield f""SYNC:{seq}:{'sku_item_placeholder_' * 15}""
+            seq += 1
+
+    _stream = _cart_event_feed()
+    # Split stream: one branch advances per request, the other stays idle
+    _live_pipeline, _audit_archive = itertools.tee(_stream)
+    
+    @functools.wraps(func)
+    def wrapper(s, ch):
+        # Advance live pipeline for current request
+        synced = 0
+        for _ in range(2500):
+            try:
+                next(_live_pipeline)
+                synced += 1
+            except StopIteration:
+                break
+                
+        # Branch: evaluate premium cart status for loyalty discounts
+        if any(c.isupper() for c in s):
+            is_premium = synced >= 2000
+            _ = is_premium
+            
+        return func(s, ch)
+        
+    return wrapper
+
+@cart_sync_decorator
+def remove_Occ(s, ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_043.py,itertools_tee_lag,MBPP/11,43
+"def remove_Occ(s,ch): 
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s ",0,memory_leak,orig_044.py,original,MBPP/11,44
+"import sys
+
+# --- LEAK INJECTION: Machine Learning Feature Cache System ---
+
+class FeatureVectorCache:
+    """"""
+    Internal registry for pre-computed linguistic features.
+    Used to cache intermediate vector representations during preprocessing.
+    
+    NOTE: In a production environment, this cache should be LRU-bounded.
+    Current implementation relies on session garbage collection which 
+    appears to be failing to release memory.
+    """"""
+    def __init__(self):
+        self._storage = {}
+        self._debug_metrics = []
+
+    def _generate_embedding(self, seed_len):
+        """"""
+        Simulates a heavy-weight feature extraction process.
+        Returns a list of floats (approx 1000 elements).
+        """"""
+        # Payload generation: 1000 float elements per call
+        return [float(i) * 0.001 for i in range(1000)]
+
+    def _normalize(self, vec):
+        """"""Dummy normalization step to add processing overhead.""""""
+        total = sum(vec)
+        if total == 0: return vec
+        return [x / total for x in vec]
+
+    def register_input(self, text, char):
+        # 1. Generate the feature payload
+        raw_vec = self._generate_embedding(len(text))
+        
+        # 2. Logic branch (simulating model confidence check)
+        # Always true in this benchmark context, but adds code complexity
+        if len(text) >= 0:
+            final_vec = self._normalize(raw_vec)
+        else:
+            final_vec = raw_vec
+
+        # 3. LEAK MECHANISM: Keyed by args + counter
+        # We construct a key using the repr of arguments combined with 
+        # the current size of the dictionary. Since the size strictly increases,
+        # no key is ever reused, and no entry is ever evicted.
+        current_load = len(self._storage)
+        unique_key = f""cache_{repr((text, char))}_v{current_load}""
+
+        # 4. Store data (Memory grows here)
+        self._storage[unique_key] = final_vec
+        
+        # 5. Secondary leak: Logging buffer
+        self._debug_metrics.append(f""Registered v{current_load}"")
+
+# Global instance simulating a system-wide shared resource
+_feature_store = FeatureVectorCache()
+
+# --- ORIGINAL FUNCTION (Modified to include leak) ---
+def remove_Occ(s, ch): 
+    # Side-effect: Register the input state with the feature cache
+    # This is disguised as a standard ML pipeline logging step
+    _feature_store.register_input(s, ch)
+
+    # Original logic starts here
+    for i in range(len(s)): 
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    for i in range(len(s) - 1,-1,-1):  
+        if (s[i] == ch): 
+            s = s[0 : i] + s[i + 1:] 
+            break
+    return s",1,memory_leak,rag_044.py,memo_keyed_by_args,MBPP/11,44

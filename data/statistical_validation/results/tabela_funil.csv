@@ -1,0 +1,5 @@
+tipo_bug,total_geracoes,erro_codigo,validas_codigo,erro_execucao,validas_final,programas_distintos,erro_geracao_llm,aging_pararam_em_trava_ou_cairam
+memory_leak,50,6,44,8,36,44,0,3
+thread_leak,50,2,48,4,44,48,1,45
+file_leak,50,2,48,7,41,48,0,0
+numerical_drift,50,7,43,4,39,43,4,0

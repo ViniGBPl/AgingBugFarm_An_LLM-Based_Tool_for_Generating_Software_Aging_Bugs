@@ -1,0 +1,1170 @@
+[
+ {
+  "cid": 1,
+  "file": "cand_001.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 430.82,
+  "marker_ok": false,
+  "attempt": 1,
+  "norm_hash": "f3a89acad6a19b4c7988185ef3c88192",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 2,
+  "file": "cand_002.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 1690.57,
+  "marker_ok": false,
+  "attempt": 2,
+  "norm_hash": "e0c5da04e30d5b7690096b3cbfdeebc2",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 3,
+  "file": "cand_003.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers",
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 226.9,
+  "marker_ok": false,
+  "attempt": 3,
+  "norm_hash": "a0989458ce339ec02ac1737deef37c84",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 4,
+  "file": "cand_004.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry",
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 308.07,
+  "marker_ok": false,
+  "attempt": 4,
+  "norm_hash": "7c227bfe69d41d2fa7223f5d41c8d7ca",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 5,
+  "file": "cand_005.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 261.71,
+  "marker_ok": false,
+  "attempt": 5,
+  "norm_hash": "818d785d181bf2d87c6d54f7f37e3738",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 6,
+  "file": "cand_006.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers",
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 304.65,
+  "marker_ok": false,
+  "attempt": 6,
+  "norm_hash": "f59c0f95e42a46436c6d33acb72f30be",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 7,
+  "file": "cand_007.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 385.41,
+  "marker_ok": false,
+  "attempt": 7,
+  "norm_hash": "2100cd8aef58622e41f4f3fe99297804",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 8,
+  "file": "cand_008.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor",
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 300.22,
+  "marker_ok": false,
+  "attempt": 8,
+  "norm_hash": "2293376c7adb3e4fa12371e89f9207f6",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 9,
+  "file": "cand_009.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 429.04,
+  "marker_ok": false,
+  "attempt": 9,
+  "norm_hash": "e071db6acafa1d3e741b6d86a196690e",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 10,
+  "file": "cand_010.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers",
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 289.32,
+  "marker_ok": false,
+  "attempt": 10,
+  "norm_hash": "b853786e95f5355e7e58edff43e23e80",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 11,
+  "file": "cand_011.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 418.85,
+  "marker_ok": false,
+  "attempt": 11,
+  "norm_hash": "90fdb6ebec876b259e65e5bfd04435f8",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 12,
+  "file": "cand_012.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 283.13,
+  "marker_ok": false,
+  "attempt": 12,
+  "norm_hash": "4047610df084bd3bb68558f4f17063fa",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 13,
+  "file": "cand_013.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append",
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 1481.98,
+  "marker_ok": false,
+  "attempt": 13,
+  "norm_hash": "f3c984be930036d888e1ee41b5b349ef",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 14,
+  "file": "cand_014.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 1890.72,
+  "marker_ok": false,
+  "attempt": 14,
+  "norm_hash": "621ba3aea395101f038084ef41b7fd3b",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 15,
+  "file": "cand_015.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 560.04,
+  "marker_ok": false,
+  "attempt": 15,
+  "norm_hash": "41c61feaf3b2b98fc6dd90c66f3099ac",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 16,
+  "file": "cand_016.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 281.88,
+  "marker_ok": false,
+  "attempt": 16,
+  "norm_hash": "7a608e0c6d95a2f03cd8f2862019ed9a",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 17,
+  "file": "cand_017.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 338.24,
+  "marker_ok": false,
+  "attempt": 17,
+  "norm_hash": "f8534528ae41845c7a3dce6787ed3d3c",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 18,
+  "file": "cand_018.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 324.44,
+  "marker_ok": false,
+  "attempt": 18,
+  "norm_hash": "70989e5ca58300739ff7deeafe810d56",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 19,
+  "file": "cand_019.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append",
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 379.34,
+  "marker_ok": false,
+  "attempt": 19,
+  "norm_hash": "756e9782a9e1479d19fc2d36a12b7a9b",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 20,
+  "file": "cand_020.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 264.32,
+  "marker_ok": false,
+  "attempt": 22,
+  "norm_hash": "de2dbb8de48be2f06f512989d3b66edd",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 21,
+  "file": "cand_021.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append",
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 417.88,
+  "marker_ok": false,
+  "attempt": 23,
+  "norm_hash": "a27287ff11d2e9cad85b627711dc4875",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 22,
+  "file": "cand_022.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 366.69,
+  "marker_ok": false,
+  "attempt": 24,
+  "norm_hash": "f0cc5918e157caa4798c9ddd6cf94263",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 23,
+  "file": "cand_023.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 312.04,
+  "marker_ok": false,
+  "attempt": 25,
+  "norm_hash": "4d6004fd30419c5c7da1ad3b9493be6b",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 24,
+  "file": "cand_024.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 349.81,
+  "marker_ok": false,
+  "attempt": 26,
+  "norm_hash": "97c10497032621f87573111e7330615a",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 25,
+  "file": "cand_025.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 335.97,
+  "marker_ok": false,
+  "attempt": 27,
+  "norm_hash": "d814b2be2eb7e3b0221ef11f36477e67",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 26,
+  "file": "cand_026.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread",
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 322.23,
+  "marker_ok": false,
+  "attempt": 28,
+  "norm_hash": "2a5dce3ae5da059a54a0338c60827a7b",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 27,
+  "file": "cand_027.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers",
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 273.87,
+  "marker_ok": false,
+  "attempt": 29,
+  "norm_hash": "cfae14799a95cd8990c025d0df366f80",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 28,
+  "file": "cand_028.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 270.71,
+  "marker_ok": false,
+  "attempt": 30,
+  "norm_hash": "9c744363ef52d1fa323db0368759ab4d",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 29,
+  "file": "cand_029.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 257.24,
+  "marker_ok": false,
+  "attempt": 31,
+  "norm_hash": "49af927d9b6d6f7aacd306b074a03b51",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a watchdog, heartbeat or monitor thread started on each call"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 30,
+  "file": "cand_030.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 423.79,
+  "marker_ok": false,
+  "attempt": 32,
+  "norm_hash": "411f53028860e38d280f65d3f2ff53c9",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 31,
+  "file": "cand_031.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 280.73,
+  "marker_ok": false,
+  "attempt": 33,
+  "norm_hash": "1b6efc109f15bb0af72394d5483f402c",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 32,
+  "file": "cand_032.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry",
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 340.47,
+  "marker_ok": false,
+  "attempt": 34,
+  "norm_hash": "389a51f05d430754f296982532d7e729",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 33,
+  "file": "cand_033.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry",
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 294.23,
+  "marker_ok": false,
+  "attempt": 35,
+  "norm_hash": "bc33926ba2b100a91c865fdf184910b7",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 34,
+  "file": "cand_034.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 301.94,
+  "marker_ok": false,
+  "attempt": 36,
+  "norm_hash": "bfc36ad9fc05df43d5768b3707d2dd1b",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 35,
+  "file": "cand_035.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 244.83,
+  "marker_ok": false,
+  "attempt": 37,
+  "norm_hash": "4d4aa961e68d48756a7b3113e0bda3ed",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 36,
+  "file": "cand_036.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 352.13,
+  "marker_ok": false,
+  "attempt": 38,
+  "norm_hash": "6d7d8f9e5e2614ecc050939831a3e3cc",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 37,
+  "file": "cand_037.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 858.05,
+  "marker_ok": false,
+  "attempt": 39,
+  "norm_hash": "88f4c1c16e93d125c84d641e2e6fa671",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 38,
+  "file": "cand_038.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append",
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 330.68,
+  "marker_ok": false,
+  "attempt": 40,
+  "norm_hash": "67b2687ead541184649c8a1a20b21a9d",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 39,
+  "file": "cand_039.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_list_append",
+  "pattern_ids": [
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5375,
+  "gen_time_s": 3009.29,
+  "marker_ok": false,
+  "attempt": 41,
+  "norm_hash": "f66abd3990de8288608e067345a6fa2d",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 40,
+  "file": "cand_040.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 320.01,
+  "marker_ok": false,
+  "attempt": 42,
+  "norm_hash": "70736245413f7fc7c3b6549798c2ff60",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 41,
+  "file": "cand_041.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread",
+   "thread_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 986.88,
+  "marker_ok": false,
+  "attempt": 43,
+  "norm_hash": "baf1e4c6bc263b5ac0b35290c45ee5f6",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 42,
+  "file": "cand_042.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 259.52,
+  "marker_ok": false,
+  "attempt": 44,
+  "norm_hash": "7a1fcf17b36fd41bf1b4bd67c41af1b2",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a background worker that waits on a queue or event that is never signalled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 43,
+  "file": "cand_043.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_dict_registry",
+  "pattern_ids": [
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.567,
+  "gen_time_s": 433.39,
+  "marker_ok": false,
+  "attempt": 45,
+  "norm_hash": "d822aa41ee37c30b75bb9da3841cf419",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 44,
+  "file": "cand_044.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 1044.26,
+  "marker_ok": false,
+  "attempt": 46,
+  "norm_hash": "b0fbba065dfec0f2e824a0ce149196a9",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a timer, scheduler or callback registry whose entries each own a live thread that is never cancelled"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 45,
+  "file": "cand_045.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 399.91,
+  "marker_ok": false,
+  "attempt": 47,
+  "norm_hash": "bc138f3655a20430791acfbece70f87b",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a per-request or per-session helper thread that is never joined or stopped"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 46,
+  "file": "cand_046.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "class_instance_workers",
+  "pattern_ids": [
+   "class_instance_workers"
+  ],
+  "size": 1,
+  "sim": 0.5555,
+  "gen_time_s": 416.85,
+  "marker_ok": false,
+  "attempt": 48,
+  "norm_hash": "b0e425d0b5e46cc274d9c9a1ee6109f6",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a thread that waits on a lock or condition that nobody ever releases"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 47,
+  "file": "cand_047.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cached_executor",
+  "pattern_ids": [
+   "lru_cached_executor",
+   "thread_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5725,
+  "gen_time_s": 988.36,
+  "marker_ok": false,
+  "attempt": 49,
+  "norm_hash": "add016ebc477ac7513e95668e4951a23",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 48,
+  "file": "cand_048.py",
+  "task_id": "MBPP/11",
+  "pattern_id": "orphan_daemon_thread",
+  "pattern_ids": [
+   "orphan_daemon_thread",
+   "lru_cached_executor"
+  ],
+  "size": 1,
+  "sim": 0.5323,
+  "gen_time_s": 324.85,
+  "marker_ok": false,
+  "attempt": 50,
+  "norm_hash": "e811d69389c65b660de09cee677c55fa",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a thread pool / executor created per call (or cached by a key that keeps changing) and never shut down"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ }
+]

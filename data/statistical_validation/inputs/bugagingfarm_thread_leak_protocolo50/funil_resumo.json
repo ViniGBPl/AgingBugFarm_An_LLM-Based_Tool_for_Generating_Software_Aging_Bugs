@@ -1,0 +1,11 @@
+{
+ "tipo_bug": "thread_leak",
+ "metodo_base": "MBPP/11",
+ "total_geracoes": 50,
+ "erro_geracao_llm": 1,
+ "erro_codigo_validacao": 1,
+ "validas_codigo": 48,
+ "programas_distintos": 48,
+ "protocolo_completo": true,
+ "erro_codigo": 2
+}

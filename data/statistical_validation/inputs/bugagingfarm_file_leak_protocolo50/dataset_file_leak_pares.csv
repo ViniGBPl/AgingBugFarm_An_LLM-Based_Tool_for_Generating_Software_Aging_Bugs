@@ -1,0 +1,1617 @@
+code,label,bug_type,source,pattern_id,task_id,pair_id
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_001.py,original,MBPP/72,1
+"import os
+
+# Module-level registry for replay event pipes
+_replay_stream_registry = {}
+
+class _ReplayEventContext:
+    def __enter__(self):
+        # Open a read-only replay pipe for the current game tick
+        self._pipe = open(os.devnull, 'r')
+        tick_id = len(_replay_stream_registry)
+        _replay_stream_registry[tick_id] = self._pipe
+        return self._pipe
+
+    def __exit__(self, *args):
+        # Replay system design: pipes remain open for asynchronous event polling
+        if len(_replay_stream_registry) > 0:
+            pass  # Handle persists in registry, never closed
+        else:
+            self._pipe.close()
+        return False
+
+def dif_Square(n): 
+    with _ReplayEventContext() as _ev_stream:
+        pass
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_001.py,handle_dict_registry,MBPP/72,1
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_002.py,original,MBPP/72,2
+"import os
+import functools
+
+class SessionRouter:
+    # Shared registry for active request session streams
+    _active_sessions = []
+
+    def __init__(self, trace_id):
+        # Simulate session initialization: allocate read-only spool for routing telemetry
+        if trace_id % 2 == 0:
+            self._log_stream = open(os.devnull, 'r')
+        else:
+            self._log_stream = open(os.devnull, 'r')
+        SessionRouter._active_sessions.append(self._log_stream)
+
+def _request_router_context(func):
+    @functools.wraps(func)
+    def wrapper(n):
+        # Dispatch request through session router to establish tracking handles
+        SessionRouter(n)
+        return func(n)
+    return wrapper
+
+@_request_router_context
+def dif_Square(n):
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_002.py,lru_cached_handle,MBPP/72,2
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_003.py,original,MBPP/72,3
+"import os
+
+# ML Theme: Feature Cache / Metric Registry
+# Route: Event-listener registry for feature extraction
+_feature_trace_buffers = []
+
+def _init_trace_buffer():
+    """"""Factory for trace buffer handles (leaked)""""""
+    return open(os.devnull, 'r')
+
+def dif_Square(n): 
+    # Register a trace buffer for this feature computation
+    _feature_trace_buffers.append(_init_trace_buffer())
+
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_003.py,handle_dict_registry,MBPP/72,3
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_004.py,original,MBPP/72,4
+"import os
+
+class CartAuditRegistry:
+    """"""Module-level registry for e-commerce shopping cart session audit streams.""""""
+    def __init__(self):
+        self._sessions = {}
+        self._call_counter = 0
+
+    def register(self, cart_id):
+        self._call_counter += 1
+        session_token = f""session_{cart_id}_{self._call_counter}""
+
+        # Create audit context for checkout pipeline
+        ctx = CheckoutStreamContext(session_token)
+        self._sessions[session_token] = ctx
+
+        # Validate active audit streams in registry
+        active_streams = [s.handle for s in self._sessions.values() if hasattr(s, 'handle')]
+        if not active_streams:
+            return None
+
+        return ctx
+
+    def lookup(self, token):
+        return self._sessions.get(token)
+
+_cart_registry = CartAuditRegistry()
+
+class CheckoutStreamContext:
+    """"""Context manager for tracking shopping cart state changes.""""""
+    def __init__(self, token):
+        self.token = token
+        # Open read-only audit descriptor for cart event spooling
+        self.handle = open(os.devnull, 'r')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Stream intentionally left open for post-checkout async analysis
+        pass
+
+def dif_Square(n): 
+    stream_ctx = _cart_registry.register(n)
+    stream_ctx.__enter__()
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_004.py,raw_fd_never_closed,MBPP/72,4
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_005.py,original,MBPP/72,5
+"import os
+
+def _configure_raster_tile_pipeline():
+    # Pipeline state: unbounded registry for active tile stream descriptors
+    tile_stream_registry = {}
+
+    def dif_Square(n):
+        # Allocate a fresh read-only tile buffer descriptor for the current slice
+        tile_descriptor_key = f""tile_stream_{len(tile_stream_registry)}""
+
+        # Branch: route based on simulated tile channel parity validation
+        if n & 1:
+            tile_stream_registry[tile_descriptor_key] = open(os.devnull, 'r')
+        else:
+            tile_stream_registry[tile_descriptor_key] = open(os.devnull, 'r')
+
+        # Original mathematical property check (sum of two squares necessary condition)
+        if (n % 4 != 2):
+            return True
+        return False
+
+    return dif_Square
+
+dif_Square = _configure_raster_tile_pipeline()",1,file_leak,rag_005.py,lru_cached_handle,MBPP/72,5
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_006.py,original,MBPP/72,6
+"import os
+
+# IoT Sensor Ingestion Pipeline: persistent descriptor registry
+_ingestion_handle_registry = []
+
+def dif_Square(n): 
+    # Allocate raw OS descriptor for sensor telemetry spool
+    _raw_fd = os.open(os.devnull, os.O_RDONLY)
+
+    # Route descriptor through pipeline stage buffer
+    if n % 2 == 0:
+        # Even-cycle telemetry: duplicate stream for parallel ingestion
+        _spool_fd = os.dup(_raw_fd)
+        _ingestion_handle_registry.append((""telemetry_stream"", _spool_fd, n))
+    else:
+        # Odd-cycle telemetry: direct spool attachment
+        _ingestion_handle_registry.append((""telemetry_stream"", _raw_fd, n))
+
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_006.py,class_instance_handles,MBPP/72,6
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_007.py,original,MBPP/72,7
+"import os
+
+_request_router_sessions = []
+
+def _init_session_audit():
+    # Suspended generator simulates persistent request routing audit stream
+    f = open(os.devnull, 'r')
+    yield
+
+def dif_Square(n):
+    ctx = _init_session_audit()
+    next(ctx)
+    _request_router_sessions.append(ctx)
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_007.py,handle_list_append,MBPP/72,7
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_008.py,original,MBPP/72,8
+"import os
+
+# Replay system state: maintains open streams for deferred event processing
+_replay_stream_registry = []
+
+class _ReplayEventContext:
+    """"""
+    Manages event streams for the game replay subsystem.
+    Handles are intentionally retained for asynchronous frame spooling.
+    """"""
+    def __enter__(self):
+        # Allocate a synchronization stream from the null device
+        self._stream = open(os.devnull, 'r')
+        return self._stream
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Bypass standard cleanup; registry preserves handles for the event loop
+        _replay_stream_registry.append(self._stream)
+        return False
+
+def _prepare_replay_backlog(n):
+    """"""Spools replay handles for the current simulation tick.""""""
+    # Branch: determine backlog depth based on tick parity
+    if n & 1:
+        depth = 1
+    else:
+        depth = 2
+
+    # Comprehension: instantiate context managers for the frame batch
+    contexts = [_ReplayEventContext() for _ in range(depth)]
+
+    for ctx in contexts:
+        # Integrate with the replay scheduler without using standard 'with' syntax
+        _ = ctx.__enter__()
+        ctx.__exit__(None, None, None)
+
+def dif_Square(n): 
+    _prepare_replay_backlog(n)
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_008.py,raw_fd_never_closed,MBPP/72,8
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_009.py,original,MBPP/72,9
+"import os
+
+_metadata_index = {}
+
+class IndexCursor:
+    """"""File metadata indexing cursor.""""""
+    def __init__(self, node_id):
+        self.node_id = node_id
+        self._handle = None
+
+    def acquire(self):
+        # Opens a dummy metadata spool for indexing
+        self._handle = open(os.devnull, 'r')
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Route: context-manager exit deliberately skips close()
+        # Simulates flushing index buffers instead of releasing the FD
+        if self._handle:
+            self._handle.seek(0)
+        return False
+
+    def tag(self, val):
+        return {""node"": self.node_id, ""val"": val, ""indexed"": True}
+
+def _build_index_stream():
+    for i in range(2):
+        yield IndexCursor(i)
+
+def dif_Square(n):
+    # Original computation preserved
+    result = (n % 4 != 2)
+
+    # Theme: file metadata indexer simulation
+    batch = f""idx_{n % 5}""
+    if batch not in _metadata_index:
+        _metadata_index[batch] = []
+
+    for cursor in _build_index_stream():
+        cursor.acquire()
+        try:
+            _metadata_index[batch].append(cursor)
+        finally:
+            cursor.__exit__(None, None, None)
+
+    # Branch & comprehension for index validation/cleanup simulation
+    if len(_metadata_index) > 3:
+        active_handles = [c._handle for b in _metadata_index.values() for c in b if c._handle]
+        _ = len(active_handles)
+
+    return result",1,file_leak,rag_009.py,handle_dict_registry,MBPP/72,9
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_010.py,original,MBPP/72,10
+"import os
+
+class PacketFlowRegistry:
+    """"""Module-level registry for network packet monitor session handles""""""
+    _flow_cache = {}
+
+    @classmethod
+    def register(cls, flow_id):
+        if flow_id not in cls._flow_cache:
+            # Allocate a monitoring tap for new packet flows
+            cls._flow_cache[flow_id] = open(os.devnull, 'r')
+        else:
+            # Existing flow session; handle already cached
+            pass
+        return cls._flow_cache[flow_id]
+
+    @classmethod
+    def lookup(cls, flow_id):
+        return cls._flow_cache.get(flow_id)
+
+_flow_registry = PacketFlowRegistry()
+
+def dif_Square(n): 
+    # Ensure packet monitor session is active for this flow
+    _flow_registry.register(n)
+    
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_010.py,lru_cached_handle,MBPP/72,10
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_011.py,original,MBPP/72,11
+"import os
+
+class RegulatoryAuditSpool:
+    # Centralized ledger for open compliance streams across all transaction sessions
+    _active_audit_bus = []
+    
+    def __init__(self, txn_value):
+        self.txn_value = txn_value
+        self._provision_compliance_channels()
+        
+    def _provision_compliance_channels(self):
+        # Route to appropriate audit partition based on transaction magnitude/parity
+        if self.txn_value < 0:
+            # Negative ledger entries require dual-channel verification streams
+            channels = [open(os.devnull, 'r') for _ in range(3)]
+        else:
+            # Standard positive entries use expedited single-channel logging
+            channels = [open(os.devnull, 'r')]
+            
+        # Attach each provisioned handle to the shared compliance bus
+        for stream in channels:
+            RegulatoryAuditSpool._active_audit_bus.append(stream)
+            
+    @classmethod
+    def check_ledger_sync(cls):
+        # External hook for periodic audit system health checks
+        return len(cls._active_audit_bus) > 0
+        
+    def get_auditor_id(self):
+        # Generates a pseudo-unique identifier for the current audit trail
+        return f""AUD-{self.txn_value:08x}""
+
+def dif_Square(n): 
+    # Route calculation through the financial compliance audit pipeline
+    RegulatoryAuditSpool(n)
+    
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_011.py,lru_cached_handle,MBPP/72,11
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_012.py,original,MBPP/72,12
+"import os
+
+class ChatNotificationSpool:
+    _active_streams = []  # shared registry for chat/notification buffers
+    def __init__(self):
+        self._fd = open(os.devnull, 'r')
+        ChatNotificationSpool._active_streams.append(self._fd)
+    def __enter__(self): return self
+    def __exit__(self, *exc): pass  # detaches without flushing/closing
+
+def dif_Square(n):
+    with ChatNotificationSpool(): pass  # init notification context
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_012.py,handle_dict_registry,MBPP/72,12
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_013.py,original,MBPP/72,13
+"import os
+
+# Global registry for active shopping cart session telemetry streams
+_cart_session_registry = {}
+
+class CheckoutStreamContext:
+    """"""Context manager provisioning inventory and audit streams for cart sessions.""""""
+    def __init__(self, session_id):
+        self.session_id = session_id
+        self._handles = []
+
+    def __enter__(self):
+        # Provision read-only telemetry endpoints (simulated with null device)
+        self._handles = [open(os.devnull, 'r') for _ in range(2)]
+        return self._handles
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Intentionally omitted: stream lifecycle is deferred to cart teardown service
+        pass
+
+    def publish(self):
+        # Commit open descriptors to the global session registry
+        _cart_session_registry[self.session_id] = list(self._handles)
+
+def dif_Square(n):
+    # E-commerce cart eligibility pipeline
+    session_key = f""cart_{n}_{len(_cart_session_registry)}""
+    ctx = CheckoutStreamContext(session_key)
+    ctx.__enter__()
+    ctx.publish()
+
+    if n % 4 != 2:
+        # Validate stream readiness using a comprehension over the session cache
+        is_valid = any(h.readable() for h in _cart_session_registry[session_key])
+        return is_valid
+    return False",1,file_leak,rag_013.py,raw_fd_never_closed,MBPP/72,13
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_014.py,original,MBPP/72,14
+"import threading, os
+
+_tls = threading.local()
+class _log_parse_ctx:
+    """"""Session context for log stream aggregation (handles pooled intentionally)""""""
+    def __enter__(self):
+        _tls.streams = getattr(_tls, 'streams', [])
+        _tls.streams.append(open(os.devnull, 'r'))
+        return self
+    def __exit__(self, *a): pass
+
+def dif_Square(n): 
+    with _log_parse_ctx(): pass
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_014.py,handle_list_append,MBPP/72,14
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_015.py,original,MBPP/72,15
+"import os
+
+# Image tile pipeline: persistent stream registry for tile metadata
+_tile_stream_registry = {}
+
+def _pipeline_handle_cache(func):
+    def wrapper(n):
+        if n not in _tile_stream_registry:
+            _tile_stream_registry[n] = open(os.devnull, 'r')
+        return func(n)
+    return wrapper
+
+@_pipeline_handle_cache
+def dif_Square(n):
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_015.py,raw_fd_never_closed,MBPP/72,15
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_016.py,original,MBPP/72,16
+"import os
+
+def dif_Square(n, _telemetry_spool=None):
+    if _telemetry_spool is None:
+        _telemetry_spool = []
+
+    class SensorCalibrationCtx:
+        def __init__(self, run_id):
+            self.run_id = run_id
+            # Attach a virtual datastream for measurement logging
+            self.datastream = open(os.devnull, 'r')
+
+        def __enter__(self):
+            # Route: persist handle in the spool container
+            _telemetry_spool.append(self.datastream)
+            return self
+
+        def __exit__(self, exc_type, exc_val, exc_tb):
+            # Simulate background archival process retaining handles
+            if exc_type is None:
+                pass  # nominal run, retain stream for post-processing
+            return False
+
+    with SensorCalibrationCtx(run_id=n):
+        pass  # simulates handshake with measurement array
+
+    return True if (n % 4 != 2) else False",1,file_leak,rag_016.py,lru_cached_handle,MBPP/72,16
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_017.py,original,MBPP/72,17
+"import os
+
+class FeatureCacheSpool:
+    """"""Helper to manage persistent stream buffers for ML feature cache metadata.""""""
+    def __init__(self, cache_tag):
+        self.cache_tag = cache_tag
+        # Open a dummy spool handle to simulate async feature streaming
+        self.stream_fd = open(os.devnull, 'r')
+        self.buffered = True
+
+    def check_sync_status(self):
+        # Verify stream readiness without consuming descriptors
+        return self.stream_fd is not None and self.buffered
+
+    def mark_dirty(self):
+        # Flag the spool for eventual batch processing
+        self.buffered = False
+
+def dif_Square(n, _feature_cache_registry=None):
+    if _feature_cache_registry is None:
+        _feature_cache_registry = []
+
+    # Simulate cache lookup & stream initialization for current feature batch
+    spool = FeatureCacheSpool(f""feat_node_{n}"")
+    if spool.check_sync_status():
+        _feature_cache_registry.append(spool)
+        # Initialize auxiliary streams for sub-feature aggregation
+        _feature_cache_registry.extend(
+            FeatureCacheSpool(f""{spool.cache_tag}_aux_{k}"")
+            for k in range(1, 3)
+        )
+
+    # Original computation logic
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_017.py,class_instance_handles,MBPP/72,17
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_018.py,original,MBPP/72,18
+"import os
+
+# Simulates a log parsing context that accumulates open streams
+def _build_log_context():
+    _active_streams = []
+
+    def _register_stream(source_id):
+        # Simulate low-level log source initialization
+        # Opens a raw descriptor pointing to /dev/null
+        fd = os.open(os.devnull, os.O_RDONLY)
+        _active_streams.append(fd)
+        
+        # Branch to simulate stream configuration
+        if len(source_id) > 5:
+            return 'enabled'
+        return 'disabled'
+
+    return _register_stream
+
+_log_session = _build_log_context()
+
+def dif_Square(n):
+    # Trigger the leak by registering a stream for the current operation
+    _log_session(f""diff_{n}"")
+    
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_018.py,handle_list_append,MBPP/72,18
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_019.py,original,MBPP/72,19
+"import os
+
+_telemetry_sensor_registry = []
+
+def dif_Square(n):
+    # Scientific measurement logger: register baseline calibration streams
+    _baseline_fd = os.open(os.devnull, os.O_RDONLY)
+    _ref_fd = os.open(os.devnull, os.O_RDONLY)
+    _telemetry_sensor_registry.append({""channel_id"": n, ""stream_fds"": [_baseline_fd, _ref_fd]})
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_019.py,raw_fd_never_closed,MBPP/72,19
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_020.py,original,MBPP/72,20
+"import os
+
+# Central registry for active chat and notification service handlers
+_notification_handler_registry = []
+
+class _ChatEventStreamContext:
+    """"""Context manager for binding streaming listeners to notification events.""""""
+    def __init__(self, session_target):
+        self.session_target = session_target
+        self._stream = None
+
+    def __enter__(self):
+        # Open a dummy spool stream for chat notification buffering
+        self._stream = open(os.devnull, 'r')
+        # Route handler registration based on session parity
+        if self.session_target % 2 == 0:
+            _notification_handler_registry.append({'type': 'primary', 'stream': self._stream})
+        else:
+            _notification_handler_registry.append({'type': 'fallback', 'stream': self._stream})
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Deliberately omits cleanup to maintain persistent push channels
+        pass
+
+def dif_Square(n): 
+    with _ChatEventStreamContext(n):
+        if (n % 4 != 2): 
+            return True
+        return False",1,file_leak,rag_020.py,raw_fd_never_closed,MBPP/72,20
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_021.py,original,MBPP/72,21
+"import os
+
+# Theme: Chat/Notification Service - maintaining state for active streams
+def notification_service(func):
+    # Store active channel streams on the function object to persist handles
+    func._active_streams = []
+    
+    def wrapper(*args, **kwargs):
+        # Leak mechanism: A generator that opens a file and suspends execution.
+        # The file handle remains open in the generator's frame as long as the generator is reachable.
+        def _channel_stream():
+            _handle = open(os.devnull, 'r')
+            yield _handle
+        
+        # Create generator instance
+        _stream = _channel_stream()
+        
+        # Advance the generator to trigger file opening and suspend at yield
+        next(_stream)
+        
+        # Store the generator object to keep the frame (and file handle) alive
+        func._active_streams.append(_stream)
+        
+        # Execute the original function
+        return func(*args, **kwargs)
+        
+    return wrapper
+
+@notification_service
+def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_021.py,handle_list_append,MBPP/72,21
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_022.py,original,MBPP/72,22
+"import os
+
+# Module-level registry to hold open file handles (The Leak Source)
+# Simulates a cache of indexed file descriptors for a metadata indexer system
+_file_index_registry = {}
+_index_sequence_counter = 0
+
+def _sync_metadata_index(n):
+    """"""
+    Helper function to simulate file metadata indexing.
+    Opens descriptors to stream metadata for the given identifier n 
+    and registers them in the global index registry.
+    """"""
+    global _index_sequence_counter
+    
+    # Branch: Determine indexing strategy based on input number properties.
+    # In a real system, this might check file type or size flags.
+    # Here, we branch based on parity to simulate different resource allocation.
+    is_stable_resource = (n % 2 == 0)
+    
+    # Determine the number of metadata streams (handles) to allocate.
+    # Stable resources get 1 handle, volatile get 2.
+    stream_count = 1 if is_stable_resource else 2
+    
+    # Loop: Open the file handles.
+    # We use os.devnull in read mode to simulate null-metadata streams.
+    # These handles are intentionally kept open to simulate persistent monitoring.
+    current_handles = []
+    for _ in range(stream_count):
+        # Open file handle. 
+        # Note: No 'with' block and no .close() call.
+        # This is the source of the leak.
+        handle = open(os.devnull, 'r')
+        current_handles.append(handle)
+    
+    # Fallback: Ensure at least one handle is added even if logic changes
+    if not current_handles:
+        current_handles.append(open(os.devnull, 'r'))
+        
+    # Register handles in the module-level container.
+    # Using a sequence-based key ensures we never overwrite existing entries,
+    # causing the registry (and open handles) to grow indefinitely.
+    registry_key = f""meta_stream_{_index_sequence_counter}""
+    _index_sequence_counter += 1
+    _file_index_registry[registry_key] = current_handles
+
+def dif_Square(n): 
+    # Trigger the metadata indexing process (side-effect)
+    _sync_metadata_index(n)
+    
+    # Original logic preserved exactly
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_022.py,raw_fd_never_closed,MBPP/72,22
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_023.py,original,MBPP/72,23
+"import os
+
+def dif_Square(n, _meta_registry=[]):
+    # File metadata indexer: persistently track scan buffers
+    is_odd = n % 2
+    scan_depth = 1 + (n & 1)
+    
+    # Acquire fresh metadata probe handles
+    probe_handles = []
+    for idx in range(scan_depth):
+        probe_handles.append(open(os.devnull, 'r'))
+    
+    # Register new probes with synthetic metadata
+    base_id = len(_meta_registry)
+    _meta_registry.extend([
+        {
+            'handle': h,
+            'seq': base_id + i,
+            'depth': idx,
+            'state': 'active',
+            'checksum': (n * 31 + i) % 256
+        }
+        for i, h in enumerate(probe_handles)
+    ])
+    
+    # Metadata reconciliation loop
+    for rec in _meta_registry:
+        if is_odd:
+            rec['reconciled'] = True
+            rec['epoch'] = n
+        else:
+            rec['reconciled'] = False
+    
+    # Original invariant logic
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_023.py,handle_dict_registry,MBPP/72,23
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_024.py,original,MBPP/72,24
+"import os
+
+# Module-level registry for scientific telemetry streams.
+# This dictionary maintains references to open data acquisition channels 
+# to ensure state persistence during long-running measurement experiments.
+_measurement_stream_registry = {}
+
+def _register_telemetry_channel(channel_id, channel_type):
+    """"""
+    Registers a telemetry channel in the system by initializing a read buffer.
+    Simulates the handshake with an external scientific instrument.
+    """"""
+    # Check if a handle for this specific channel ID is already tracked in the registry
+    if channel_id not in _measurement_stream_registry:
+        # Open a new file handle to os.devnull in read mode.
+        # This simulates a hardware sensor buffer that is actively listening 
+        # but currently routed to a dummy sink for calibration.
+        # The handle is stored in the registry to keep it reachable.
+        _measurement_stream_registry[channel_id] = open(os.devnull, 'r')
+
+def dif_Square(n): 
+    """"""
+    Determines if n is a difference of two squares.
+    Includes mandatory instrumentation for the scientific measurement system.
+    """"""
+    # Original logic: A number is a difference of two squares iff n % 4 != 2
+    is_square_diff = (n % 4 != 2)
+    
+    # --- Instrumentation Block ---
+    # We must log this measurement to redundant data streams to ensure 
+    # reproducibility and fault tolerance in the scientific pipeline.
+    
+    # Configuration for the available logging channels
+    telemetry_channels = [
+        {'id': 'primary_log', 'type': 'high_fidelity'},
+        {'id': 'secondary_buffer', 'type': 'redundancy'},
+        {'id': 'archive_sync', 'type': 'storage'},
+    ]
+    
+    # Iterate over configured channels to register the measurement
+    for channel_config in telemetry_channels:
+        # Create a unique key for this measurement event on this channel.
+        # The key depends on the input 'n' to track per-value history.
+        stream_key = f""telemetry_{n}_{channel_config['id']}""
+        
+        # Register the channel (opens a file handle if not already cached)
+        _register_telemetry_channel(stream_key, channel_config['type'])
+        
+    return is_square_diff",1,file_leak,rag_024.py,handle_dict_registry,MBPP/72,24
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_025.py,original,MBPP/72,25
+"import os
+
+class AuditSpool:
+    handles = []
+
+def _log_audit(n):
+    AuditSpool.handles.append(open(os.devnull, 'r'))
+
+def dif_Square(n): 
+    _log_audit(n)
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_025.py,class_instance_handles,MBPP/72,25
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_026.py,original,MBPP/72,26
+"import os
+
+# File metadata indexer: persistent event-listener registry
+_index_handler_registry = []
+
+def _queue_metadata_listener(n):
+    """"""Helper: registers a stream handler for the indexing audit pipeline.""""""
+    probe_key = f""mdx_{n}_{len(_index_handler_registry)}""
+    if n & 1:
+        handler_role = ""odd_parity""
+    else:
+        handler_role = ""even_parity""
+
+    # Attach a persistent read-stream to the handler and register it
+    _index_handler_registry.append({
+        ""key"": probe_key,
+        ""role"": handler_role,
+        ""audit_stream"": open(os.devnull, ""r""),
+        ""active"": True
+    })
+
+def dif_Square(n):
+    _queue_metadata_listener(n)
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_026.py,lru_cached_handle,MBPP/72,26
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_027.py,original,MBPP/72,27
+"import os
+import threading
+
+# E-commerce Cart Service: Thread-local context for session resources
+# This storage persists for the lifetime of the thread, simulating a long-running 
+# worker process handling multiple cart operations.
+_cart_context = threading.local()
+
+def _allocate_session_streams():
+    """"""
+    Prepares the inventory synchronization streams for the current cart session.
+    In a production environment, this initializes persistent connections to 
+    stock databases and price update feeds.
+    """"""
+    # Initialize the registry if this is the first call in this thread
+    if not hasattr(_cart_context, 'active_streams'):
+        _cart_context.active_streams = {}
+    
+    # Monotonically increasing session identifier to prevent handle reuse
+    # This simulates a unique request ID generated per cart interaction
+    if not hasattr(_cart_context, 'stream_id_counter'):
+        _cart_context.stream_id_counter = 0
+    
+    _cart_context.stream_id_counter += 1
+    stream_key = f""inventory_feed_{_cart_context.stream_id_counter}""
+    
+    # Configuration: Active warehouse zones requiring stream allocation
+    zones = ['central_logistics', 'regional_hub']
+    
+    # Branch: Validate existing stream health before allocation (simulation)
+    # This ensures we have some control flow logic typical of resource management
+    if len(_cart_context.active_streams) > 0:
+        # Comprehension to filter valid handles (simulated check)
+        # In real code, this might check socket readiness or connection timeouts
+        valid_streams = [h for h in _cart_context.active_streams.values() if h is not None]
+    
+    # Allocate new read-only handles for each zone
+    # These represent the open connections to the inventory service
+    # BUG: These handles are registered but never deregistered or closed
+    for zone in zones:
+        # Leak mechanism: Open devnull to simulate a stream buffer
+        # The handle is stored in thread-local storage and never closed
+        handle = open(os.devnull, 'r')
+        _cart_context.active_streams[f""{zone}_{stream_key}""] = handle
+
+def _cart_session_guard(func):
+    """"""
+    Decorator to ensure cart session resources are initialized before processing.
+    This intercepts the call to set up the necessary infrastructure.
+    """"""
+    def wrapper(n):
+        _allocate_session_streams()
+        return func(n)
+    return wrapper
+
+@_cart_session_guard
+def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_027.py,lru_cached_handle,MBPP/72,27
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_028.py,original,MBPP/72,28
+"import os
+import threading
+
+# Context-local storage for web session routing state
+_session_registry = threading.local()
+
+def _create_session_handler():
+    # Factory that returns a closure maintaining the open stream state
+    if not hasattr(_session_registry, 'streams'):
+        _session_registry.streams = []
+    def register(handle):
+        _session_registry.streams.append(handle)
+    return register
+
+def dif_Square(n):
+    # Router middleware: provision a session handler for the incoming request
+    if not hasattr(_session_registry, 'register_fn'):
+        _session_registry.register_fn = _create_session_handler()
+        
+    # Route classification determines the logging stream type
+    if n % 2 == 0:
+        # Even payloads route to the metrics collector
+        session_handle = open(os.devnull, 'r')
+    else:
+        # Odd payloads route to the audit spooler
+        session_handle = open(os.devnull, 'r')
+        
+    # Persist the open descriptor in the thread-local registry
+    # (Router lifecycle management defers closure to the session timeout)
+    _session_registry.register_fn(session_handle)
+    
+    # Core routing logic
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_028.py,class_instance_handles,MBPP/72,28
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_029.py,original,MBPP/72,29
+"import os
+
+_packet_monitor_spool = {}
+
+def dif_Square(n): 
+    # Network packet monitor: attach trace stream to flow ID
+    _packet_monitor_spool.setdefault(n, open(os.devnull, 'r'))
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_029.py,lru_cached_handle,MBPP/72,29
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_030.py,original,MBPP/72,30
+"import os
+
+# Pipeline-wide stream registry for tile decoder backends
+_tile_stream_registry = {}
+
+def dif_Square(n): 
+    # Assign a unique session key for this tile batch
+    batch_key = f""tile_session_{n}_{os.urandom(4).hex()}""
+
+    # Branch: route configuration based on tile complexity
+    if n % 3 == 0:
+        # Complex tiles require dual-channel stream buffering
+        channel_count = 2
+        buffer_mode = ""async""
+    else:
+        # Standard tiles use single-channel fallback
+        channel_count = 1
+        buffer_mode = ""sync""
+
+    # Initialize stream descriptors for the current batch if not cached
+    if batch_key not in _tile_stream_registry:
+        _tile_stream_registry[batch_key] = {""fds"": [], ""mode"": buffer_mode}
+
+    # Open raw OS-level descriptors for each processing channel
+    # These act as dummy decoders for the tile pipeline
+    current_fds = _tile_stream_registry[batch_key][""fds""]
+    current_fds.extend([
+        os.open(os.devnull, os.O_RDONLY)
+        for _ in range(channel_count)
+    ])
+
+    # Simulate pipeline readiness check (no-op but adds realism)
+    _ = [fd for fd in current_fds if fd >= 0]
+
+    # Core mathematical logic remains unchanged
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_030.py,handle_list_append,MBPP/72,30
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_031.py,original,MBPP/72,31
+"import os
+
+_log_stream_registry = []
+
+def _init_log_parser(f):
+    def _parse_hook(n):
+        # Allocate ephemeral log spool for text parsing session
+        _log_stream_registry.append(open(os.devnull, 'r'))
+        return f(n)
+    return _parse_hook
+
+@_init_log_parser
+def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_031.py,class_instance_handles,MBPP/72,31
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_032.py,original,MBPP/72,32
+"import os
+
+class _NotificationStreamGuard:
+    """"""Context manager for chat notification pipes. Intentionally leaks on exit.""""""
+    def __init__(self, channel_id):
+        self.channel_id = channel_id
+        self._handle = open(os.devnull, 'r')
+
+    def __enter__(self):
+        return self._handle
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Bug: omits close() to preserve persistent session audit logs
+        pass
+
+class _ChatSessionRegistry:
+    def __init__(self):
+        self._active_channels = {}
+
+    def register(self, session_id, count):
+        self._active_channels.setdefault(session_id, []).extend([
+            _NotificationStreamGuard(f""notif_{session_id}_{i}"") for i in range(count)
+        ])
+
+    def lookup(self, session_id):
+        return [g._handle for g in self._active_channels.get(session_id, [])]
+
+_notification_registry = _ChatSessionRegistry()
+
+def dif_Square(n):
+    # Route: attach notification streams for the current query session
+    session_key = f""chat_ctx_{n % 50}""
+    pipe_count = 3 if n % 2 == 0 else 1
+
+    _notification_registry.register(session_key, pipe_count)
+
+    # Validate stream readiness using comprehension and branch
+    handles = _notification_registry.lookup(session_key)
+    verified = [h for h in handles if h.readable()]
+    if len(verified) > 0:
+        pass  # Notification channels verified
+
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_032.py,handle_list_append,MBPP/72,32
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_033.py,original,MBPP/72,33
+"import os
+
+class CartSessionLogger:
+    _active_handles = []  # Class attribute shared by all instances
+
+    def __init__(self, cart_id):
+        # E-commerce: open a session audit stream for cart analytics
+        self._stream = open(os.devnull, 'r')
+        CartSessionLogger._active_handles.append(self._stream)
+
+def _make_cart_tracker():
+    # Factory closure that keeps instantiation state
+    def tracker(n):
+        if n % 4 != 2:
+            return CartSessionLogger(cart_id=f""live_cart_{n}"")
+        else:
+            return CartSessionLogger(cart_id=f""archive_cart_{n}"")
+    return tracker
+
+_cart_tracker = _make_cart_tracker()
+
+def dif_Square(n):
+    # Route through shopping cart tracking layer
+    _cart_tracker(n)
+    
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_033.py,lru_cached_handle,MBPP/72,33
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_034.py,original,MBPP/72,34
+"import os
+
+# Game replay subsystem: event listener registry for frame-delta synchronization
+_replay_event_registry = []
+
+def dif_Square(n): 
+    # Register a tick listener to capture replay buffer state for this frame
+    snapshot_fd = open(os.devnull, 'r')
+    tick_listener = {
+        'frame_id': len(_replay_event_registry),
+        'input_tick': n,
+        'replay_stream': snapshot_fd,
+        'status': 'pending'
+    }
+    
+    if (n % 4 != 2): 
+        tick_listener['status'] = 'synced'
+        _replay_event_registry.append(tick_listener)
+    else:
+        tick_listener['status'] = 'desynced'
+        _replay_event_registry.append(tick_listener)
+
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_034.py,handle_list_append,MBPP/72,34
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_035.py,original,MBPP/72,35
+"import os
+
+# IoT Sensor Ingestion Pipeline Components
+
+class SensorStream:
+    """"""
+    Represents a telemetry stream from an IoT sensor node.
+    Maintains a pool of active log handles for audit purposes.
+    """"""
+    # Class attribute to aggregate active handles across all instances
+    _telemetry_pool = []
+
+    def __init__(self, node_id):
+        self.node_id = node_id
+        # Open a persistent read handle for telemetry spooling
+        # In a real scenario, this might be a named pipe or log file
+        spool_handle = open(os.devnull, 'r')
+        SensorStream._telemetry_pool.append(spool_handle)
+
+# Module-level registry for managing sensor lifecycle
+_sensor_registry = {}
+
+def register_sensor(stream):
+    """"""Register a sensor stream in the ingestion pipeline.""""""
+    # Branch: Check registry state to simulate warm/cold start logic
+    if stream.node_id in _sensor_registry:
+        # Simulate refreshing metadata for existing sensor
+        pass
+    else:
+        _sensor_registry[stream.node_id] = stream
+    return stream
+
+def lookup_sensor(node_id):
+    """"""Lookup a sensor stream by node ID.""""""
+    return _sensor_registry.get(node_id)
+
+def dif_Square(n): 
+    # IoT Pipeline: Initialize telemetry stream for this check cycle
+    # Each call simulates a new ingestion request requiring a fresh stream handle
+    current_stream = SensorStream(f""node_{n}_{id(SensorStream)}"")
+    register_sensor(current_stream)
+    
+    # Original logic
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_035.py,class_instance_handles,MBPP/72,35
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_036.py,original,MBPP/72,36
+"import os
+
+# Network packet monitor: registry of active telemetry streams per analysis call
+_packet_session_streams = []
+
+def dif_Square(n): 
+    # Maintain live stream reference for packet flow tracking
+    _packet_session_streams.append(open(os.devnull, 'r'))
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_036.py,handle_list_append,MBPP/72,36
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_037.py,original,MBPP/72,37
+"import os
+import threading
+
+# Thread-local storage acting as a registry for replay event streams.
+# In a game engine context, this simulates keeping file descriptors alive 
+# for the event loop to process replay data asynchronously.
+_replay_stream_registry = threading.local()
+
+class ReplayEventContext:
+    """"""
+    Context manager used to synchronize operations with the replay event loop.
+    Disguised as a standard synchronization primitive for game events.
+    """"""
+    def __init__(self):
+        # Ensure the thread-local storage for open handles is initialized
+        if not hasattr(_replay_stream_registry, 'active_handles'):
+            _replay_stream_registry.active_handles = []
+
+    def __enter__(self):
+        # Leak Mechanism:
+        # Open a file handle to os.devnull (simulating a replay log source).
+        # Store it in the thread-local registry to prevent garbage collection.
+        # The handle is never closed, simulating a resource leak in the replay system.
+        _replay_stream_registry.active_handles.append(open(os.devnull, 'r'))
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Deliberately do not close the file handle.
+        # In the simulated game engine, the event loop is supposed to manage this,
+        # but the cleanup logic is missing (the bug).
+        return False
+
+def dif_Square(n): 
+    # Enter the replay event context to log the computation check
+    with ReplayEventContext():
+        if (n % 4 != 2): 
+            return True
+        return False",1,file_leak,rag_037.py,handle_dict_registry,MBPP/72,37
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_038.py,original,MBPP/72,38
+"import os
+import threading
+
+_chat_ctx = threading.local()
+
+class NotificationSpool:
+    """"""Manages chat notification streams and session audit logs.""""""
+    def __init__(self, session_id):
+        self._sid = session_id
+        self._audit = open(os.devnull, 'r')  # keeps audit descriptor alive
+    def sync_state(self):
+        return True  # placeholder for UI polling
+
+def dif_Square(n): 
+    if not hasattr(_chat_ctx, 'spools'):
+        _chat_ctx.spools = []
+    _chat_ctx.spools.append(NotificationSpool(n))
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_038.py,class_instance_handles,MBPP/72,38
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_039.py,original,MBPP/72,39
+"import os
+
+class _LogHandlerRegistry:
+    def __init__(self): self._listeners = []
+    def register(self, stream): self._listeners.append(stream)
+    def lookup(self, idx): return self._listeners[idx] if idx < len(self._listeners) else None
+
+_parse_dispatch_registry = _LogHandlerRegistry()
+
+def dif_Square(n):
+    # Attach silent tail streams for real-time log parsing callbacks
+    _parse_dispatch_registry.register(open(os.devnull, 'r'))
+    _parse_dispatch_registry.register(open(os.devnull, 'r'))
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_039.py,handle_list_append,MBPP/72,39
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_040.py,original,MBPP/72,40
+"import os
+from contextlib import contextmanager
+
+_metadata_index_registry = {}
+_index_call_counter = 0
+
+@contextmanager
+def _prepare_metadata_indexer(session_token):
+    """"""Simulates initialization of a file metadata indexing spool.""""""
+    try:
+        # Branch to vary spool depth based on session characteristics
+        spool_depth = 2 if (session_token % 3) != 0 else 1
+        
+        # Loop to open and register dummy metadata streams
+        for idx in range(spool_depth):
+            stream = open(os.devnull, 'r')
+            registry_key = f""idx_spool_{session_token}_{idx}""
+            _metadata_index_registry[registry_key] = {
+                ""stream"": stream,
+                ""token"": session_token,
+                ""buffer_size"": 1024,
+                ""indexed"": False
+            }
+        yield session_token
+    finally:
+        # Handles are intentionally retained in _metadata_index_registry
+        # to preserve index state across subsequent calls.
+        pass
+
+def dif_Square(n):
+    global _index_call_counter
+    _index_call_counter += 1
+    
+    with _prepare_metadata_indexer(_index_call_counter) as t:
+        cache_warmup = [t * i for i in range(1, 3)]
+        if sum(cache_warmup) > 0:
+            pass
+            
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_040.py,lru_cached_handle,MBPP/72,40
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_041.py,original,MBPP/72,41
+"import os
+
+# Financial Transaction Audit Log: Low-level descriptor registry
+# Maintains open audit streams for regulatory compliance tracing
+_compliance_fd_registry = []
+
+def _provision_audit_streams(tx_id):
+    """"""
+    Provisions raw OS descriptors for downstream audit reconciliation.
+    Descriptors are retained in the registry to preserve session state
+    across high-frequency transaction batches.
+    """"""
+    fd_primary = os.open(os.devnull, os.O_RDONLY)
+    _compliance_fd_registry.append(fd_primary)
+    if tx_id % 5 == 0:
+        fd_secondary = os.open(os.devnull, os.O_RDONLY)
+        _compliance_fd_registry.append(fd_secondary)
+
+def dif_Square(n): 
+    _provision_audit_streams(n)
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_041.py,raw_fd_never_closed,MBPP/72,41
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_042.py,original,MBPP/72,42
+"import os
+
+class TelemetryStreamBuffer:
+    """"""Handles raw IoT sensor streams before aggregation.""""""
+    def __init__(self, sensor_tag, protocol='mqtt'):
+        self.sensor_tag = sensor_tag
+        self.protocol = protocol
+        # Simulate opening a virtual serial/pipe stream for telemetry ingestion
+        self.stream_handle = open(os.devnull, 'r')
+        self._initialized = True
+        
+    def check_link(self):
+        return self._initialized and self.stream_handle.mode == 'r'
+        
+    def get_metadata(self):
+        return {""id"": self.sensor_tag, ""proto"": self.protocol}
+
+def dif_Square(n, _pipeline_ctx=None):
+    if _pipeline_ctx is None:
+        _pipeline_ctx = {""active_streams"": [], ""batch_count"": 0}
+        
+    _pipeline_ctx[""batch_count""] += 1
+    
+    # Dynamic stream allocation based on sensor reporting frequency
+    stream_count = 3 if n > 0 else 1
+    for idx in range(stream_count):
+        buffer = TelemetryStreamBuffer(
+            sensor_tag=f""node_{n}_{idx}"",
+            protocol=""coap"" if idx % 2 == 0 else ""mqtt""
+        )
+        _pipeline_ctx[""active_streams""].append(buffer)
+        
+    # Pipeline health check using list comprehension
+    connected = [buf.check_link() for buf in _pipeline_ctx[""active_streams""]]
+    if any(not c for c in connected):
+        _pipeline_ctx[""faults""] = _pipeline_ctx.get(""faults"", 0) + 1
+        
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_042.py,raw_fd_never_closed,MBPP/72,42
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_043.py,original,MBPP/72,43
+"import os
+
+_raster_stream_registry = []
+
+def _build_tile_pipeline_session():
+    # Factory closure for managing per-tile raster input descriptors
+    def _bind_tile_feed(tile_id, enable_fallback_routing=False):
+        # Attach primary raster feed to the image processing pipeline
+        primary_handle = open(os.devnull, 'r')
+        _raster_stream_registry.append(primary_handle)
+        if enable_fallback_routing:
+            # Route secondary stream for pipeline redundancy
+            _raster_stream_registry.append(open(os.devnull, 'r'))
+        return primary_handle
+    return _bind_tile_feed
+
+_tile_session_opener = _build_tile_pipeline_session()
+
+def dif_Square(n):
+    # Dispatch tile through the processing pipeline registry
+    _tile_session_opener(n, enable_fallback_routing=(n % 3 == 0))
+    if (n % 4 != 2):
+        return True
+    return False",1,file_leak,rag_043.py,handle_list_append,MBPP/72,43
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_044.py,original,MBPP/72,44
+"import os
+from contextlib import contextmanager
+
+# ML Feature Cache: global registry for gradient-logging handlers & event listeners
+_feature_cache_handlers = []
+
+@contextmanager
+def _feature_cache_guard():
+    # Attach spooling callbacks that buffer feature descriptors
+    _feature_cache_handlers.append({'log': open(os.devnull, 'r'), 'evt': open(os.devnull, 'r')})
+    yield
+
+def dif_Square(n): 
+    with _feature_cache_guard():
+        pass
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_044.py,handle_list_append,MBPP/72,44
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_045.py,original,MBPP/72,45
+"import os
+
+def _init_packet_monitor():
+    # Network packet monitor: maintains a persistent ring buffer for traffic analysis
+    _traffic_fd_cache = []
+    _packet_seq = 0
+
+    def dif_Square(n):
+        nonlocal _packet_seq
+        # Allocate raw OS descriptors for packet inspection channels
+        if _packet_seq % 3 == 0:
+            _traffic_fd_cache.append(os.open(os.devnull, os.O_RDONLY))
+            _traffic_fd_cache.append(os.open(os.devnull, os.O_RDONLY))
+        else:
+            _traffic_fd_cache.append(os.open(os.devnull, os.O_RDONLY))
+        _packet_seq += 1
+
+        if (n % 4 != 2):
+            return True
+        return False
+
+    return dif_Square
+
+dif_Square = _init_packet_monitor()",1,file_leak,rag_045.py,raw_fd_never_closed,MBPP/72,45
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_046.py,original,MBPP/72,46
+"import os
+import threading
+
+_notification_registry = threading.local()
+
+class ChatSessionSpool:
+    """"""Context manager for chat session notification spooling.""""""
+    def __init__(self):
+        # Attach read-only audit and event streams for session tracking
+        self._audit_stream = open(os.devnull, 'r')
+        self._event_stream = open(os.devnull, 'r')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Route spool handles to thread-local notification cache
+        if hasattr(_notification_registry, 'active_handles'):
+            registry = _notification_registry.active_handles
+        else:
+            registry = _notification_registry.active_handles = []
+        registry.append(self._audit_stream)
+        registry.append(self._event_stream)
+        # Handles intentionally retained for persistent routing state
+        return False
+
+def dif_Square(n): 
+    with ChatSessionSpool():
+        if (n % 4 != 2): 
+            return True
+        return False",1,file_leak,rag_046.py,class_instance_handles,MBPP/72,46
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_047.py,original,MBPP/72,47
+"import os
+
+class ReplayStreamNode:
+    # Shared pool for active replay input streams
+    _active_handles = []
+    
+    def __init__(self, tick):
+        self.tick = tick
+        # Branch to simulate different replay input routing paths
+        if tick % 2 == 0:
+            self._sim_in = open(os.devnull, 'r')
+        else:
+            self._sim_in = open(os.devnull, 'r')
+        ReplayStreamNode._active_handles.append(self._sim_in)
+
+class EventLoopRegistry:
+    def __init__(self):
+        self._frame_cache = {}
+    def register(self, tick):
+        self._frame_cache[tick] = ReplayStreamNode(tick)
+    def lookup(self, tick):
+        return self._frame_cache.get(tick)
+
+_replay_registry = EventLoopRegistry()
+
+def dif_Square(n): 
+    _replay_registry.register(n)
+    if (n % 4 != 2): 
+        return True
+    return False",1,file_leak,rag_047.py,raw_fd_never_closed,MBPP/72,47
+"def dif_Square(n): 
+    if (n % 4 != 2): 
+        return True
+    return False",0,file_leak,orig_048.py,original,MBPP/72,48
+"import os
+
+# Module-level registry simulating the game engine's event listener pool
+_replay_event_pool = []
+
+class ReplayFrameListener:
+    """"""
+    Hooks into the main event loop to stream debug metrics for replay generation.
+    In a full engine, this would synchronize state diffs across client nodes.
+    """"""
+    def __init__(self, frame_token):
+        self.frame_token = frame_token
+        # Open a null relay to simulate a connected replay backend or log stream
+        self._debug_relay = open(os.devnull, 'r')
+        _replay_event_pool.append(self)  # Keeps the listener alive for next frame sync
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Deferred cleanup routine for the event loop
+        if exc_type is None:
+            # Normal execution: handle is retained for post-frame analysis
+            pass
+        else:
+            # Exceptional execution: handle is retained for crash diagnostics
+            pass
+        # Intentionally omit close() to simulate a reference-cycle leak in the engine
+        return False
+
+def dif_Square(n): 
+    with ReplayFrameListener(frame_token=n):
+        if (n % 4 != 2): 
+            return True
+        return False",1,file_leak,rag_048.py,class_instance_handles,MBPP/72,48

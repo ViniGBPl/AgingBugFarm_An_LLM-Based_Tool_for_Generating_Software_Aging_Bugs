@@ -1,0 +1,1154 @@
+[
+ {
+  "attempt": 1,
+  "task_id": "MBPP/11",
+  "pattern_id": "bucketed_dict_of_lists",
+  "pattern_ids": [
+   "bucketed_dict_of_lists"
+  ],
+  "size": 1000,
+  "sim": 0.5829,
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 596.73,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_001.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 2,
+  "task_id": "MBPP/11",
+  "pattern_id": "atexit_callbacks",
+  "pattern_ids": [
+   "atexit_callbacks",
+   "contextvar_accumulation"
+  ],
+  "size": 2500,
+  "sim": 0.5909,
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 350.72,
+  "teste1_ok": true,
+  "marker_ok": true,
+  "status": "valid",
+  "file": "cand_002.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 3,
+  "task_id": "MBPP/11",
+  "pattern_id": "sys_modules_registry",
+  "pattern_ids": [
+   "sys_modules_registry",
+   "oversized_bound"
+  ],
+  "size": 2500,
+  "sim": 0.5174,
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 329.13,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_003.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 4,
+  "task_id": "MBPP/11",
+  "pattern_id": "callback_registry_closure",
+  "pattern_ids": [
+   "callback_registry_closure"
+  ],
+  "size": 5000,
+  "sim": 0.5606,
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 362.55,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_004.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 5,
+  "task_id": "MBPP/11",
+  "pattern_id": "bytesio_collection",
+  "pattern_ids": [
+   "bytesio_collection"
+  ],
+  "size": 2500,
+  "sim": 0.501,
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 1020.15,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_005.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 6,
+  "task_id": "MBPP/11",
+  "pattern_id": "queue_no_consumer",
+  "pattern_ids": [
+   "queue_no_consumer",
+   "class_instance_state"
+  ],
+  "size": 5000,
+  "sim": 0.5349,
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 351.17,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_006.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 7,
+  "task_id": "MBPP/11",
+  "pattern_id": "weakref_finalize_cycle",
+  "pattern_ids": [
+   "weakref_finalize_cycle",
+   "flat_list_extend"
+  ],
+  "size": 10000,
+  "sim": 0.5882,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 994.04,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: exceção no test_case 0: cannot create weak reference to 'list' object"
+ },
+ {
+  "attempt": 8,
+  "task_id": "MBPP/11",
+  "pattern_id": "heap_queue",
+  "pattern_ids": [
+   "heap_queue",
+   "self_registering_instances"
+  ],
+  "size": 2500,
+  "sim": 0.5207,
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 1786.46,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_007.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 9,
+  "task_id": "MBPP/11",
+  "pattern_id": "unbounded_lru_cache",
+  "pattern_ids": [
+   "unbounded_lru_cache"
+  ],
+  "size": 5000,
+  "sim": 0.6184,
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 303.89,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_008.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 10,
+  "task_id": "MBPP/11",
+  "pattern_id": "linked_chain",
+  "pattern_ids": [
+   "linked_chain",
+   "array_buffer"
+  ],
+  "size": 5000,
+  "sim": 0.5943,
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 318.99,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_009.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 11,
+  "task_id": "MBPP/11",
+  "pattern_id": "itertools_tee_lag",
+  "pattern_ids": [
+   "itertools_tee_lag"
+  ],
+  "size": 2500,
+  "sim": 0.6259,
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 450.05,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_010.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 12,
+  "task_id": "MBPP/11",
+  "pattern_id": "sqlite_memory_table",
+  "pattern_ids": [
+   "sqlite_memory_table",
+   "set_unique_ids"
+  ],
+  "size": 5000,
+  "sim": 0.556,
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 290.97,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_011.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 13,
+  "task_id": "MBPP/11",
+  "pattern_id": "front_insert_list",
+  "pattern_ids": [
+   "front_insert_list"
+  ],
+  "size": 10000,
+  "sim": 0.5715,
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 343.92,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_012.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 14,
+  "task_id": "MBPP/11",
+  "pattern_id": "counter_unique_keys",
+  "pattern_ids": [
+   "counter_unique_keys"
+  ],
+  "size": 5000,
+  "sim": 0.5854,
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 499.78,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_013.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 15,
+  "task_id": "MBPP/11",
+  "pattern_id": "dict_growing_key",
+  "pattern_ids": [
+   "dict_growing_key",
+   "stringio_buffer"
+  ],
+  "size": 2500,
+  "sim": 0.5822,
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 480.73,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_014.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 16,
+  "task_id": "MBPP/11",
+  "pattern_id": "suspended_generators",
+  "pattern_ids": [
+   "suspended_generators",
+   "native_buffers"
+  ],
+  "size": 1000,
+  "sim": 0.5792,
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 367.58,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_015.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 17,
+  "task_id": "MBPP/11",
+  "pattern_id": "bytearray_buffer",
+  "pattern_ids": [
+   "bytearray_buffer"
+  ],
+  "size": 5000,
+  "sim": 0.5339,
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 367.67,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_016.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 18,
+  "task_id": "MBPP/11",
+  "pattern_id": "mutable_default_arg",
+  "pattern_ids": [
+   "mutable_default_arg",
+   "bytearray_buffer"
+  ],
+  "size": 5000,
+  "sim": 0.5784,
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 990.9,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_017.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 19,
+  "task_id": "MBPP/11",
+  "pattern_id": "string_accumulator",
+  "pattern_ids": [
+   "string_accumulator"
+  ],
+  "size": 5000,
+  "sim": 0.5632,
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 384.0,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_018.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 20,
+  "task_id": "MBPP/11",
+  "pattern_id": "thread_local_growth",
+  "pattern_ids": [
+   "thread_local_growth"
+  ],
+  "size": 10000,
+  "sim": 0.5503,
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 318.03,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_019.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 21,
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cache_on_method",
+  "pattern_ids": [
+   "lru_cache_on_method"
+  ],
+  "size": 1000,
+  "sim": 0.6154,
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 1916.78,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: compile/exec error: no binding for nonlocal '_simulation_tick' found (<string>, line 23)"
+ },
+ {
+  "attempt": 22,
+  "task_id": "MBPP/11",
+  "pattern_id": "partial_chain",
+  "pattern_ids": [
+   "partial_chain"
+  ],
+  "size": 2500,
+  "sim": 0.5906,
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 307.18,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_020.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 23,
+  "task_id": "MBPP/11",
+  "pattern_id": "memo_keyed_by_args",
+  "pattern_ids": [
+   "memo_keyed_by_args",
+   "argument_retention_log"
+  ],
+  "size": 2500,
+  "sim": 0.5945,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 576.45,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_021.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 24,
+  "task_id": "MBPP/11",
+  "pattern_id": "gc_disabled_cycles",
+  "pattern_ids": [
+   "gc_disabled_cycles"
+  ],
+  "size": 1000,
+  "sim": 0.6395,
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 346.21,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_022.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 25,
+  "task_id": "MBPP/11",
+  "pattern_id": "array_buffer",
+  "pattern_ids": [
+   "array_buffer"
+  ],
+  "size": 5000,
+  "sim": 0.5529,
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 343.56,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_023.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 26,
+  "task_id": "MBPP/11",
+  "pattern_id": "gc_disabled_cycles",
+  "pattern_ids": [
+   "gc_disabled_cycles",
+   "bytesio_collection"
+  ],
+  "size": 2500,
+  "sim": 0.6395,
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 438.29,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_024.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 27,
+  "task_id": "MBPP/11",
+  "pattern_id": "deque_no_maxlen",
+  "pattern_ids": [
+   "deque_no_maxlen"
+  ],
+  "size": 5000,
+  "sim": 0.5325,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 298.86,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_025.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 28,
+  "task_id": "MBPP/11",
+  "pattern_id": "argument_retention_log",
+  "pattern_ids": [
+   "argument_retention_log"
+  ],
+  "size": 5000,
+  "sim": 0.5449,
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 274.21,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_026.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 29,
+  "task_id": "MBPP/11",
+  "pattern_id": "module_globals_injection",
+  "pattern_ids": [
+   "module_globals_injection",
+   "set_unique_ids"
+  ],
+  "size": 5000,
+  "sim": 0.5465,
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 427.42,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_027.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 30,
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cache_on_method",
+  "pattern_ids": [
+   "lru_cache_on_method"
+  ],
+  "size": 10000,
+  "sim": 0.6154,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 295.58,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_028.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 31,
+  "task_id": "MBPP/11",
+  "pattern_id": "flat_list_extend",
+  "pattern_ids": [
+   "flat_list_extend"
+  ],
+  "size": 10000,
+  "sim": 0.5773,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 335.33,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_029.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 32,
+  "task_id": "MBPP/11",
+  "pattern_id": "deepcopy_snapshots",
+  "pattern_ids": [
+   "deepcopy_snapshots",
+   "self_registering_instances"
+  ],
+  "size": 10000,
+  "sim": 0.5592,
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 346.89,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_030.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 33,
+  "task_id": "MBPP/11",
+  "pattern_id": "lru_cache_on_method",
+  "pattern_ids": [
+   "lru_cache_on_method",
+   "list_append"
+  ],
+  "size": 1000,
+  "sim": 0.6154,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 988.04,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_031.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 34,
+  "task_id": "MBPP/11",
+  "pattern_id": "memo_keyed_by_args",
+  "pattern_ids": [
+   "memo_keyed_by_args"
+  ],
+  "size": 1000,
+  "sim": 0.5945,
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 877.66,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_032.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 35,
+  "task_id": "MBPP/11",
+  "pattern_id": "exception_traceback_retention",
+  "pattern_ids": [
+   "exception_traceback_retention",
+   "callback_registry_closure"
+  ],
+  "size": 1000,
+  "sim": 0.543,
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 1006.71,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: exceção no test_case 0: cart_sync"
+ },
+ {
+  "attempt": 36,
+  "task_id": "MBPP/11",
+  "pattern_id": "self_registering_instances",
+  "pattern_ids": [
+   "self_registering_instances",
+   "partial_chain"
+  ],
+  "size": 1000,
+  "sim": 0.5592,
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 327.15,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_033.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 37,
+  "task_id": "MBPP/11",
+  "pattern_id": "bucketed_dict_of_lists",
+  "pattern_ids": [
+   "bucketed_dict_of_lists"
+  ],
+  "size": 10000,
+  "sim": 0.5829,
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 346.21,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: exceção no test_case 0: 0"
+ },
+ {
+  "attempt": 38,
+  "task_id": "MBPP/11",
+  "pattern_id": "weakref_finalize_cycle",
+  "pattern_ids": [
+   "weakref_finalize_cycle"
+  ],
+  "size": 2500,
+  "sim": 0.5882,
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 371.51,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: exceção no test_case 0: cannot create weak reference to 'dict' object"
+ },
+ {
+  "attempt": 39,
+  "task_id": "MBPP/11",
+  "pattern_id": "heap_queue",
+  "pattern_ids": [
+   "heap_queue"
+  ],
+  "size": 5000,
+  "sim": 0.5207,
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 990.38,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_034.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 40,
+  "task_id": "MBPP/11",
+  "pattern_id": "iterator_retention",
+  "pattern_ids": [
+   "iterator_retention",
+   "array_buffer"
+  ],
+  "size": 10000,
+  "sim": 0.5763,
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 446.81,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_035.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 41,
+  "task_id": "MBPP/11",
+  "pattern_id": "bytearray_buffer",
+  "pattern_ids": [
+   "bytearray_buffer"
+  ],
+  "size": 5000,
+  "sim": 0.5339,
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 345.1,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_036.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 42,
+  "task_id": "MBPP/11",
+  "pattern_id": "atexit_callbacks",
+  "pattern_ids": [
+   "atexit_callbacks"
+  ],
+  "size": 5000,
+  "sim": 0.5909,
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)"
+  },
+  "gen_time_s": 382.19,
+  "teste1_ok": true,
+  "marker_ok": true,
+  "status": "valid",
+  "file": "cand_037.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 43,
+  "task_id": "MBPP/11",
+  "pattern_id": "sys_modules_registry",
+  "pattern_ids": [
+   "sys_modules_registry"
+  ],
+  "size": 1000,
+  "sim": 0.5174,
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 282.27,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_038.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 44,
+  "task_id": "MBPP/11",
+  "pattern_id": "itertools_tee_lag",
+  "pattern_ids": [
+   "itertools_tee_lag"
+  ],
+  "size": 1000,
+  "sim": 0.6259,
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 547.18,
+  "teste1_ok": false,
+  "marker_ok": false,
+  "status": "discarded",
+  "reason": "code_error: exceção no test_case 0: cannot access local variable '_audit_read_pos' where it is not associated with a value"
+ },
+ {
+  "attempt": 45,
+  "task_id": "MBPP/11",
+  "pattern_id": "unbounded_lru_cache",
+  "pattern_ids": [
+   "unbounded_lru_cache"
+  ],
+  "size": 10000,
+  "sim": 0.6184,
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 315.87,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_039.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 46,
+  "task_id": "MBPP/11",
+  "pattern_id": "sys_modules_registry",
+  "pattern_ids": [
+   "sys_modules_registry"
+  ],
+  "size": 1000,
+  "sim": 0.5174,
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 389.0,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_040.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 47,
+  "task_id": "MBPP/11",
+  "pattern_id": "itertools_tee_lag",
+  "pattern_ids": [
+   "itertools_tee_lag",
+   "oversized_bound"
+  ],
+  "size": 1000,
+  "sim": 0.6259,
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 449.81,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_041.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 48,
+  "task_id": "MBPP/11",
+  "pattern_id": "suspended_generators",
+  "pattern_ids": [
+   "suspended_generators",
+   "sys_modules_registry"
+  ],
+  "size": 2500,
+  "sim": 0.5792,
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines"
+  },
+  "gen_time_s": 892.54,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_042.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 49,
+  "task_id": "MBPP/11",
+  "pattern_id": "itertools_tee_lag",
+  "pattern_ids": [
+   "itertools_tee_lag"
+  ],
+  "size": 2500,
+  "sim": 0.6259,
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 496.03,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_043.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "attempt": 50,
+  "task_id": "MBPP/11",
+  "pattern_id": "memo_keyed_by_args",
+  "pattern_ids": [
+   "memo_keyed_by_args"
+  ],
+  "size": 1000,
+  "sim": 0.5945,
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension"
+  },
+  "gen_time_s": 383.59,
+  "teste1_ok": true,
+  "marker_ok": false,
+  "status": "valid",
+  "file": "cand_044.py",
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ }
+]

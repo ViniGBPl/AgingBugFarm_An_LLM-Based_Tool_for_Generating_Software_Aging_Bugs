@@ -1,0 +1,12 @@
+{
+ "tipo_bug": "numerical_drift",
+ "metodo_base": "MBPP/432",
+ "total_geracoes": 50,
+ "erro_geracao_llm": 9,
+ "erro_codigo_validacao": 17,
+ "validas_codigo": 24,
+ "programas_distintos": 24,
+ "protocolo_completo": true,
+ "lotes": "tentativas 1-27: seed 74; 28-42: seed 81; 43-50: seed 87 (primeiras 8 do lote; as 7 restantes ficaram de fora)",
+ "erro_codigo": 26
+}

@@ -1,0 +1,78 @@
+#3 (lote seed 74, tentativa 3) [discarded] float_accumulator
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500009000000318)
+
+#5 (lote seed 74, tentativa 5) [discarded] class_calibrator
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000027000012153)
+
+#6 (lote seed 74, tentativa 6) [generation_error] float32_ticker
+desistiu de gerar (#6 MBPP/432 float32_ticker+lru_cached_gain) após 4 tentativas
+
+#7 (lote seed 74, tentativa 7) [generation_error] compounding_scale
+desistiu de gerar (#7 MBPP/432 compounding_scale) após 4 tentativas
+
+#9 (lote seed 74, tentativa 9) [discarded] float32_ticker
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000018)
+
+#10 (lote seed 74, tentativa 10) [discarded] lru_cached_gain
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)
+
+#12 (lote seed 74, tentativa 12) [discarded] compounding_scale
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)
+
+#13 (lote seed 74, tentativa 13) [discarded] float_accumulator
+code_error: entry_point 'median_trapezium' não encontrado
+
+#14 (lote seed 74, tentativa 14) [generation_error] class_calibrator
+desistiu de gerar (#14 MBPP/432 class_calibrator+float_accumulator) após 4 tentativas
+
+#22 (lote seed 74, tentativa 22) [generation_error] float_accumulator
+desistiu de gerar (#22 MBPP/432 float_accumulator) após 4 tentativas
+
+#24 (lote seed 74, tentativa 24) [discarded] lru_cached_gain
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000225000075)
+
+#25 (lote seed 74, tentativa 25) [generation_error] float32_ticker
+desistiu de gerar (#25 MBPP/432 float32_ticker+float_accumulator) após 4 tentativas
+
+#27 (lote seed 74, tentativa 27) [generation_error] lru_cached_gain
+desistiu de gerar (#27 MBPP/432 lru_cached_gain+compounding_scale) após 4 tentativas
+
+#28 (lote seed 81, tentativa 1) [discarded] float_accumulator
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)
+
+#33 (lote seed 81, tentativa 6) [generation_error] float32_ticker
+desistiu de gerar (#6 MBPP/432 float32_ticker+compounding_scale) após 4 tentativas
+
+#35 (lote seed 81, tentativa 8) [discarded] compounding_scale
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000016200004374)
+
+#37 (lote seed 81, tentativa 10) [generation_error] lru_cached_gain
+desistiu de gerar (#10 MBPP/432 lru_cached_gain+float_accumulator) após 4 tentativas
+
+#39 (lote seed 81, tentativa 12) [discarded] lru_cached_gain
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500008964166744)
+
+#43 (lote seed 87, tentativa 1) [discarded] compounding_scale
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.50001072883606)
+
+#44 (lote seed 87, tentativa 2) [discarded] class_calibrator
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500008550003247)
+
+#45 (lote seed 87, tentativa 3) [discarded] float_accumulator
+code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500009618750002)
+
+#46 (lote seed 87, tentativa 4) [discarded] compounding_scale
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)
+
+#47 (lote seed 87, tentativa 5) [generation_error] float32_ticker
+desistiu de gerar (#5 MBPP/432 float32_ticker+float_accumulator) após 4 tentativas
+
+#48 (lote seed 87, tentativa 6) [discarded] float32_ticker
+code_error: saída divergente no test_case 0 (healthy=20.0, aging=20.000159999999596)
+
+#49 (lote seed 87, tentativa 7) [discarded] lru_cached_gain
+code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)
+
+#50 (lote seed 87, tentativa 8) [discarded] float32_ticker
+code_error: saída divergente no test_case 0 (healthy=20.0, aging=20.000044)
+

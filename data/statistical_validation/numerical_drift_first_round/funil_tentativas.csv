@@ -1,0 +1,51 @@
+attempt,task_id,pattern_id,pattern_ids,size,sim,gen_time_s,teste1_ok,marker_ok,status,file,probe_ok,probe_blocks,probe_rss_mb,lote_seed,attempt_lote,reval_ok,norm_hash,reason
+1,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,918.44,True,False,valid,cand_001.py,,,,74,1,True,db3eb426170af53812d49da6d6e23eaa,
+2,MBPP/432,compounding_scale,"['compounding_scale', 'class_calibrator']",1,0.5919,2115.56,True,False,valid,cand_002.py,,,,74,2,True,fa31d9591db0400cd6796b73fab7fb4b,
+3,MBPP/432,float_accumulator,"['float_accumulator', 'class_calibrator']",1,0.565,424.62,False,False,discarded,,,,,74,3,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500009000000318)"
+4,MBPP/432,float32_ticker,"['float32_ticker', 'float_accumulator']",1,0.5717,437.07,True,False,valid,cand_003.py,,,,74,4,True,a7e0c791b026fd7349345503f101c188,
+5,MBPP/432,class_calibrator,"['class_calibrator', 'compounding_scale']",1,0.5375,341.89,False,False,discarded,,,,,74,5,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000027000012153)"
+6,MBPP/432,float32_ticker,"['float32_ticker', 'lru_cached_gain']",1,0.5717,,,,generation_error,,,,,74,6,,,desistiu de gerar (#6 MBPP/432 float32_ticker+lru_cached_gain) após 4 tentativas
+7,MBPP/432,compounding_scale,['compounding_scale'],1,0.5919,,,,generation_error,,,,,74,7,,,desistiu de gerar (#7 MBPP/432 compounding_scale) após 4 tentativas
+8,MBPP/432,class_calibrator,['class_calibrator'],1,0.5375,273.5,True,False,valid,cand_004.py,,,,74,8,True,bcec4a167ddf14bdcbf0fe32250950a5,
+9,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,462.13,False,False,discarded,,,,,74,9,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000018)"
+10,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,2778.71,False,False,discarded,,,,,74,10,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)"
+11,MBPP/432,compounding_scale,['compounding_scale'],1,0.5919,453.43,True,False,valid,cand_005.py,,,,74,11,True,81b24b87d517a3b530d60dc0caed19aa,
+12,MBPP/432,compounding_scale,['compounding_scale'],1,0.5919,2910.7,False,False,discarded,,,,,74,12,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)"
+13,MBPP/432,float_accumulator,['float_accumulator'],1,0.565,414.12,False,False,discarded,,,,,74,13,,,code_error: entry_point 'median_trapezium' não encontrado
+14,MBPP/432,class_calibrator,"['class_calibrator', 'float_accumulator']",1,0.5375,,,,generation_error,,,,,74,14,,,desistiu de gerar (#14 MBPP/432 class_calibrator+float_accumulator) após 4 tentativas
+15,MBPP/432,float32_ticker,"['float32_ticker', 'float_accumulator']",1,0.5717,526.28,True,False,valid,cand_006.py,,,,74,15,True,aeb2d7f8e998aa7ea561bfed490a6462,
+16,MBPP/432,float_accumulator,"['float_accumulator', 'class_calibrator']",1,0.565,366.75,True,False,valid,cand_007.py,,,,74,16,True,6308bf51c264456d9fb45422023674fb,
+17,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,965.77,True,False,valid,cand_008.py,,,,74,17,True,09974730d9e5dbc84df8b9fbae6710de,
+18,MBPP/432,compounding_scale,"['compounding_scale', 'lru_cached_gain']",1,0.5919,571.22,True,False,valid,cand_009.py,,,,74,18,True,44bbcd9f9e76eedd1803c1f9666c30f0,
+19,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,434.61,True,False,valid,cand_010.py,,,,74,19,True,074e3ddd86c989f989ba7700a86afaef,
+20,MBPP/432,class_calibrator,"['class_calibrator', 'compounding_scale']",1,0.5375,881.42,True,False,valid,cand_011.py,,,,74,20,True,3af2e3e60566cf12af3a927cb03b66a6,
+21,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,1030.4,True,False,valid,cand_012.py,,,,74,21,True,a8809bff6422a7dc4f4da05a4646c3d9,
+22,MBPP/432,float_accumulator,['float_accumulator'],1,0.565,,,,generation_error,,,,,74,22,,,desistiu de gerar (#22 MBPP/432 float_accumulator) após 4 tentativas
+23,MBPP/432,compounding_scale,"['compounding_scale', 'float32_ticker']",1,0.5919,2767.58,True,False,valid,cand_013.py,,,,74,23,True,3ed4674fe1a93652f84986404662cb79,
+24,MBPP/432,lru_cached_gain,"['lru_cached_gain', 'float_accumulator']",1,0.5272,381.71,False,False,discarded,,,,,74,24,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000225000075)"
+25,MBPP/432,float32_ticker,"['float32_ticker', 'float_accumulator']",1,0.5717,,,,generation_error,,,,,74,25,,,desistiu de gerar (#25 MBPP/432 float32_ticker+float_accumulator) após 4 tentativas
+26,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,1064.39,True,False,valid,cand_014.py,,,,74,26,True,e74a5f27936345d844963c308b94e630,
+27,MBPP/432,lru_cached_gain,"['lru_cached_gain', 'compounding_scale']",1,0.5272,,,,generation_error,,,,,74,27,,,desistiu de gerar (#27 MBPP/432 lru_cached_gain+compounding_scale) após 4 tentativas
+28,MBPP/432,float_accumulator,"['float_accumulator', 'class_calibrator']",1,0.565,1833.39,False,False,discarded,,,,,81,1,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.5000112500056275)"
+29,MBPP/432,lru_cached_gain,"['lru_cached_gain', 'compounding_scale']",1,0.5272,1222.66,True,False,valid,cand_001.py,,,,81,2,True,5376075a06be46719d8c89ae0845d0a2,
+30,MBPP/432,float_accumulator,['float_accumulator'],1,0.565,496.1,True,False,valid,cand_002.py,,,,81,3,True,37aa3546d75e565bda4dafa8cd0fc37f,
+31,MBPP/432,lru_cached_gain,"['lru_cached_gain', 'float_accumulator']",1,0.5272,1861.57,True,False,valid,cand_003.py,,,,81,4,True,b27ccded0325a29abf765e738960fdc7,
+32,MBPP/432,class_calibrator,"['class_calibrator', 'float32_ticker']",1,0.5375,2787.92,True,False,valid,cand_004.py,,,,81,5,True,345dca1d5fa0b0d806eb56c6b615247e,
+33,MBPP/432,float32_ticker,"['float32_ticker', 'compounding_scale']",1,0.5717,,,,generation_error,,,,,81,6,,,desistiu de gerar (#6 MBPP/432 float32_ticker+compounding_scale) após 4 tentativas
+34,MBPP/432,compounding_scale,['compounding_scale'],1,0.5919,910.36,True,False,valid,cand_005.py,,,,81,7,True,7c0d974e1ca6cee475d7afa75d2e0353,
+35,MBPP/432,compounding_scale,['compounding_scale'],1,0.5919,1018.86,False,False,discarded,,,,,81,8,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.000016200004374)"
+36,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,508.57,True,False,valid,cand_006.py,,,,81,9,True,04cadf9ce18745c958680df25b405f74,
+37,MBPP/432,lru_cached_gain,"['lru_cached_gain', 'float_accumulator']",1,0.5272,,,,generation_error,,,,,81,10,,,desistiu de gerar (#10 MBPP/432 lru_cached_gain+float_accumulator) após 4 tentativas
+38,MBPP/432,class_calibrator,"['class_calibrator', 'float32_ticker']",1,0.5375,315.58,True,False,valid,cand_007.py,,,,81,11,True,5bdd3e776a99a757cda5be0f95ce9f8e,
+39,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,2101.7,False,False,discarded,,,,,81,12,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500008964166744)"
+40,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,325.65,True,False,valid,cand_008.py,,,,81,13,True,2e6ad6e646008474f45d8c688fdde75e,
+41,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,385.74,True,False,valid,cand_009.py,,,,81,14,True,594d1086909b690a5b9cf16f5229600f,
+42,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,1972.12,True,False,valid,cand_010.py,,,,81,15,True,62eefc01d9fec53afb97dfc5ccf76d20,
+43,MBPP/432,compounding_scale,"['compounding_scale', 'lru_cached_gain']",1,0.5919,2910.82,False,False,discarded,,,,,87,1,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.50001072883606)"
+44,MBPP/432,class_calibrator,"['class_calibrator', 'float32_ticker']",1,0.5375,973.6,False,False,discarded,,,,,87,2,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500008550003247)"
+45,MBPP/432,float_accumulator,['float_accumulator'],1,0.565,526.46,False,False,discarded,,,,,87,3,,,"code_error: saída divergente no test_case 2 (healthy=7.5, aging=7.500009618750002)"
+46,MBPP/432,compounding_scale,"['compounding_scale', 'class_calibrator']",1,0.5919,376.64,False,False,discarded,,,,,87,4,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)"
+47,MBPP/432,float32_ticker,"['float32_ticker', 'float_accumulator']",1,0.5717,,,,generation_error,,,,,87,5,,,desistiu de gerar (#5 MBPP/432 float32_ticker+float_accumulator) após 4 tentativas
+48,MBPP/432,float32_ticker,['float32_ticker'],1,0.5717,1025.41,False,False,discarded,,,,,87,6,,,"code_error: saída divergente no test_case 0 (healthy=20.0, aging=20.000159999999596)"
+49,MBPP/432,lru_cached_gain,['lru_cached_gain'],1,0.5272,379.08,False,False,discarded,,,,,87,7,,,"code_error: saída divergente no test_case 1 (healthy=15.0, aging=15.0000240000096)"
+50,MBPP/432,float32_ticker,"['float32_ticker', 'class_calibrator']",1,0.5717,961.94,False,False,discarded,,,,,87,8,,,"code_error: saída divergente no test_case 0 (healthy=20.0, aging=20.000044)"

@@ -1,0 +1,7 @@
+versao,status,iteracoes,metrica,inicio,fim,tempo_s
+healthy,ok,50000,abs_error,0.0,0.0,0.1
+v1_float32_ticker,ok,50000,abs_error,0.0,0.11920928955078125,1.1
+v2_compounding_scale+class_calibrator,ok,50000,abs_error,0.0,0.10339031592663872,0.1
+v3_compounding_scale,ok,50000,abs_error,0.0,1.0253652034919867,1.2
+v4_float32_ticker+float_accumulator,ok,50000,abs_error,0.0,0.9126760000000012,0.2
+v5_lru_cached_gain,ok,50000,abs_error,0.0,0.2010033213765574,1.1

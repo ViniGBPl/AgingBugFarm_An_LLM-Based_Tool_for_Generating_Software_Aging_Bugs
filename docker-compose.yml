@@ -8,12 +8,24 @@ services:
       - ollama_data:/root/.ollama
       - ./ollama-entrypoint.sh:/entrypoint.sh
     entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    environment:
+      - GEN_MODEL=qwen3.6:27b
+      - EMBED_MODEL=nomic-embed-text
     healthcheck:
-      test: ["CMD", "ollama", "list"]
-      interval: 15s
+      test: ["CMD-SHELL", "test -f /root/.ollama/.models_ready"]
+      interval: 30s
       timeout: 10s
-      retries: 10
-      start_period: 20s
+      retries: 120
+      start_period: 60s
+    # NVIDIA GPU (strongly recommended: Qwen3.6-27B needs ~16 GB of GPU/RAM memory).
+    # Requires the NVIDIA Container Toolkit. Remove this block to run on CPU only (very slow).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
 
   benchmark:
     build: .
@@ -25,7 +37,7 @@ services:
       - OLLAMA_URL=http://ollama:11434/api/generate
       - BASE_PATH=/app
     volumes:
-      - ./tasks:/app/tasks
+      - ./output:/app/output
       - ./dataset_aging_benchmark.csv:/app/dataset_aging_benchmark.csv
     stdin_open: true
     tty: true

@@ -1,0 +1,1180 @@
+[
+ {
+  "cid": 1,
+  "file": "cand_001.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 544.24,
+  "marker_ok": false,
+  "attempt": 1,
+  "norm_hash": "d287b63103e6e1c625a7b5b3e44576d1",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 2,
+  "file": "cand_002.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 281.24,
+  "marker_ok": false,
+  "attempt": 2,
+  "norm_hash": "db575993ee694cbe7e8460c8c560a4d7",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 3,
+  "file": "cand_003.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry",
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 528.31,
+  "marker_ok": false,
+  "attempt": 3,
+  "norm_hash": "b414ae42f4f54de680e82a93258cccf9",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 4,
+  "file": "cand_004.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 363.67,
+  "marker_ok": false,
+  "attempt": 4,
+  "norm_hash": "fab9e3749f220bdaece7970a9f1c300a",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 5,
+  "file": "cand_005.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 326.43,
+  "marker_ok": false,
+  "attempt": 5,
+  "norm_hash": "05c796aca7ce81b32539002abd819c84",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a closure or default argument that captures a container of open files which keeps growing"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 6,
+  "file": "cand_006.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 280.45,
+  "marker_ok": false,
+  "attempt": 6,
+  "norm_hash": "6538d44b72e235ce512863b9c333ac85",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 7,
+  "file": "cand_007.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 998.02,
+  "marker_ok": false,
+  "attempt": 7,
+  "norm_hash": "1376415ac921a435c6d8e1be941ac823",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 8,
+  "file": "cand_008.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 1027.27,
+  "marker_ok": false,
+  "attempt": 8,
+  "norm_hash": "3dab3e5e37907fea16d70adb2494a4bc",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 9,
+  "file": "cand_009.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry",
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 498.27,
+  "marker_ok": false,
+  "attempt": 9,
+  "norm_hash": "1068c1d2a210cf881e7cd74fc9aaa879",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 10,
+  "file": "cand_010.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 306.16,
+  "marker_ok": false,
+  "attempt": 10,
+  "norm_hash": "1c8c76f5e476b815e8374ac76dee11d2",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a cache keyed by the call arguments that returns open file objects and never evicts or closes them"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 11,
+  "file": "cand_011.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 285.85,
+  "marker_ok": false,
+  "attempt": 11,
+  "norm_hash": "e3bc29c39e56219380614d38d8f77ea0",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 12,
+  "file": "cand_012.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry",
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 298.88,
+  "marker_ok": false,
+  "attempt": 12,
+  "norm_hash": "a3c0997431d7f0af44563f0ed8755632",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 13,
+  "file": "cand_013.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 519.92,
+  "marker_ok": false,
+  "attempt": 13,
+  "norm_hash": "ce86b1eff2befffc8cb2db311707599d",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 14,
+  "file": "cand_014.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 363.99,
+  "marker_ok": false,
+  "attempt": 14,
+  "norm_hash": "c4ab928498b52980abdf3f39dfc829aa",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 15,
+  "file": "cand_015.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 247.06,
+  "marker_ok": false,
+  "attempt": 15,
+  "norm_hash": "ff02a93bf2ecf3422e23a4ff23abdecb",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a cache keyed by the call arguments that returns open file objects and never evicts or closes them"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 16,
+  "file": "cand_016.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 1032.09,
+  "marker_ok": false,
+  "attempt": 16,
+  "norm_hash": "0c27fc362d8d6efe1b0303a18a242cb5",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a closure or default argument that captures a container of open files which keeps growing"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 17,
+  "file": "cand_017.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 352.32,
+  "marker_ok": false,
+  "attempt": 17,
+  "norm_hash": "388065290856d58519dcebf41bdf9b2d",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a closure or default argument that captures a container of open files which keeps growing"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 18,
+  "file": "cand_018.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 342.45,
+  "marker_ok": false,
+  "attempt": 18,
+  "norm_hash": "ef7f1fb7b9135bbeb65e8f9d70e2285e",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 19,
+  "file": "cand_019.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 210.11,
+  "marker_ok": false,
+  "attempt": 19,
+  "norm_hash": "41f62d1d0f67c68b929d67d1874f6d7a",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 20,
+  "file": "cand_020.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 306.42,
+  "marker_ok": false,
+  "attempt": 20,
+  "norm_hash": "5c4dbd4cfece2019d2e1addc23aaf5cd",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 21,
+  "file": "cand_021.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 3730.4,
+  "marker_ok": false,
+  "attempt": 21,
+  "norm_hash": "2af42ab09d1de30a19cff1b00128713e",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 22,
+  "file": "cand_022.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 1107.08,
+  "marker_ok": false,
+  "attempt": 22,
+  "norm_hash": "c6f81638415e955c4f825aa89bb3eb80",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a helper function called by the main function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 23,
+  "file": "cand_023.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 118.2,
+  "marker_ok": false,
+  "attempt": 23,
+  "norm_hash": "2108de5fba0d313d3e703928a2c76b09",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a closure or default argument that captures a container of open files which keeps growing"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 24,
+  "file": "cand_024.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 449.59,
+  "marker_ok": false,
+  "attempt": 24,
+  "norm_hash": "198261542945b4fce5272fcc4ce90717",
+  "directives": {
+   "scenario": "scientific measurement logger",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a cache keyed by the call arguments that returns open file objects and never evicts or closes them"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 25,
+  "file": "cand_025.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 239.84,
+  "marker_ok": false,
+  "attempt": 25,
+  "norm_hash": "c48175b6374338ed71ea50bf76d57b97",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a helper function called by the main function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 26,
+  "file": "cand_026.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 277.63,
+  "marker_ok": false,
+  "attempt": 26,
+  "norm_hash": "1718ab0132581e68957363e890261ccd",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 27,
+  "file": "cand_027.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 861.34,
+  "marker_ok": false,
+  "attempt": 27,
+  "norm_hash": "02adcdfef6e6ae0d772eac04e08c4aaa",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 28,
+  "file": "cand_028.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 318.45,
+  "marker_ok": false,
+  "attempt": 28,
+  "norm_hash": "fad015e45c4b362978e0067412332380",
+  "directives": {
+   "scenario": "web session and request router",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 29,
+  "file": "cand_029.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 331.58,
+  "marker_ok": false,
+  "attempt": 29,
+  "norm_hash": "58a69763f43cb4251c35065ed8f290e5",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a cache keyed by the call arguments that returns open file objects and never evicts or closes them"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 30,
+  "file": "cand_030.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 401.4,
+  "marker_ok": false,
+  "attempt": 31,
+  "norm_hash": "653bc27de44998cd147659027c8a9039",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a few inline statements inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 31,
+  "file": "cand_031.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 824.15,
+  "marker_ok": false,
+  "attempt": 32,
+  "norm_hash": "4ddba72b850f18f1f7f1ab5d1f9a7adb",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a decorator wrapped around the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 32,
+  "file": "cand_032.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 394.23,
+  "marker_ok": false,
+  "attempt": 33,
+  "norm_hash": "4852aa65cc817b53cc898439ac11669c",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a generator or context-manager object that keeps its file open (suspended inside a `with` block, or an __exit__ that does not close)"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 33,
+  "file": "cand_033.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle",
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 306.56,
+  "marker_ok": false,
+  "attempt": 35,
+  "norm_hash": "cc9f43766ce2db71ba16c0fb6a9b81b5",
+  "directives": {
+   "scenario": "e-commerce shopping cart service",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 34,
+  "file": "cand_034.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 799.92,
+  "marker_ok": false,
+  "attempt": 36,
+  "norm_hash": "dc2c4880f7bd6f8ee882d01378804ba6",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a few inline statements inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 35,
+  "file": "cand_035.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 445.47,
+  "marker_ok": false,
+  "attempt": 37,
+  "norm_hash": "6c121313275b6c13b46c7eee711d2d5b",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 36,
+  "file": "cand_036.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append",
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 148.04,
+  "marker_ok": false,
+  "attempt": 38,
+  "norm_hash": "dde66369baa39a834471dfd111bde86b",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a few inline statements inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 37,
+  "file": "cand_037.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_dict_registry",
+  "pattern_ids": [
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.5139,
+  "gen_time_s": 1327.68,
+  "marker_ok": false,
+  "attempt": 39,
+  "norm_hash": "bfbd0c4a63f986ffc85432e20f887534",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 38,
+  "file": "cand_038.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 977.74,
+  "marker_ok": false,
+  "attempt": 40,
+  "norm_hash": "e0a355a8032d9e1e6e62689807954bd4",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 39,
+  "file": "cand_039.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 955.52,
+  "marker_ok": false,
+  "attempt": 41,
+  "norm_hash": "c129fbe979fbc48d9ef9ac5deefcb709",
+  "directives": {
+   "scenario": "text / log parsing tool",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 40,
+  "file": "cand_040.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "lru_cached_handle",
+  "pattern_ids": [
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5449,
+  "gen_time_s": 348.19,
+  "marker_ok": false,
+  "attempt": 42,
+  "norm_hash": "a00bb2a67dec51bc8657c865c5521ad1",
+  "directives": {
+   "scenario": "file metadata indexer",
+   "shape": "a context manager used inside the function",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 41,
+  "file": "cand_041.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "lru_cached_handle"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 874.8,
+  "marker_ok": false,
+  "attempt": 43,
+  "norm_hash": "3c5c4e9161df669a1a3df58641d799c7",
+  "directives": {
+   "scenario": "financial transaction audit log",
+   "shape": "a helper function called by the main function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 42,
+  "file": "cand_042.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed",
+   "class_instance_handles"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 949.35,
+  "marker_ok": false,
+  "attempt": 44,
+  "norm_hash": "ba1d2ef9dbd9f730aa295a8470a6510e",
+  "directives": {
+   "scenario": "IoT sensor ingestion pipeline",
+   "shape": "a small helper class with a couple of methods",
+   "code_size": "elaborate: roughly 25-50 added lines, including at least one branch and one loop or comprehension",
+   "route": "a closure or default argument that captures a container of open files which keeps growing"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 43,
+  "file": "cand_043.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 909.24,
+  "marker_ok": false,
+  "attempt": 45,
+  "norm_hash": "68594f4fdfb315b1d22aaae386309d33",
+  "directives": {
+   "scenario": "image tile processing pipeline",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a module-level container (list, dict, set or deque) that holds open file objects and only grows"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 44,
+  "file": "cand_044.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "handle_list_append",
+  "pattern_ids": [
+   "handle_list_append",
+   "handle_dict_registry"
+  ],
+  "size": 1,
+  "sim": 0.4776,
+  "gen_time_s": 368.46,
+  "marker_ok": false,
+  "attempt": 46,
+  "norm_hash": "74075f67256e6c90d958ab61e72c73c3",
+  "directives": {
+   "scenario": "machine-learning feature cache",
+   "shape": "a context manager used inside the function",
+   "code_size": "minimal: roughly 3-8 added lines",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 45,
+  "file": "cand_045.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 282.68,
+  "marker_ok": false,
+  "attempt": 47,
+  "norm_hash": "5599fb73606a00b306594e058920d105",
+  "directives": {
+   "scenario": "network packet monitor",
+   "shape": "a closure / factory that keeps the state",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "raw OS-level descriptors (os.open, os.dup, os.pipe) whose integers are never closed"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 46,
+  "file": "cand_046.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 962.96,
+  "marker_ok": false,
+  "attempt": 48,
+  "norm_hash": "ca1c5b6e3cb5a0d737d9cd17b86a3cae",
+  "directives": {
+   "scenario": "chat and notification service",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "thread-local or context-local storage that accumulates open handles"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 47,
+  "file": "cand_047.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "raw_fd_never_closed",
+  "pattern_ids": [
+   "raw_fd_never_closed"
+  ],
+  "size": 1,
+  "sim": 0.5024,
+  "gen_time_s": 256.59,
+  "marker_ok": false,
+  "attempt": 49,
+  "norm_hash": "35599996d3178b4ec20a4241a17906e6",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a module-level registry object with register/lookup helpers",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a class attribute shared by all instances, filled by instances that open a file and never close it"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ },
+ {
+  "cid": 48,
+  "file": "cand_048.py",
+  "task_id": "MBPP/72",
+  "pattern_id": "class_instance_handles",
+  "pattern_ids": [
+   "class_instance_handles",
+   "handle_list_append"
+  ],
+  "size": 1,
+  "sim": 0.4737,
+  "gen_time_s": 853.86,
+  "marker_ok": false,
+  "attempt": 50,
+  "norm_hash": "01e61da7aa62e95e46ff01dfaf6fb148",
+  "directives": {
+   "scenario": "game event loop and replay system",
+   "shape": "a context manager used inside the function",
+   "code_size": "moderate: roughly 10-25 added lines, including at least one branch (if/else)",
+   "route": "a logging handler, callback or event-listener registry that keeps handlers holding open files"
+  },
+  "probe_ok": null,
+  "probe_blocks": null,
+  "probe_rss_mb": null
+ }
+]

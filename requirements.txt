@@ -1,4 +1,7 @@
 requests
 datasets
-huggingface_hub
+numpy
+pandas
+radon
 psutil
+scipy

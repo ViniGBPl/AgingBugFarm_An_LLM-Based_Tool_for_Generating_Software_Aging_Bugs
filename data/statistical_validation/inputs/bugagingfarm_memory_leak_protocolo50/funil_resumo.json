@@ -1,0 +1,11 @@
+{
+ "tipo_bug": "memory_leak",
+ "metodo_base": "MBPP/11",
+ "total_geracoes": 50,
+ "erro_geracao_llm": 0,
+ "erro_codigo_validacao": 6,
+ "validas_codigo": 44,
+ "programas_distintos": 44,
+ "protocolo_completo": true,
+ "erro_codigo": 6
+}

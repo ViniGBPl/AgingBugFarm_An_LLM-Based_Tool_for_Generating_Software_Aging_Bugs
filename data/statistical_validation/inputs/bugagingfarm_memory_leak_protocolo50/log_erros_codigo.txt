@@ -1,0 +1,18 @@
+#7 [discarded] weakref_finalize_cycle
+code_error: exceção no test_case 0: cannot create weak reference to 'list' object
+
+#21 [discarded] lru_cache_on_method
+code_error: compile/exec error: no binding for nonlocal '_simulation_tick' found (<string>, line 23)
+
+#35 [discarded] exception_traceback_retention
+code_error: exceção no test_case 0: cart_sync
+
+#37 [discarded] bucketed_dict_of_lists
+code_error: exceção no test_case 0: 0
+
+#38 [discarded] weakref_finalize_cycle
+code_error: exceção no test_case 0: cannot create weak reference to 'dict' object
+
+#44 [discarded] itertools_tee_lag
+code_error: exceção no test_case 0: cannot access local variable '_audit_read_pos' where it is not associated with a value
+

@@ -1,0 +1,7 @@
+versao,status,iteracoes,metrica,inicio,fim,tempo_s
+healthy,ok,50000,rss_mb,18.031,18.047,0.2
+v1_thread_list_append,parou: mais de 100000 threads,33500,rss_mb,18.156,1757.492,26.7
+v2_orphan_daemon_thread,ok,50000,rss_mb,18.285,1516.852,8.1
+v3_orphan_daemon_thread,ok,50000,rss_mb,18.156,1597.156,9.6
+v4_class_instance_workers,parou: mais de 3000 MB de RAM,49000,rss_mb,18.273,3012.77,20.9
+v5_thread_list_append,parou: mais de 3000 MB de RAM,32000,rss_mb,18.164,3002.309,23.2

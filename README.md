@@ -1,152 +1,131 @@
-# AgingBugFarm: An LLM-Based Tool for Generating Software Aging Bugs
+# AgingBugFarm
 
-Tool for automatic generation of **Software Aging** benchmarks using the MBPP dataset and the local **DeepSeek-R1:7b** model via Ollama.
+**AgingBugFarm** is an LLM-based tool that generates Python programs with **software aging bugs**. It starts from healthy MBPP programs and injects four kinds of aging bug:
 
-Generates Python code with intentional bugs of:
-- **Memory Leak** — memory leak via global lists
-- **File Leak** — file descriptors that are never closed
-- **Numerical Drift** — accumulation of float precision error
-- **Thread Leak** — zombie threads that never terminate
+| Bug type | Aging indicator |
+|---|---|
+| `memory_leak` | resident memory (RSS) grows across calls |
+| `thread_leak` | number of live threads grows |
+| `file_leak` | number of open file descriptors grows |
+| `numerical_drift` | relative numerical error accumulates slowly |
 
-The result is exported as **JSON** (per category) and as a unified **CSV**, ready to use as a training dataset.
+Generation is done with **Qwen3.6-27B** (Q4_K_M, through Ollama) and **RAG** over a knowledge base of aging-bug patterns (embeddings from `nomic-embed-text`).
 
-Among the datasets, three can be used for this evaluation: `dataset_aging_benchmark_small.csv`, which contains two examples of each type of bug; `balanced_validated_dataset (1).csv`, which was validated in two stages; and `extended_generated_dataset.csv`, which provides a larger set of examples but underwent a more limited validation process.
+Each candidate program is validated before it is kept:
+1. It runs in an isolated subprocess.
+2. It must still pass the original MBPP tests, so the functional behaviour is unchanged.
+3. It must show the aging symptom.
+4. It must not be an AST duplicate of a program already kept.
 
-For `balanced_validated_dataset (1).csv`, the generated code was validated in two stages. First, the generated code was tested to verify whether it produced the same outputs as the original code, ensuring that its original functionality was preserved. Subsequently, the code was evaluated to determine whether any symptoms of software aging emerged. This was done through multiple executions and by comparing the results with those of the original code.
-
-For `extended_generated_dataset.csv`, only functional validation was performed using the available tests. Therefore, the presence or absence of software aging effects was not explicitly verified. However, this dataset provides a broader set of examples, making it useful for expanding the evaluation despite the lack of specific validation for software aging symptoms.
-
-
----
-
-## Prerequisites
-
-- [Docker](https://docs.docker.com/get-docker/)
-- [Docker Compose](https://docs.docker.com/compose/install/)
-- ~5GB of disk space (DeepSeek model ~4GB)
-- Internet connection (only for first use, to download the model and the dataset)
-
-> **NVIDIA GPU (optional):** if you have a compatible card, generation is much faster.
-> Install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacuda/container-toolkit/install-guide.html) and uncomment the `deploy` block in `docker-compose.yml`.
+This repository has the tool and the material for the experiments in the paper.
 
 ---
 
-## How to use
+## 1. Running the tool with Docker (recommended)
 
-### 1. Clone the repository
+Requirements:
+- Docker and Docker Compose.
+- An NVIDIA GPU with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/). Qwen3.6-27B needs about 16 GB of GPU memory.
 
-```bash
-git clone https://github.com/ViniGBPl/Aging-Benchmark-Generator.git
-cd Aging-Benchmark-Generator
-```
-
-### 2. Create the empty CSV file (only needed the first time)
+To run on CPU only, remove the `deploy:` block from `docker-compose.yml`. It works, but each LLM call is very slow.
 
 ```bash
-echo "" > dataset_aging_benchmark.csv
+git clone https://github.com/ViniGBPl/AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs.git
+cd AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs
+
+docker compose up -d ollama                  # downloads qwen3.6:27b and nomic-embed-text on the first run (~17 GB)
+docker compose run --rm benchmark            # interactive menu
 ```
 
-### 3. Start the containers
+The menu asks for:
+- the action: generate + export CSV / generate only / export only;
+- the bug type(s);
+- how many bugs to generate;
+- optionally, a fixed MBPP task id;
+- the seed;
+- whether to use *exact attempts*, which makes N generation attempts instead of retrying until N valid bugs exist.
+
+Outputs:
+
+```
+output/<bug_type>/dataset_<bug_type>_pares.csv     # healthy/aging pairs + metadata (pattern, theme, attempts, …)
+output/<bug_type>/...                              # logs and per-program files
+dataset_aging_benchmark.csv                        # all bug types merged (export step)
+```
+
+### Non-interactive use (CLI)
 
 ```bash
-docker compose up -d --build
+docker compose run --rm benchmark python -m agingbugfarm.cli --bug-type memory_leak --n-bugs 10 --seed 50
+docker compose run --rm benchmark python -m agingbugfarm.cli --bug-type all --n-bugs 5 --n-tasks 20
+docker compose run --rm benchmark python -m agingbugfarm.cli --bug-type file_leak --task-id 72 --n-bugs 50 --exact-attempts
+docker compose run --rm benchmark python export_csv.py
 ```
 
-On the **first run**, this will:
-1. Download the Ollama image
-2. Download the `deepseek-r1:7b` model (~4GB) — **may take a few minutes**
-3. Keep the container ready for use
+| Flag | Meaning |
+|---|---|
+| `--bug-type` | `memory_leak`, `thread_leak`, `file_leak`, `numerical_drift` or `all` |
+| `--n-bugs` | valid bugs wanted per task (with `--exact-attempts`, the number of attempts) |
+| `--n-tasks` | how many MBPP tasks to sample |
+| `--task-id` | use one fixed MBPP task, as in the statistical validation |
+| `--seed` | random seed for task, pattern and directive sampling |
+| `--exact-attempts` | make exactly N attempts and keep failures out (no replacement) |
+| `--no-dedupe` | turn off AST deduplication |
 
-### 4. Open the interactive menu
+## 2. Running without Docker
 
 ```bash
-docker exec -it benchmark python generate.py
+python -m venv .venv && source .venv/bin/activate     # Python 3.13
+pip install -r requirements.txt
+ollama pull qwen3.6:27b && ollama pull nomic-embed-text
+export OLLAMA_URL=http://localhost:11434/api/generate
+python generate.py
 ```
 
-The full menu will appear:
+## 3. How generation works (short version)
+
+1. A healthy MBPP program is selected.
+2. The RAG step retrieves aging-bug patterns from the bug type's knowledge base:
+   - 41 patterns for memory, 5 for each of the other types;
+   - sampling ∝ exp(s/T) with T = 0.5, a usage penalty (1+u)^2, and a second pattern with probability 0.5.
+3. The prompt describes the pattern(s) in natural language (no code snippets) and adds diversity directives: 12 themes × 7 code shapes × 3 sizes.
+4. Qwen3.6-27B writes the aging version (temperature 0.9, top-p 0.95).
+   - Timeouts are 600/900/1200 s per call and up to 4 tries per program.
+5. The program is validated:
+   - MBPP tests pass;
+   - the aging symptom is measured;
+   - for drift, the relative error must stay under 1e-7 in the first calls and grow slowly afterwards;
+   - AST dedupe.
+
+The code lives in `agingbugfarm/pipelines/<bug_type>.py`, one module per bug type, and `agingbugfarm/cli.py` drives them.
+
+## 4. Paper experiments
+
+See [`experiments/README.md`](experiments/README.md). It maps each folder to a section of the paper:
+
+| Folder | Paper |
+|---|---|
+| `experiments/01_kaggle_environment` | environment / reproducibility details |
+| `experiments/02_representative_examples` | representative examples and their aging curves |
+| `experiments/03_statistical_validation` | statistical validation (50 generations per bug type, Mann-Whitney) |
+| `experiments/04_ast_vs_llm_rag` | AST-based mutation vs. LLM+RAG |
+| `experiments/05_detection_codebert_static` | detection with CodeBERT and static analysers |
+| `data/` | generated programs, executions and result tables used in the paper |
+
+Detection datasets: `data/detection/aging_evaluation_dataset.csv` (v6, 278 programs, used in the paper) and `aging_evaluation_dataset_v7.csv` (v7, 320 programs, extended).
+
+## 5. Repository layout
 
 ```
-=======================================================
-      Benchmark Aging — Bug Generator
-=======================================================
-
-What do you want to do?
-  [1] Generate bugs and export CSV
-  [2] Only generate bugs (JSON)
-  [3] Only export CSV (JSONs already exist)
-
-Option: 1
-
-Which bug types do you want to generate?
-  [1] Memory Leak
-  [2] File Leak
-  [3] Numerical Drift
-  [4] Thread Leak
-  [5] All
-
-Option (e.g.: 1 3 5): 5
-
-How many examples do you want to generate per bug type?
-  More examples = more generation time
-  Recommended for testing: 5 to 10
-   For a full benchmark: 30+
-
-Amount (default: 10): 10
+agingbugfarm/          tool (pipelines per bug type + CLI)
+generate.py            interactive menu
+export_csv.py          merges output/*/dataset_*_pares.csv
+Dockerfile, docker-compose.yml, ollama-entrypoint.sh
+experiments/           notebooks and scripts of the paper
+data/                  datasets and results of the paper
+legacy/                first version of the tool (DeepSeek-R1 7B prompt-only generator), kept for reference
 ```
 
-### 5. Find the generated files
+## Citation
 
-**JSONs** per category in `tasks/`:
-```
-tasks/
-├── memory_leak/mbpp_aging_benchmark.json
-├── file_leak/mbpp_aging_benchmark.json
-├── numerical_drift/mbpp_aging_benchmark.json
-└── thread_leak/mbpp_aging_benchmark.json
-```
-
-**Unified CSV** in the project root:
-```
-dataset_aging_benchmark.csv
-```
-
-The CSV contains the columns `bug_type`, `index`, `task_id`, `aging_type`, `code_type`, `code`, and `label` — compatible with training pipelines such as CodeBERT.
-
----
-
-## Running again
-
-To generate more examples later:
-
-```bash
-docker exec -it benchmark python generate.py
-```
-
-The script automatically detects the existing JSONs and **resumes where it left off** — without reprocessing examples that were already generated. To export the CSV with the accumulated data, choose option `[3]` in the menu.
-
-> The model is **not downloaded again** on subsequent runs — it stays saved in the `ollama_data` volume.
-
----
-
-## Project structure
-
-```
-Aging-Benchmark-Generator/
-├── docker-compose.yml
-├── Dockerfile
-├── requirements.txt
-├── ollama-entrypoint.sh          ← initializes Ollama and downloads the model
-├── generate.py                   ← interactive menu (entry point)
-├── json_to_csv.py                ← converts the JSONs into a unified CSV
-├── dataset_aging_benchmark.csv   ← exported dataset
-├── scripts/
-│   ├── vazamento_memoria.py
-│   ├── vazamento_arquivo.py
-│   ├── vazamento_numerico.py
-│   └── vazamento_thread.py
-└── tasks/                        ← generated JSONs
-    ├── memory_leak/
-    ├── file_leak/
-    ├── numerical_drift/
-    └── thread_leak/
-```
+If you use AgingBugFarm, please cite the paper (reference will be added after publication).
