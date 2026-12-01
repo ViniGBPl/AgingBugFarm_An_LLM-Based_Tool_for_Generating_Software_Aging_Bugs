@@ -850,13 +850,44 @@ for r in rag_index:
     rows_csv.append({**base, "code": t["original_code"], "label": 0, "source": orig_file, "pattern_id": "original"})
     rows_csv.append({**base, "code": bug, "label": 1, "source": r["file"], "pattern_id": r["pattern_id"]})
 
-df_check = pd.DataFrame(check)
+df_check = pd.DataFrame(check, columns=["id", "task_id", "arquivo_bug", "valido", "detalhe"])
 print(df_check.to_string(index=False))
 bad = df_check[~df_check.valido]
 if len(bad): print(f"\n[ATENÇÃO] {len(bad)} par(es) inválido(s): não entram no CSV")
 
 ok_ids = set(df_check[df_check.valido].id)
-df_out = pd.DataFrame([r for r in rows_csv if r["pair_id"] in ok_ids])
+
+# ── one JSON record per accepted method (paper Section III-F); export_csv.py consolidates them ──
+EXPECTED_AGING_EFFECT = 'The number of live threads grows with every call; the extra threads stay alive until the process ends.'
+os.makedirs(os.path.join(OUT, "records"), exist_ok=True)
+_cand_by_id = {c["cid"]: c for c in rag_cands}
+for r in rag_index:
+    if r["id"] not in ok_ids: continue
+    t = TASK_BY_KEY[r["task_id"]]
+    _c = _cand_by_id.get(r["cand"], {})
+    _pids = r["pattern_ids"].split("|")
+    _explanation = " ".join(f"{KB_BY_ID[p]['title']}: {KB_BY_ID[p]['description']}" for p in _pids if p in KB_BY_ID)
+    _record = {
+        "record_id": f"thread_leak_{r['id']:03d}",
+        "method_id": r["task_id"],
+        "entry_point": t["entry_point"],
+        "bug_type": "thread_leak",
+        "original_code": t["original_code"],
+        "aging_code": open(os.path.join(D["codes_rag"], r["file"]), encoding="utf-8").read(),
+        "explanation": _explanation,
+        "expected_aging_effect": EXPECTED_AGING_EFFECT,
+        "pattern_ids": _pids,
+        "directives": _c.get("directives"),
+        "attempt": r["attempt"],
+        "gen_time_s": r["gen_time_s"],
+        "model": GEN_MODEL,
+        "seed": SEED,
+    }
+    with open(os.path.join(OUT, "records", f"{_record['record_id']}.json"), "w", encoding="utf-8") as _f:
+        json.dump(_record, _f, ensure_ascii=False, indent=2)
+print(f"{len(ok_ids)} JSON records -> {os.path.join(OUT, 'records')}")
+df_out = pd.DataFrame([r for r in rows_csv if r["pair_id"] in ok_ids],
+                      columns=["code", "label", "bug_type", "source", "pattern_id", "task_id", "pair_id"])
 df_out = df_out[["code", "label", "bug_type", "source", "pattern_id", "task_id", "pair_id"]]
 csv_path = os.path.join(OUT, "dataset_thread_leak_pares.csv")
 df_out.to_csv(csv_path, index=False)

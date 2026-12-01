@@ -13,9 +13,10 @@ Generation is done with **Qwen3.6-27B** (Q4_K_M, through Ollama) and **RAG** ove
 
 Each candidate program is validated before it is kept:
 1. It runs in an isolated subprocess.
-2. It must still pass the original MBPP tests, so the functional behaviour is unchanged.
-3. It must show the aging symptom.
-4. It must not be an AST duplicate of a program already kept.
+2. It must return the same outputs as the original program on the MBPP test inputs (numerical drift: relative tolerance 1e-6), so the functional behaviour is unchanged.
+3. It must not be an AST duplicate of a program already kept.
+
+The aging symptom itself is not checked during generation. It is measured afterwards, by executing the programs (see `experiments/03_statistical_validation`).
 
 This repository has the tool and the material for the experiments in the paper.
 
@@ -59,10 +60,21 @@ The menu asks for:
 Outputs:
 
 ```
-output/<bug_type>/dataset_<bug_type>_pares.csv     # healthy/aging pairs + metadata (pattern, theme, attempts, …)
-output/<bug_type>/...                              # logs and per-program files
-output/dataset_aging_benchmark.csv                 # all bug types merged (export step)
+output/<bug_type>/records/<bug_type>_NNN.json      # one JSON record per accepted aging-injected method
+output/<bug_type>/dataset_<bug_type>_pares.csv     # healthy/aging pairs of that run (label 0/1)
+output/<bug_type>/rag_attempts.json                # log of every attempt (patterns, directives, status, failure reason)
+output/<bug_type>/codes_orig/, codes_rag/          # original and aging-injected programs as .py files
+output/dataset_aging_benchmark.csv                 # all JSON records consolidated (export step)
+output/dataset_aging_pairs.csv                     # all healthy/aging pairs merged (detection format)
 ```
+
+Each JSON record stores:
+- `method_id` (MBPP task) and `entry_point`;
+- `original_code` and `aging_code`;
+- `bug_type`;
+- `explanation`: title and description of the knowledge-base pattern(s) used to inject the bug;
+- `expected_aging_effect`;
+- metadata: `pattern_ids`, `directives`, `attempt`, `gen_time_s`, `model`, `seed`.
 
 ### Non-interactive use (CLI)
 
@@ -103,10 +115,10 @@ python generate.py
 4. Qwen3.6-27B writes the aging version (temperature 0.9, top-p 0.95).
    - Timeouts are 600/900/1200 s per call and up to 4 tries per program.
 5. The program is validated:
-   - MBPP tests pass;
-   - the aging symptom is measured;
-   - for drift, the relative error must stay under 1e-7 in the first calls and grow slowly afterwards;
-   - AST dedupe.
+   - the program runs in an isolated subprocess with a 20 s timeout;
+   - it returns the same outputs as the original on the MBPP test inputs (drift: relative tolerance 1e-6);
+   - it is not an AST duplicate of a program already kept;
+   - a failed candidate is discarded and a new one is generated, up to 4×N attempts (`--exact-attempts`: exactly N, no replacement).
 
 The code lives in `agingbugfarm/pipelines/<bug_type>.py`, one module per bug type, and `agingbugfarm/cli.py` drives them.
 
