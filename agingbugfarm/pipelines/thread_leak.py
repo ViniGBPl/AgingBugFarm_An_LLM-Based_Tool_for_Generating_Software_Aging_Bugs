@@ -41,7 +41,11 @@ GEN_MODEL = _P.get("gen_model", "qwen3.6:27b")
 EMBED_MODEL = _P.get("embed_model", "nomic-embed-text")
 OLLAMA_URL = _os.environ.get("OLLAMA_URL", "http://localhost:11434/api/generate")
 OLLAMA_EMBED_URL = OLLAMA_URL.replace("/api/generate", "/api/embed")
-OLLAMA_OPTIONS = {"num_ctx": 16384}
+OLLAMA_OPTIONS = {"num_ctx": int(os.environ.get("NUM_CTX", "16384"))}
+if os.environ.get("NUM_PREDICT"):                        # cap on generated tokens (16 GB profile)
+    OLLAMA_OPTIONS["num_predict"] = int(os.environ["NUM_PREDICT"])
+REQUIRE_SYMPTOM = os.environ.get("REQUIRE_SYMPTOM", "").strip().lower() in ("1", "true", "yes")  # discard candidates the quick probe shows do not age
+THINK = os.environ.get("THINK")                          # "false" turns off the reasoning phase of thinking models
 BASE_TIMEOUT, TIMEOUT_INCREMENT, MAX_TIMEOUT = 600, 300, 3600
 RETRY_SLEEP, MAX_TOTAL_GEN_TIME = 5, 2700
 VALIDATION_TIMEOUT = 20
@@ -124,6 +128,8 @@ def _extract_code(full_text):
 def llm_generate(prompt, tag="", options=None):
     """Gera código; só desiste após MAX_TOTAL_GEN_TIME. `options` sobrescreve OLLAMA_OPTIONS (ex.: temperature)."""
     payload = {"model": GEN_MODEL, "prompt": prompt, "stream": False, "options": {**OLLAMA_OPTIONS, **(options or {})}}
+    if THINK is not None:
+        payload["think"] = THINK.strip().lower() in ("1", "true", "yes")
     attempt, timeout, t0 = 0, BASE_TIMEOUT, time.monotonic()
     while True:
         attempt += 1
@@ -182,6 +188,8 @@ def validate_code_level(healthy_code, buggy_code, entry_point, test_cases):
     return True, "ok"
 
 def _val_worker(h, b, ep, tcs, q):
+    _dn = os.open(os.devnull, os.O_WRONLY); os.dup2(_dn, 1); os.dup2(_dn, 2)   # the tested program's prints/logs do not reach the terminal
+    sys.stdout = open(os.devnull, "w"); sys.stderr = sys.stdout
     try: q.put(validate_code_level(h, b, ep, tcs))
     except Exception as e: q.put((False, f"code_error: exceção inesperada: {e}"))
     q.close(); q.join_thread()
@@ -203,6 +211,8 @@ def validate_isolated(healthy_code, buggy_code, entry_point, test_cases, timeout
 import psutil
 
 def _probe_worker(code_str, entry, args_list, n, q):
+    _dn = os.open(os.devnull, os.O_WRONLY); os.dup2(_dn, 1); os.dup2(_dn, 2)   # the tested program's prints/logs do not reach the terminal
+    sys.stdout = open(os.devnull, "w"); sys.stderr = sys.stdout
     import threading
     ns = {}
     try:
@@ -696,15 +706,18 @@ def generate_rag_candidates(tasks, per_task, **overrides):
             rec.update(status="duplicate", reason="código idêntico (AST normalizado) a um candidato anterior")
         else:
             seen.add(h)
-            probe = probe_leak(code, t) if cfg["probe_leak"] else {"probe_ok": None, "probe_blocks": None, "probe_rss_mb": None}
-            cid = len(cands) + 1
-            fname = f"cand_{cid:03d}.py"
-            open(os.path.join(D["cand_rag"], fname), "w", encoding="utf-8").write(code)
-            cands.append({"cid": cid, "file": fname, "task_id": t["task_id"], "pattern_id": entry["id"],
-                          "pattern_ids": rec["pattern_ids"], "size": size, "sim": rec["sim"], "gen_time_s": rec["gen_time_s"],
-                          "marker_ok": marker_ok, "attempt": n, "norm_hash": h, "directives": directives, **probe})
-            n_ok[t["task_id"]] += 1
-            rec.update(status="valid", file=fname, **probe)
+            probe = probe_leak(code, t) if (cfg["probe_leak"] or REQUIRE_SYMPTOM) else {"probe_ok": None, "probe_blocks": None, "probe_rss_mb": None}
+            if REQUIRE_SYMPTOM and probe.get("probe_ok") is False:
+                rec.update(status="discarded", reason="no_symptom: the quick probe showed no aging symptom", **probe)
+            else:
+                cid = len(cands) + 1
+                fname = f"cand_{cid:03d}.py"
+                open(os.path.join(D["cand_rag"], fname), "w", encoding="utf-8").write(code)
+                cands.append({"cid": cid, "file": fname, "task_id": t["task_id"], "pattern_id": entry["id"],
+                              "pattern_ids": rec["pattern_ids"], "size": size, "sim": rec["sim"], "gen_time_s": rec["gen_time_s"],
+                              "marker_ok": marker_ok, "attempt": n, "norm_hash": h, "directives": directives, **probe})
+                n_ok[t["task_id"]] += 1
+                rec.update(status="valid", file=fname, **probe)
         if rec["status"] == "valid":
             print(f"    [#{n}] OK {t['task_id']} ({n_ok[t['task_id']]}/{n_cand_task}) {'+'.join(rec['pattern_ids'])} "
                   f"probe={rec['probe_ok']}")
@@ -852,10 +865,10 @@ for r in rag_index:
 
 df_check = pd.DataFrame(check, columns=["id", "task_id", "arquivo_bug", "valido", "detalhe"])
 print(df_check.to_string(index=False))
-bad = df_check[~df_check.valido]
+bad = df_check[~df_check.valido.astype(bool)]
 if len(bad): print(f"\n[ATENÇÃO] {len(bad)} par(es) inválido(s): não entram no CSV")
 
-ok_ids = set(df_check[df_check.valido].id)
+ok_ids = set(df_check.loc[df_check.valido.astype(bool), "id"])
 
 # ── one JSON record per accepted method (paper Section III-F); export_csv.py consolidates them ──
 EXPECTED_AGING_EFFECT = 'The number of live threads grows with every call; the extra threads stay alive until the process ends.'

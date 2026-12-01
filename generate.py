@@ -76,18 +76,21 @@ def main():
     task_id = ask("MBPP id", "", str) or None
     seed = ask("Random seed", 50, int)
     exact = ask("Make exactly N LLM attempts without replacing failures? [y/N]", "n").lower() == "y"
+    sym_default = "y" if os.environ.get("REQUIRE_SYMPTOM", "").strip().lower() in ("1", "true", "yes") else "n"
+    symptom = ask("Discard programs that show no aging symptom in a quick probe? [y/n]", sym_default).lower() == "y"
 
     print("\n" + "-" * 60)
     for bt in selected:
         print(f"  • {NAMES[bt]}: {n_bugs} bugs" + (f" from MBPP/{task_id}" if task_id else ""))
     print("-" * 60)
-    if input("\nConfirm and start? [y/N]: ").strip().lower() != "y":
+    if input("\nConfirm and start? [Y/n]: ").strip().lower() in ("n", "no"):
         print("Generation canceled.")
         return
 
     for bt in selected:
         print(f"\n{'=' * 60}\n  Generating: {NAMES[bt]}\n{'=' * 60}")
-        run_pipeline(bt, n_bugs=n_bugs, task_id=task_id, seed=seed, out_dir=OUT_DIR, exact_attempts=exact)
+        run_pipeline(bt, n_bugs=n_bugs, task_id=task_id, seed=seed, out_dir=OUT_DIR, exact_attempts=exact,
+                     require_symptom=symptom)
 
     print(f"\nGeneration completed. Outputs in: {OUT_DIR}")
     if action == "1":

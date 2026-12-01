@@ -1,0 +1,17 @@
+# Profile for computers with 16 GB of RAM (CPU only).
+# Qwen3.6-27B (the model used in the paper) needs ~17 GB and does not fit, so this profile
+# uses Qwen3-8B (~5 GB) with a smaller context window, no thinking phase and a cap on the
+# answer length, so each call finishes in a few minutes on CPU. Results will differ from the paper.
+#   docker compose -f docker-compose.yml -f docker-compose.ram16.yml up -d ollama
+#   docker compose -f docker-compose.yml -f docker-compose.ram16.yml run --rm benchmark
+services:
+  ollama:
+    environment:
+      - GEN_MODEL=qwen3:8b
+  benchmark:
+    environment:
+      - GEN_MODEL=qwen3:8b
+      - NUM_CTX=8192
+      - THINK=false
+      - NUM_PREDICT=2048
+      - REQUIRE_SYMPTOM=true   # the 8B model often writes programs that do not age

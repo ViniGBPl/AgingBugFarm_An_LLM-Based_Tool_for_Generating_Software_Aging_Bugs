@@ -16,7 +16,7 @@ Each candidate program is validated before it is kept:
 2. It must return the same outputs as the original program on the MBPP test inputs (numerical drift: relative tolerance 1e-6), so the functional behaviour is unchanged.
 3. It must not be an AST duplicate of a program already kept.
 
-The aging symptom itself is not checked during generation. It is measured afterwards, by executing the programs (see `experiments/03_statistical_validation`).
+By default, as in the paper, the aging symptom is not checked during generation: it is measured afterwards, by executing the programs (see `experiments/03_statistical_validation`). The optional `--require-symptom` flag (on in the 16 GB profile) also runs a quick probe on each candidate (3,000 calls for memory and drift, 300 for threads and file descriptors) and discards those that show no symptom.
 
 This repository has the tool and the material for the experiments in the paper.
 
@@ -24,30 +24,50 @@ This repository has the tool and the material for the experiments in the paper.
 
 ## 1. Running the tool with Docker (recommended)
 
-Requirements: Docker and Docker Compose. The default setup runs on **any computer (CPU only)**.
+Requirements: Docker and Docker Compose. Pick the profile that matches your computer:
 
-Generation with Qwen3.6-27B on CPU needs about 17 GB of free RAM and is very slow: each LLM call can take several minutes. For real use, an **NVIDIA GPU** is recommended, with about 16 GB of GPU memory and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/).
+| Profile | Hardware | Generation model | Compose files |
+|---|---|---|---|
+| **NVIDIA GPU** (recommended) | NVIDIA GPU with ~16 GB of VRAM + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/) | Qwen3.6-27B (paper model) | `docker-compose.yml` + `docker-compose.gpu.yml` |
+| **32 GB of RAM** (CPU only) | 32 GB of RAM or more | Qwen3.6-27B (paper model) | `docker-compose.yml` |
+| **16 GB of RAM** (CPU only) | 16 GB of RAM | Qwen3-8B (lighter, results differ from the paper) | `docker-compose.yml` + `docker-compose.ram16.yml` |
 
-The execution and measurement scripts in `experiments/` do not need the LLM and run on any CPU.
+On CPU, each generation can take several minutes. The execution and measurement scripts in `experiments/` do not need the LLM and run on any CPU.
+
+**Windows (Docker Desktop with WSL2).** By default, Docker can use only half of the computer's RAM. Create `C:\Users\<your user>\.wslconfig` with the line below, then run `wsl --shutdown` and reopen Docker Desktop:
+
+```
+[wsl2]
+memory=24GB      # 32 GB profile (use 12GB for the 16 GB profile)
+```
 
 ```bash
 git clone https://github.com/ViniGBPl/AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs.git
 cd AgingBugFarm_An_LLM-Based_Tool_for_Generating_Software_Aging_Bugs
 ```
 
-**CPU only (any computer):**
+**NVIDIA GPU:**
 
 ```bash
-docker compose up -d ollama                  # downloads qwen3.6:27b and nomic-embed-text on the first run (~17 GB)
-docker compose run --rm benchmark            # interactive menu
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama   # first run downloads ~17 GB of models
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm benchmark
 ```
 
-**With an NVIDIA GPU (recommended):**
+**32 GB of RAM:**
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama
-docker compose run --rm benchmark            # interactive menu
+docker compose up -d ollama                                                   # first run downloads ~17 GB of models
+docker compose run --rm benchmark
 ```
+
+**16 GB of RAM:**
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ram16.yml up -d ollama # first run downloads ~5 GB of models
+docker compose -f docker-compose.yml -f docker-compose.ram16.yml run --rm benchmark
+```
+
+Use the same `-f` files in every command of a session. `docker compose logs -f ollama` shows the model download.
 
 The menu asks for:
 - the action: generate + export CSV / generate only / export only;
@@ -60,13 +80,15 @@ The menu asks for:
 Outputs:
 
 ```
-output/<bug_type>/records/<bug_type>_NNN.json      # one JSON record per accepted aging-injected method
-output/<bug_type>/dataset_<bug_type>_pares.csv     # healthy/aging pairs of that run (label 0/1)
-output/<bug_type>/rag_attempts.json                # log of every attempt (patterns, directives, status, failure reason)
-output/<bug_type>/codes_orig/, codes_rag/          # original and aging-injected programs as .py files
+output/<run>/records/<bug_type>_NNN.json      # one JSON record per accepted aging-injected method
+output/<run>/dataset_<bug_type>_pares.csv     # healthy/aging pairs of that run (label 0/1)
+output/<run>/rag_attempts.json                # log of every attempt (patterns, directives, status, failure reason)
+output/<run>/codes_orig/, codes_rag/          # original and aging-injected programs as .py files
 output/dataset_aging_benchmark.csv                 # all JSON records consolidated (export step)
 output/dataset_aging_pairs.csv                     # all healthy/aging pairs merged (detection format)
 ```
+
+`<run>` names the configuration, e.g. `memory_leak_qwen3.6-27b_n10_seed50`. Running the same configuration again resumes an interrupted run; a different configuration gets its own folder.
 
 Each JSON record stores:
 - `method_id` (MBPP task) and `entry_point`;
@@ -93,6 +115,8 @@ docker compose run --rm benchmark python export_csv.py
 | `--task-id` | use one fixed MBPP task, as in the statistical validation |
 | `--seed` | random seed for task, pattern and directive sampling |
 | `--exact-attempts` | make exactly N attempts and keep failures out (no replacement) |
+| `--gen-model` | Ollama generation model (default: the profile's model) |
+| `--require-symptom` | also discard candidates whose quick probe shows no aging symptom (off by default, as in the paper; on in the 16 GB profile) |
 | `--no-dedupe` | turn off AST deduplication |
 
 ## 2. Running without Docker
@@ -143,7 +167,7 @@ Detection datasets: `data/detection/aging_evaluation_dataset.csv` (v6, 278 progr
 agingbugfarm/          tool (pipelines per bug type + CLI)
 generate.py            interactive menu
 export_csv.py          merges output/*/dataset_*_pares.csv
-Dockerfile, docker-compose.yml (CPU), docker-compose.gpu.yml (NVIDIA override), ollama-entrypoint.sh
+Dockerfile, docker-compose.yml (default, Qwen3.6-27B), docker-compose.gpu.yml (NVIDIA), docker-compose.ram16.yml (16 GB, Qwen3-8B), ollama-entrypoint.sh
 experiments/           notebooks and scripts of the paper
 data/                  datasets and results of the paper
 legacy/                first version of the tool (DeepSeek-R1 7B prompt-only generator), kept for reference

@@ -3,6 +3,8 @@
 GEN_MODEL="${GEN_MODEL:-qwen3.6:27b}"
 EMBED_MODEL="${EMBED_MODEL:-nomic-embed-text}"
 
+rm -f /root/.ollama/.models_ready   # the profile may have changed: re-check the models on every start
+
 ollama serve &
 
 echo "Waiting for Ollama..."
@@ -13,7 +15,7 @@ echo "Ollama is ready."
 
 for m in "$GEN_MODEL" "$EMBED_MODEL"; do
   if ! ollama list | grep -q "$m"; then
-    echo "Downloading $m (the generation model has ~16 GB, this can take a while)..."
+    echo "Downloading $m (this can take a while)..."
     ollama pull "$m"
   else
     echo "$m is already available."

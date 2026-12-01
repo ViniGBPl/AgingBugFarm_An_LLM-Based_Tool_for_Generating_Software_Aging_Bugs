@@ -1,7 +1,6 @@
 services:
   ollama:
     image: ollama/ollama:latest
-    container_name: ollama
     ports:
       - "11434:11434"
     volumes:
@@ -17,16 +16,20 @@ services:
       timeout: 10s
       retries: 120
       start_period: 60s
-    # CPU by default. For an NVIDIA GPU use: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama
+    # Default profile: Qwen3.6-27B (paper model) on CPU, needs ~24 GB of RAM for Docker.
+    # NVIDIA GPU:      docker compose -f docker-compose.yml -f docker-compose.gpu.yml ...
+    # 16 GB of RAM:    docker compose -f docker-compose.yml -f docker-compose.ram16.yml ...
 
   benchmark:
     build: .
-    container_name: benchmark
     depends_on:
       ollama:
         condition: service_healthy
     environment:
       - OLLAMA_URL=http://ollama:11434/api/generate
+      - GEN_MODEL=qwen3.6:27b
+      - EMBED_MODEL=nomic-embed-text
+      - NUM_CTX=16384
       - BASE_PATH=/app
     volumes:
       - ./output:/app/output
